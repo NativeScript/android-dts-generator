@@ -46,6 +46,30 @@ java -jar build/libs/dts-generator.jar --input <jarFolder>
 
 > Note: Check the [Makefile](Makefile) for sample usage
 
+## Generate ns:native modules
+
+`--ns-native-modules` writes the definitions as [`ns:native`](https://github.com/NativeScript/rfcs/discussions/58) modules instead of `android.d.ts`: one `ns:native/android/<package>` module per Java package.
+
+```shell
+java -jar build/libs/dts-generator.jar --input <jars> --ns-native-modules
+```
+
+The output directory then holds:
+
+- `ns!<package>.d.ts`, which declares the package's module, and references the module files of the other packages it uses that the same run writes. Packages from elsewhere, such as the platform's when generating a library with `--super`, come from whichever definitions the program includes for them.
+- `global!<package>.d.ts`, which aliases the package's classes under their global names, so code that still writes `android.view.View` compiles against the module declarations.
+- `index.d.ts`, which references every module file and carries the generics information that `android.d.ts` ends with; `globals.d.ts`, which references `index.d.ts` and every alias file.
+
+```ts
+import { View } from "ns:native/android/android.view";
+class MyView extends View {}
+
+// with globals.d.ts, or global!android.view.d.ts alone
+const other: android.view.View = new MyView(context);
+```
+
+Including a single `ns!` or `global!` file brings in only the packages it depends on. A nested class is a member of its outer class, not of the package: `import { View } from "ns:native/android/android.view"` and then `View.OnClickListener`.
+
 ## Test
 
 The tests run the tool and compare its output with the expected output committed in the repo. There are two inputs: the predefined AndroidX packages in `libs`, and a small Kotlin and Java library in `test/kotlin-fixture`, built from source, where each declaration exercises one case the generator has to handle.
@@ -55,9 +79,9 @@ To run the tests:
 make test
 ```
 
-Then check whether the make command returns an error when comparing the files. `make test-compare-output` and `make test-kotlin-fixture` run them one at a time.
+Then check whether the make command returns an error when comparing the files. `make test-compare-output`, `make test-kotlin-fixture` and `make test-kotlin-fixture-modules` (the fixture with `--ns-native-modules`) run them one at a time.
 
-`make test-typecheck` (Node.js required) type-checks the expected output against the published `@nativescript/types-android` platform typings: the Kotlin fixture must have no errors, and the AndroidX output no syntax errors.
+`make test-typecheck` (Node.js required) type-checks the expected output against the published `@nativescript/types-android` platform typings: the Kotlin fixture must have no errors, in either form, and the AndroidX output no syntax errors. The module form is checked through `test/typecheck/ns-native-usage.ts`, which uses the module imports and the global aliases side by side.
 
 > Note: If the contents of the libs folder or the fixture sources are changed, the expected output should also be changed
 

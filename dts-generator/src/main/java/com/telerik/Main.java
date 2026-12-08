@@ -44,12 +44,16 @@ public class Main {
 	// the level below which an @since says nothing the reader did not already assume
 	private static final String MIN_SDK = "--min-sdk";
 
+	// whether to write one ns:native/android/<package> module per Java package instead of the
+	// global namespace declarations
+	private static final String NS_NATIVE_MODULES = "--ns-native-modules";
+
 	private static final String HELP = "--help";
 
 	private static final Set<String> KNOWN_FLAGS = new LinkedHashSet<>(Arrays.asList(
 			OUT_DIR, INPUT_JARS, SUPER_JARS, CLASS_MODE, INPUT_GENERICS,
 			ALL_GENERIC_IMPLEMENTS, SKIP_DECLARATIONS, IGNORE_OBFUSCATED, MERGE_CLASS_VERSIONS,
-			NULLABLE_UNKNOWN_TYPES, API_VERSIONS, MIN_SDK, HELP));
+			NULLABLE_UNKNOWN_TYPES, API_VERSIONS, MIN_SDK, NS_NATIVE_MODULES, HELP));
 
 	// Options that existed before the move to double dash, and so are still answered to with one.
 	// Anything added since is double dash only, which is where the rest of these are headed too.
@@ -126,6 +130,9 @@ public class Main {
 					break;
 				case NULLABLE_UNKNOWN_TYPES:
 					inputParameters.setNullableUnknownTypes(booleanValue(flag, inlineValue));
+					break;
+				case NS_NATIVE_MODULES:
+					inputParameters.setNsNativeModules(booleanValue(flag, inlineValue));
 					break;
 				case IGNORE_OBFUSCATED:
 					inputParameters.setIgnoreObfuscatedNameLength(parseNumber(flag, valueOf(flag, inlineValue, args, i)));
@@ -331,6 +338,7 @@ public class Main {
 		option(out, IGNORE_OBFUSCATED + " <n>", "Skip classes and members whose name is n characters or shorter, treating them as obfuscated.");
 		option(out, API_VERSIONS + " <file>", "An Android platform's data/api-versions.xml, from which classes and members are annotated with the API level they appeared in and, where they did not survive, the level that deprecated or removed them. Worth passing whenever definitions are merged from several platforms, since a member no current platform has otherwise reads as though it were still there. An SDK stripped to android.jar alone does not carry this file.");
 		option(out, MIN_SDK + " <n>", "The lowest API level the definitions are meant for, below which an @since is left off as saying nothing. Defaults to " + InputParameters.DEFAULT_MIN_SDK + ". Only read alongside " + API_VERSIONS + ".");
+		option(out, NS_NATIVE_MODULES, "Write the definitions as ns:native modules, one 'ns:native/android/<package>' per Java package, instead of android.d.ts. Each package gets ns!<package>.d.ts, which declares the module, and global!<package>.d.ts, which aliases it under its global namespace; index.d.ts references every module file and globals.d.ts every alias file. Every file references the files it depends on, so a program can include just the packages it uses.");
 		option(out, HELP, "Print this message.");
 	}
 

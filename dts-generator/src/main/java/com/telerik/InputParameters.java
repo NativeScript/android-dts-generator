@@ -21,6 +21,7 @@ public class InputParameters {
     private boolean classMode;
     private boolean mergeClassVersions;
     private boolean nullableUnknownTypes;
+    private boolean nsNativeModules;
     private int ignoreObfuscatedNameLength;
     private File apiVersions;
     private int minSdk;
@@ -81,6 +82,10 @@ public class InputParameters {
     public boolean getMergeClassVersions() { return this.mergeClassVersions; }
 
     public void setMergeClassVersions(boolean mergeClassVersions) { this.mergeClassVersions = mergeClassVersions; }
+
+    public boolean getNsNativeModules() { return this.nsNativeModules; }
+
+    public void setNsNativeModules(boolean nsNativeModules) { this.nsNativeModules = nsNativeModules; }
 
     public int getIgnoreObfuscatedNameLength() { return this.ignoreObfuscatedNameLength; }
 

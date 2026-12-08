@@ -16,6 +16,9 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Enumeration;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.TreeSet;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
 import java.util.zip.ZipInputStream;
@@ -33,6 +36,7 @@ public class Generator {
     private boolean classMode;
     private String outFileName;
     private String declarationsFileName;
+    private boolean nsNativeModules;
 
     public void start(InputParameters inputParameters) throws Exception {
         Generator.inputGenericsFile = inputParameters.getInputGenerics();
@@ -43,15 +47,20 @@ public class Generator {
         this.dtsApi = new DtsApi(allGenericImplements, inputParameters);
         this.outFileName = FileHelper.DEFAULT_DTS_FILE_NAME;
         this.declarationsFileName = FileHelper.DEFAULT_DECLARATIONS_FILE_NAME;
+        this.nsNativeModules = inputParameters.getNsNativeModules();
 
         loadJavaClasses(inputParameters.getInputJars());
         loadSuperClasses(inputParameters.getSuperJars());
         ClassRepo.sortCachedProviders();
 
-        generateDts();
+        if (nsNativeModules) {
+            generateModules();
+        } else {
+            generateDts();
+        }
     }
 
-    private void generateDts() throws Exception {
+    private static void loadGenerics() throws Exception {
         if(inputGenericsFile == null) {
             InputStream stream = Main.class.getClassLoader().getResourceAsStream("generics.txt");
             DtsApi.loadGenericsFromStream(stream);
@@ -60,6 +69,41 @@ public class Generator {
             DtsApi.loadGenerics(inputGenericsFile);
         }
         DtsApi.loadGenericsFromClasses(ClassRepo.superClasses());
+    }
+
+    private void generateModules() throws Exception {
+        loadGenerics();
+
+        while (ClassRepo.hasNext()) {
+            this.dtsApi.generateDtsContent(ClassRepo.getNextClassGroup());
+        }
+
+        Map<String, StringBuilder2> bodies = this.dtsApi.getPackageBodies();
+        Set<String> packages = new TreeSet<>(bodies.keySet());
+        Set<String> knownPackages = ClassRepo.knownPackages();
+        knownPackages.addAll(packages);
+
+        for (String pkg : packages) {
+            String body = DtsApi.replaceGenericsInText(bodies.get(pkg).toString());
+            this.fileHelper.writeToFile(NsNativeModules.moduleFile(pkg, body, knownPackages, packages, !this.skipDeclarations),
+                    NsNativeModules.moduleFileName(pkg), false);
+
+            List<NsNativeModules.Declaration> declarations = this.dtsApi.getPackageDeclarations().get(pkg);
+            this.fileHelper.writeToFile(NsNativeModules.globalFile(pkg, declarations, knownPackages),
+                    NsNativeModules.globalFileName(pkg), false);
+        }
+
+        String serializedGenerics = DtsApi.serializeGenerics();
+        this.fileHelper.writeToFile(NsNativeModules.indexFile(packages, serializedGenerics), "index.d.ts", false);
+        this.fileHelper.writeToFile(NsNativeModules.globalsFile(packages), "globals.d.ts", false);
+
+        if (!this.skipDeclarations) {
+            writeDeclarations();
+        }
+    }
+
+    private void generateDts() throws Exception {
+        loadGenerics();
 
         // Generated overloads and namespace merges trip lint rules no one can act on in this file.
         this.fileHelper.writeToFile("/* eslint-disable */\n", this.outFileName, false);

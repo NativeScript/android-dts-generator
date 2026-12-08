@@ -147,7 +147,14 @@ test-kotlin-fixture:
 	cmp out/kotlin-fixture/android.d.ts test/expected-output/kotlin-fixture/android.d.ts
 	cmp out/kotlin-fixture/android-declarations.d.ts test/expected-output/kotlin-fixture/android-declarations.d.ts
 
-test: test-compare-output test-kotlin-fixture
+test-kotlin-fixture-modules:
+	dts-generator/gradlew -q -p test/kotlin-fixture jar
+	rm -rf out/kotlin-fixture-modules
+	java -jar dts-generator/build/libs/dts-generator.jar \
+	--input test/kotlin-fixture/build/libs/kotlin-fixture.jar --output out/kotlin-fixture-modules --ns-native-modules
+	diff -r out/kotlin-fixture-modules test/expected-output/kotlin-fixture-modules
+
+test: test-compare-output test-kotlin-fixture test-kotlin-fixture-modules
 
 test-typecheck:
 	cd test/typecheck && npm ci --no-audit --no-fund && node check.mjs

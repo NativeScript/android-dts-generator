@@ -94,6 +94,13 @@ public class DtsApi {
 
     private final ApiLevels apiLevels;
 
+    // ns:native module output: each class is written into its package's body, and its package
+    // segments are the module rather than namespaces.
+    private final boolean nsNativeModules;
+    private final Map<String, StringBuilder2> packageBodies = new LinkedHashMap<>();
+    private final Map<String, List<NsNativeModules.Declaration>> packageDeclarations = new LinkedHashMap<>();
+    private String currentPackage;
+
     private Set<String> reservedJsKeywords = Set.of(
             "abstract", "arguments", "await", "boolean",
             "break", "byte", "case", "catch",
@@ -125,6 +132,7 @@ public class DtsApi {
         this.ignoreObfuscatedNameLength = inputParameters.getIgnoreObfuscatedNameLength();
         this.mergeClassVersions = inputParameters.getMergeClassVersions();
         this.nullableUnknownTypes = inputParameters.getNullableUnknownTypes();
+        this.nsNativeModules = inputParameters.getNsNativeModules();
         this.indent = 0;
 
         overrideFieldComparator();
@@ -137,7 +145,9 @@ public class DtsApi {
     public String generateDtsContent(List<JavaClass> javaClasses) {
         if ((javaClasses != null) && (javaClasses.size() > 0)) {
             references = new HashSet<>();
-            sbContent = new StringBuilder2();
+            if (!nsNativeModules) {
+                sbContent = new StringBuilder2();
+            }
 
             // process class scope
             for (int i = 0; i < javaClasses.size(); i++) {
@@ -187,6 +197,21 @@ public class DtsApi {
                 boolean isInterface = currClass.isInterface();
                 boolean isAbstract = currClass.isAbstract();
 
+                if (nsNativeModules) {
+                    String classPackage = currClass.getPackageName();
+                    if (classPackage.isEmpty()) {
+                        System.out.println(String.format("Skipping %s: a class in the default package has no ns:native module", currentFileClassname));
+                        continue;
+                    }
+                    if (!classPackage.equals(currentPackage)) {
+                        if (sbContent != null) {
+                            closePackage(null);
+                        }
+                        currentPackage = classPackage;
+                        sbContent = packageBodies.computeIfAbsent(classPackage, k -> new StringBuilder2());
+                    }
+                }
+
                 this.indent = closePackage(currClass);
                 this.indent = openPackage(currClass);
 
@@ -207,10 +232,21 @@ public class DtsApi {
                     }
                 }
 
+                String typeSuffix = getTypeSuffix(currentFileClassname, typeDefinition, extendsLine);
                 if (simpleClassName.equals("AccessibilityDelegate")) {
-                    sbContent.appendln(tabs + "export class " + getFullClassNameConcatenated(currClass) + getTypeSuffix(currentFileClassname, typeDefinition, extendsLine) + extendsLine + " {");
+                    sbContent.appendln(tabs + "export class " + getFullClassNameConcatenated(currClass) + typeSuffix + extendsLine + " {");
                 } else {
-                    sbContent.appendln(tabs + "export" + (isAbstract && !isInterface ? " abstract " : " ") + "class " + simpleClassName + getTypeSuffix(currentFileClassname, typeDefinition, extendsLine) + extendsLine + " {");
+                    sbContent.appendln(tabs + "export" + (isAbstract && !isInterface ? " abstract " : " ") + "class " + simpleClassName + typeSuffix + extendsLine + " {");
+                }
+                if (nsNativeModules) {
+                    List<NsNativeModules.Declaration> declarations = packageDeclarations.computeIfAbsent(currentPackage, k -> new ArrayList<>());
+                    List<String> path = new ArrayList<>(openNamespaces);
+                    if (simpleClassName.equals("AccessibilityDelegate")) {
+                        declarations.add(new NsNativeModules.Declaration(path, getFullClassNameConcatenated(currClass), typeSuffix.trim(), true));
+                        declarations.add(new NsNativeModules.Declaration(path, simpleClassName, "", false));
+                    } else {
+                        declarations.add(new NsNativeModules.Declaration(path, simpleClassName, typeSuffix.trim(), true));
+                    }
                 }
                 // process member scope
 
@@ -277,14 +313,30 @@ public class DtsApi {
                     sbContent.appendln(tabs + innerClassAlias);
                 }
             }
-            closePackage(null);
+            if (sbContent != null) {
+                closePackage(null);
+            }
             // process class scope end
 
             String[] refs = references.toArray(new String[references.size()]);
             Arrays.sort(refs);
         }
 
-        return sbContent.toString();
+        return nsNativeModules || sbContent == null ? "" : sbContent.toString();
+    }
+
+    /** The module body of each package, in ns:native module output. */
+    public Map<String, StringBuilder2> getPackageBodies() {
+        return packageBodies;
+    }
+
+    /** The classes each package declares, in ns:native module output. */
+    public Map<String, List<NsNativeModules.Declaration>> getPackageDeclarations() {
+        return packageDeclarations;
+    }
+
+    public static Map<String, String> getGlobalAliases() {
+        return globalAliases;
     }
 
     public static String serializeGenerics() {
@@ -610,7 +662,7 @@ public class DtsApi {
     private int openPackage(JavaClass currClass) {
         List<String> wanted = enclosingNamespaces(currClass);
         for (int idx = commonPrefixLength(wanted); idx < wanted.size(); idx++) {
-            sbContent.appendln(getTabs(idx) + (idx == 0 ? "declare " : "export ") + "namespace " + wanted.get(idx) + " {");
+            sbContent.appendln(getTabs(idx) + (idx == 0 && !nsNativeModules ? "declare " : "export ") + "namespace " + wanted.get(idx) + " {");
             openNamespaces.add(wanted.get(idx));
         }
         return openNamespaces.size();
@@ -618,7 +670,11 @@ public class DtsApi {
 
     private List<String> enclosingNamespaces(JavaClass javaClass) {
         String[] parts = javaClass.getClassName().split("[.$]");
-        return Arrays.asList(parts).subList(0, parts.length - 1);
+        int first = 0;
+        if (nsNativeModules && !javaClass.getPackageName().isEmpty()) {
+            first = javaClass.getPackageName().split("\\.").length;
+        }
+        return Arrays.asList(parts).subList(first, parts.length - 1);
     }
 
     private int commonPrefixLength(List<String> wanted) {
