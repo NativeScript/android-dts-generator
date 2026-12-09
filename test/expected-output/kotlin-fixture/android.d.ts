@@ -3,6 +3,15 @@
 /// <reference path="android-declarations.d.ts"/>
 
 declare namespace fixture {
+	export class AlertPanel extends fixture.Panel {
+		public static class: java.lang.Class<fixture.AlertPanel>;
+		public constructor();
+		public createPanel(param0: number): string | null;
+		public createPanel(featureId: number): string;
+	}
+}
+
+declare namespace fixture {
 	export class Bounded<E>  extends java.lang.Object {
 		public static class: java.lang.Class<fixture.Bounded<any>>;
 		public constructor(error: E);
@@ -32,6 +41,21 @@ declare namespace fixture {
 		public constructor();
 		public register(callback: any): void;
 		public handlers(): java.util.Map<string,any>;
+	}
+}
+
+declare namespace fixture {
+	const Circle$base: Omit<typeof fixture.Shape, "Builder"> & (abstract new (...args: any[]) => fixture.Shape);
+	export class Circle extends Circle$base {
+		public static class: java.lang.Class<fixture.Circle>;
+		public constructor();
+	}
+	export namespace Circle {
+		export class Builder {
+			public static class: java.lang.Class<fixture.Circle.Builder>;
+			public constructor();
+			public radius(value: number): fixture.Circle.Builder;
+		}
 	}
 }
 
@@ -158,6 +182,29 @@ declare namespace fixture {
 }
 
 declare namespace fixture {
+	export class Panel extends fixture.PanelCallback {
+		public static class: java.lang.Class<fixture.Panel>;
+		public constructor();
+		public createPanel(featureId: number): string;
+		public createPanel(param0: number): string;
+	}
+}
+
+declare namespace fixture {
+	export class PanelCallback {
+		public static class: java.lang.Class<fixture.PanelCallback>;
+		/**
+		 * Constructs a new instance of the fixture.PanelCallback interface with the provided implementation. An empty constructor exists calling super() when extending the interface class.
+		 */
+		public constructor(implementation: {
+			createPanel(param0: number): string | null;
+		});
+		public constructor();
+		public createPanel(param0: number): string | null;
+	}
+}
+
+declare namespace fixture {
 	export class Settings {
 		public static class: java.lang.Class<fixture.Settings>;
 		public label: string;
@@ -166,6 +213,20 @@ declare namespace fixture {
 		public setIdleCallback(idleCallback: java.lang.Runnable | null): void;
 		public getLabel(): string;
 		public setLabel(label: string): void;
+	}
+}
+
+declare namespace fixture {
+	export class Shape {
+		public static class: java.lang.Class<fixture.Shape>;
+		public constructor();
+	}
+	export namespace Shape {
+		export class Builder {
+			public static class: java.lang.Class<fixture.Shape.Builder>;
+			public constructor();
+			public corners(count: number): fixture.Shape.Builder;
+		}
 	}
 }
 

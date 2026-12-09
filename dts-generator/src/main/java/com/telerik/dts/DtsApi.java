@@ -37,6 +37,7 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.IdentityHashMap;
 import java.util.LinkedHashMap;
 import java.util.Iterator;
 import java.util.LinkedList;
@@ -44,6 +45,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Queue;
 import java.util.Set;
+import java.util.TreeSet;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
@@ -59,7 +61,6 @@ import edu.umd.cs.findbugs.ba.generic.GenericUtilities;
 public class DtsApi {
     public static List<Tuple<String, Integer>> externalGenerics = new ArrayList<>();
     public static List<Tuple<String, Integer>> generics = new ArrayList<>();
-    public static List<String> imports = new ArrayList<>();
     public static String JavaLangObject = "java.lang.Object";
 
     private static Map<String, String> globalAliases = new HashMap<>();
@@ -74,10 +75,12 @@ public class DtsApi {
     private Set<String> baseMethodNames;
     private List<Method> baseMethods;
     private Map<String, Method> mapNameMethod;
+    // By identity: BCEL's Method.equals compares only name and descriptor.
+    private Set<Method> copiedBaseMethods;
+    private Set<String> declaredMethodContents;
     private KotlinTypeInfo currentClassKotlin = KotlinTypeInfo.NOT_KOTLIN;
     private boolean mergeClassVersions;
     private boolean nullableUnknownTypes;
-    private Map<String, String> aliasedTypes;
     private String[] namespaceParts;
     private final List<String> openNamespaces = new ArrayList<>();
     private int indent = 0;
@@ -129,7 +132,6 @@ public class DtsApi {
         setTypeOverrides();
         setGlobalAliases();
 
-        this.aliasedTypes = new HashMap<>();
     }
 
     public String generateDtsContent(List<JavaClass> javaClasses) {
@@ -191,6 +193,10 @@ public class DtsApi {
                 String tabs = getTabs(this.indent);
 
                 String extendsLine = getExtendsLine(currClass, typeDefinition);
+                if (!isInterface) {
+                    String declaredName = simpleClassName.equals("AccessibilityDelegate") ? getFullClassNameConcatenated(currClass) : simpleClassName;
+                    extendsLine = withoutShadowedNestedClasses(currClass, typeDefinition, declaredName, extendsLine, tabs);
+                }
 
                 // currentFileClassname here, clazz.getClassName() for members: both give the same
                 // $-separated internal name the levels are keyed by, and both have to keep doing so.
@@ -209,6 +215,8 @@ public class DtsApi {
                 // process member scope
 
                 mapNameMethod = new HashMap<>();
+                copiedBaseMethods = Collections.newSetFromMap(new IdentityHashMap<>());
+                declaredMethodContents = new HashSet<>();
 
                 loadBaseMethods(currClass); //loaded in "baseMethodNames" and "baseMethods"
 
@@ -306,6 +314,27 @@ public class DtsApi {
                     throw new Exception(String.format("Invalid generic info(%s)", line));
                 }
                 externalGenerics.add(new Tuple<>(parts[0], Integer.parseInt(parts[1])));
+            }
+        }
+    }
+
+    // A --super class is referenced but never generated, so getTypeSuffix never records its arity.
+    public static void loadGenericsFromClasses(Collection<JavaClass> classes) {
+        Set<String> known = new HashSet<>();
+        for (Tuple<String, Integer> generic : externalGenerics) {
+            known.add(generic.x);
+        }
+        for (JavaClass clazz : classes) {
+            for (Attribute attribute : clazz.getAttributes()) {
+                if (!(attribute instanceof Signature)) {
+                    continue;
+                }
+                List<TypeDefinition.GenericDefinition> definitions =
+                        new TypeDefinition(((Signature) attribute).getSignature(), clazz.getClassName()).getGenericDefinitions();
+                String name = clazz.getClassName().replace("$", ".");
+                if (definitions != null && !definitions.isEmpty() && known.add(name)) {
+                    externalGenerics.add(new Tuple<>(name, definitions.size()));
+                }
             }
         }
     }
@@ -448,6 +477,74 @@ public class DtsApi {
         }
     }
 
+    // TypeScript checks a class's static side against its base's, and nested classes are part of
+    // the static side, so a nested class shadowing an unrelated one of an ancestor (which Java
+    // allows) fails the extends clause with TS2417. Such a class extends a `<Name>$base` constant
+    // typed as the base without those nested classes. The `$` keeps it from colliding with a
+    // generated name, since nested classes are always written with a dot.
+    private String withoutShadowedNestedClasses(JavaClass clazz, TypeDefinition typeDefinition, String declaredName, String extendsLine, String tabs) {
+        String extendsKeyword = " extends ";
+        if (!extendsLine.startsWith(extendsKeyword)) {
+            return extendsLine;
+        }
+
+        List<String> shadowed = shadowedNestedClasses(clazz);
+        if (shadowed.isEmpty()) {
+            return extendsLine;
+        }
+
+        int implementsAt = extendsLine.indexOf(" implements ");
+        String baseType = extendsLine.substring(extendsKeyword.length(), implementsAt < 0 ? extendsLine.length() : implementsAt);
+        // A constant cannot see the class's own type parameters.
+        if (typeDefinition != null && typeDefinition.getGenericDefinitions() != null) {
+            for (TypeDefinition.GenericDefinition definition : typeDefinition.getGenericDefinitions()) {
+                if (Pattern.compile("\\b" + Pattern.quote(definition.getLabel()) + "\\b").matcher(baseType).find()) {
+                    return extendsLine;
+                }
+            }
+        }
+
+        int typeArgumentsAt = baseType.indexOf('<');
+        String baseValue = typeArgumentsAt < 0 ? baseType : baseType.substring(0, typeArgumentsAt);
+        String omitted = shadowed.stream().map(name -> "\"" + name + "\"").collect(Collectors.joining(" | "));
+        String constant = declaredName + "$base";
+        sbContent.appendln(String.format("%sconst %s: Omit<typeof %s, %s> & (abstract new (...args: any[]) => %s);",
+                tabs, constant, baseValue, omitted, baseType));
+        return extendsKeyword + constant + (implementsAt < 0 ? "" : extendsLine.substring(implementsAt));
+    }
+
+    private List<String> shadowedNestedClasses(JavaClass clazz) {
+        Set<String> own = ClassRepo.nestedClassNames(clazz.getClassName());
+        if (own.isEmpty()) {
+            return Collections.emptyList();
+        }
+
+        Set<String> shadowed = new TreeSet<>();
+        Set<String> visited = new HashSet<>();
+        for (JavaClass ancestor = getSuperClass(clazz); ancestor != null && visited.add(ancestor.getClassName()); ancestor = getSuperClass(ancestor)) {
+            for (String name : ClassRepo.nestedClassNames(ancestor.getClassName())) {
+                // Written as a concatenated class plus a type alias, so never part of a static side.
+                if (name.equals("AccessibilityDelegate")) {
+                    continue;
+                }
+                if (own.contains(name) && !isSubclassOf(clazz.getClassName() + "$" + name, ancestor.getClassName() + "$" + name)) {
+                    shadowed.add(name);
+                }
+            }
+        }
+        return new ArrayList<>(shadowed);
+    }
+
+    private boolean isSubclassOf(String className, String ancestorName) {
+        Set<String> visited = new HashSet<>();
+        for (JavaClass current = ClassRepo.findClass(className); current != null && visited.add(current.getClassName()); current = getSuperClass(current)) {
+            if (current.getClassName().equals(ancestorName)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     // java.lang.Object, ignored types, overrides and private Google classes all come out as any,
     // possibly followed by a comment naming the type, and a class can neither extend nor implement any.
     private static boolean isAnyType(String tsType) {
@@ -482,22 +579,11 @@ public class DtsApi {
         }
     }
 
-    private static void addImport(String importToAdd) {
-        if (!imports.stream().anyMatch(x -> x.equals(importToAdd))) {
-            imports.add(importToAdd);
-        }
-    }
-
     private String mangleRootClassname(String className) {
         String[] parts = className.split("\\.");
         String rootNamespace = parts[0];
         if (globalAliases.containsKey(parts[0])) {
             String aliasedNamespace = DtsApi.globalAliases.get(rootNamespace);
-            String aliasedType = aliasedTypes.get(rootNamespace);
-            if (aliasedType == null) {
-                aliasedTypes.put(rootNamespace, aliasedNamespace);
-                addImport(String.format("import %s = %s;\n", aliasedNamespace, rootNamespace));
-            }
 
             parts = Arrays.copyOfRange(parts, 1, parts.length);
             String result = aliasedNamespace;
@@ -699,33 +785,63 @@ public class DtsApi {
 
         cacheMethodBySignature(method); //cached in "mapNameMethod"
 
-        //generate base method content
+        // Declaring one overload hides every inherited overload of that name, so a class has to
+        // repeat its bases' overloads to stay assignable to them. A base overload with a
+        // descriptor already declared here can still differ in nullability; it is added after
+        // this one as a sameDescriptorCopy, which writeMethods drops when the types match.
+        // Constructors are exempt: TypeScript does not compare them with the base's.
+        List<Method> sameDescriptor = new ArrayList<>();
         if (baseMethodNames.contains(name)) {
             for (Method baseMethod : baseMethods) {
                 if (baseMethod.getName().equals(name)) {
                     String sig = getMethodFullSignature(baseMethod);
                     if (!mapNameMethod.containsKey(sig)) {
                         mapNameMethod.put(sig, baseMethod);
-                        addMethod(methods, clazz, typeDefinition, tabs, baseMethod);
+                        copiedBaseMethods.add(baseMethod);
+                        addMethod(methods, clazz, typeDefinition, tabs, baseMethod, false);
+                    } else if (!isConstructor(baseMethod) && copiedBaseMethods.add(baseMethod)) {
+                        sameDescriptor.add(baseMethod);
                     }
                 }
             }
         }
 
-        addMethod(methods, clazz, typeDefinition, tabs, method);
+        addMethod(methods, clazz, typeDefinition, tabs, method, false);
+        for (Method baseMethod : sameDescriptor) {
+            addMethod(methods, clazz, typeDefinition, tabs, baseMethod, true);
+        }
     }
 
-    private void addMethod(Map<String, ApiLevels.Tags> methods, JavaClass clazz, TypeDefinition typeDefinition, String tabs, Method method) {
+    private void addMethod(Map<String, ApiLevels.Tags> methods, JavaClass clazz, TypeDefinition typeDefinition, String tabs, Method method, boolean sameDescriptorCopy) {
         ApiLevels.Tags tags = memberTags(clazz, method.getName() + method.getSignature(), isDeprecated(method));
-        methods.merge(generateMethodContent(clazz, typeDefinition, tabs, method, method.isStatic()), tags, ApiLevels.Tags::mergedWith);
+        putMethod(methods, generateMethodContent(clazz, typeDefinition, tabs, method, method.isStatic()), tags, sameDescriptorCopy);
 
         // The runtime resolves Outer.Companion to the static field holding the companion instance,
         // not to the nested class, so its methods are also called on the class value itself.
         // TypeScript cannot give one name both a class and a field, so they are declared static too.
         if (this.currentClassKotlin.isCompanionObject() && !method.isStatic() && !isConstructor(method)
                 && !functionOwnStatics.contains(method.getName())) {
-            methods.merge(generateMethodContent(clazz, typeDefinition, tabs, method, true), tags, ApiLevels.Tags::mergedWith);
+            putMethod(methods, generateMethodContent(clazz, typeDefinition, tabs, method, true), tags, sameDescriptorCopy);
         }
+    }
+
+    private void putMethod(Map<String, ApiLevels.Tags> methods, String content, ApiLevels.Tags tags, boolean sameDescriptorCopy) {
+        if (sameDescriptorCopy) {
+            // The copy's tags describe the base's member, not this class's.
+            methods.putIfAbsent(content, tags);
+            return;
+        }
+        if (declaredMethodContents.add(content)) {
+            methods.put(content, tags);
+        } else {
+            methods.merge(content, tags, ApiLevels.Tags::mergedWith);
+        }
+    }
+
+    private static final Pattern parameterName = Pattern.compile("([(]|, )[A-Za-z_$][\\w$]*: ");
+
+    private static String withoutParameterNames(String methodContent) {
+        return parameterName.matcher(methodContent).replaceAll("$1");
     }
 
     // Static members by these names clash with the built-in properties of a class's constructor (TS2699).
@@ -911,7 +1027,15 @@ public class DtsApi {
 
     private void writeMethods(Map<String, ApiLevels.Tags> methods) {
         String tabs = getTabs(this.indent + 1);
+        // A same-descriptor copy whose types match a declared overload adds nothing to assignability.
+        Set<String> declaredTypes = new HashSet<>();
+        for (String content : declaredMethodContents) {
+            declaredTypes.add(withoutParameterNames(content));
+        }
         for (Map.Entry<String, ApiLevels.Tags> method : methods.entrySet()) {
+            if (!declaredMethodContents.contains(method.getKey()) && !declaredTypes.add(withoutParameterNames(method.getKey()))) {
+                continue;
+            }
             String comment = apiLevelComment(tabs, method.getValue().render());
             if (!comment.isEmpty()) {
                 sbContent.appendln(comment);
@@ -1603,8 +1727,9 @@ public class DtsApi {
     }
 
     private void setGlobalAliases() {
-        // here we put extends overrides to avoid manual work to fix the generated .d.ts file
-        globalAliases.put("android", "globalAndroid");
+        // A nested package named android (com.google.android) shadows the root one, so references
+        // to it go through globalThis, which every output can use without declaring an alias.
+        globalAliases.put("android", "globalThis.android");
     }
 
     private List<String> getIgnoredNamespaces() {
