@@ -6,8 +6,11 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 public class ClassRepo {
 	private ClassRepo() {
@@ -25,6 +28,36 @@ public class ClassRepo {
 
 	public static void cacheSuperJarFile(ClassMapProvider classMapProvider) {
 		cachedSuperProviders.add(classMapProvider);
+	}
+
+	private static Map<String, Set<String>> nestedClassNames;
+
+	/** Simple names of the named classes nested directly in className, from the input and --super jars. */
+	public static Set<String> nestedClassNames(String className) {
+		if (nestedClassNames == null) {
+			nestedClassNames = new HashMap<>();
+			List<ClassMapProvider> providers = new ArrayList<>(cachedProviders);
+			providers.addAll(cachedSuperProviders);
+			for (ClassMapProvider classMapProvider : providers) {
+				for (String name : classMapProvider.getClassMap().keySet()) {
+					int separator = name.lastIndexOf('$');
+					if (separator <= 0 || separator == name.length() - 1 || Character.isDigit(name.charAt(separator + 1))) {
+						continue;
+					}
+					nestedClassNames.computeIfAbsent(name.substring(0, separator), outer -> new HashSet<>())
+							.add(name.substring(separator + 1));
+				}
+			}
+		}
+		return nestedClassNames.getOrDefault(className, Collections.emptySet());
+	}
+
+	public static List<JavaClass> superClasses() {
+		List<JavaClass> classes = new ArrayList<>();
+		for (ClassMapProvider classMapProvider : cachedSuperProviders) {
+			classes.addAll(classMapProvider.getClassMap().values());
+		}
+		return classes;
 	}
 
 	public static void sortCachedProviders() {

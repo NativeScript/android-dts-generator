@@ -1,4 +1,2 @@
-declare namespace androidNative {	export class Array<T> {	constructor(); length: number; [index: number]: T; } }
-
-import globalAndroid = android;
+declare namespace androidNative {	interface Array<T> extends Record<number, T> { length: number; } }
 

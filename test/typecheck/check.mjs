@@ -1,9 +1,9 @@
 // Type-checks the expected output against the published Android platform typings.
 //
 // The generated declarations must never contain syntax or grammar errors (TS1xxx). The Kotlin
-// fixture must type-check cleanly as well. The AndroidX output still has type errors the
-// generator cannot avoid yet, such as a nullable return type that narrows a base class's, so only
-// its syntax is checked.
+// fixture must type-check cleanly as well, and so must each output's android-declarations.d.ts
+// next to the platform's. The AndroidX output is generated without --super, so the generator
+// cannot repeat the overloads of the platform classes it extends; only its syntax is checked.
 import ts from "typescript";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -19,27 +19,31 @@ const checks = [
 let failed = false;
 for (const check of checks) {
     const file = path.resolve(here, check.file);
+    const declarations = path.join(path.dirname(file), "android-declarations.d.ts");
     const program = ts.createProgram({
-        // Each output references its own android-declarations.d.ts, which declares the same
-        // androidNative.Array as the platform's; only the platform's is loaded.
         rootNames: [
             path.join(platform, "android-declarations.d.ts"),
             path.join(platform, "android-platform-37.d.ts"),
+            declarations,
             file,
         ],
         options: { noEmit: true, strict: true, skipLibCheck: false, noResolve: true, lib: ["lib.es2020.d.ts"], types: [] },
     });
-    const source = program.getSourceFile(file);
-    const diagnostics = [
-        ...program.getSyntacticDiagnostics(source),
-        ...program.getSemanticDiagnostics(source),
-    ].filter((d) => check.allErrors || d.code < 2000);
 
-    for (const d of diagnostics) {
-        const { line, character } = source.getLineAndCharacterOfPosition(d.start ?? 0);
-        console.log(`${check.file}(${line + 1},${character + 1}): TS${d.code}: ${ts.flattenDiagnosticMessageText(d.messageText, " ")}`);
+    for (const [checked, allErrors] of [[declarations, true], [file, check.allErrors]]) {
+        const source = program.getSourceFile(checked);
+        const diagnostics = [
+            ...program.getSyntacticDiagnostics(source),
+            ...program.getSemanticDiagnostics(source),
+        ].filter((d) => allErrors || d.code < 2000);
+
+        const name = path.relative(here, checked);
+        for (const d of diagnostics) {
+            const { line, character } = source.getLineAndCharacterOfPosition(d.start ?? 0);
+            console.log(`${name}(${line + 1},${character + 1}): TS${d.code}: ${ts.flattenDiagnosticMessageText(d.messageText, " ")}`);
+        }
+        console.log(`${name}: ${diagnostics.length} error(s)`);
+        failed ||= diagnostics.length > 0;
     }
-    console.log(`${check.file}: ${diagnostics.length} error(s)`);
-    failed ||= diagnostics.length > 0;
 }
 process.exit(failed ? 1 : 0);

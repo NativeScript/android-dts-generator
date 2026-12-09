@@ -59,6 +59,7 @@ public class Generator {
         if(inputGenericsFile != null){
             DtsApi.loadGenerics(inputGenericsFile);
         }
+        DtsApi.loadGenericsFromClasses(ClassRepo.superClasses());
 
         // Generated overloads and namespace merges trip lint rules no one can act on in this file.
         this.fileHelper.writeToFile("/* eslint-disable */\n", this.outFileName, false);
@@ -93,16 +94,14 @@ public class Generator {
     }
 
     private void writeDeclarations() {
-        List<String> imports = DtsApi.imports;
-        imports.add(0, "declare namespace androidNative {\texport class Array<T> {\tconstructor(); length: number; [index: number]: T; } }\n");
+        // Every output writes its own copy, and a program can include several (the platform's and each
+        // library's), so this has to merge with itself and with the `class` earlier generators wrote.
+        // An index signature declared twice does not merge; one inherited from Record does.
+        String declaration = "declare namespace androidNative {\tinterface Array<T> extends Record<number, T> { length: number; } }\n";
 
         String existingContent = this.fileHelper.readFileContent(this.declarationsFileName);
-        existingContent = existingContent != null ? existingContent : "";
-
-        for (String item : imports) {
-            if(!existingContent.contains(item)) {
-                this.fileHelper.writeToFile(item, this.declarationsFileName, true);
-            }
+        if (existingContent == null || !existingContent.contains(declaration)) {
+            this.fileHelper.writeToFile(declaration, this.declarationsFileName, true);
         }
     }
 
