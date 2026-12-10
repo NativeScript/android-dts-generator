@@ -77,7 +77,11 @@ public class DtsApi {
     private Map<String, Method> mapNameMethod;
     // By identity: BCEL's Method.equals compares only name and descriptor.
     private Set<Method> copiedBaseMethods;
-    private Set<String> declaredMethodContents;
+    // Each declared line, mapped to the JVM methods (name + descriptor) it was rendered from.
+    private Map<String, Set<String>> declaredMethodContents;
+    private Set<String> ownMethodContents;
+    // By identity, for the same reason as copiedBaseMethods.
+    private Set<Method> ownMethods;
     private KotlinTypeInfo currentClassKotlin = KotlinTypeInfo.NOT_KOTLIN;
     private boolean mergeClassVersions;
     private boolean nullableUnknownTypes;
@@ -252,7 +256,15 @@ public class DtsApi {
 
                 mapNameMethod = new HashMap<>();
                 copiedBaseMethods = Collections.newSetFromMap(new IdentityHashMap<>());
-                declaredMethodContents = new HashSet<>();
+                declaredMethodContents = new HashMap<>();
+                ownMethodContents = new HashSet<>();
+                ownMethods = Collections.newSetFromMap(new IdentityHashMap<>());
+                ownMethods.addAll(Arrays.asList(currClass.getMethods()));
+                if (this.mergeClassVersions) {
+                    for (JavaClass version : ClassRepo.findAllVersions(currentFileClassname)) {
+                        ownMethods.addAll(Arrays.asList(version.getMethods()));
+                    }
+                }
 
                 loadBaseMethods(currClass); //loaded in "baseMethodNames" and "baseMethods"
 
@@ -869,27 +881,35 @@ public class DtsApi {
     }
 
     private void addMethod(Map<String, ApiLevels.Tags> methods, JavaClass clazz, TypeDefinition typeDefinition, String tabs, Method method, boolean sameDescriptorCopy) {
-        ApiLevels.Tags tags = memberTags(clazz, method.getName() + method.getSignature(), isDeprecated(method));
-        putMethod(methods, generateMethodContent(clazz, typeDefinition, tabs, method, method.isStatic()), tags, sameDescriptorCopy);
+        String jvmMethod = method.getName() + method.getSignature();
+        boolean own = ownMethods.contains(method);
+        ApiLevels.Tags tags = memberTags(clazz, jvmMethod, isDeprecated(method));
+        putMethod(methods, generateMethodContent(clazz, typeDefinition, tabs, method, method.isStatic()), tags, sameDescriptorCopy, jvmMethod, own);
 
         // The runtime resolves Outer.Companion to the static field holding the companion instance,
         // not to the nested class, so its methods are also called on the class value itself.
         // TypeScript cannot give one name both a class and a field, so they are declared static too.
         if (this.currentClassKotlin.isCompanionObject() && !method.isStatic() && !isConstructor(method)
                 && !functionOwnStatics.contains(method.getName())) {
-            putMethod(methods, generateMethodContent(clazz, typeDefinition, tabs, method, true), tags, sameDescriptorCopy);
+            putMethod(methods, generateMethodContent(clazz, typeDefinition, tabs, method, true), tags, sameDescriptorCopy, jvmMethod, own);
         }
     }
 
-    private void putMethod(Map<String, ApiLevels.Tags> methods, String content, ApiLevels.Tags tags, boolean sameDescriptorCopy) {
+    private void putMethod(Map<String, ApiLevels.Tags> methods, String content, ApiLevels.Tags tags, boolean sameDescriptorCopy, String jvmMethod, boolean own) {
         if (sameDescriptorCopy) {
             // The copy's tags describe the base's member, not this class's.
             methods.putIfAbsent(content, tags);
             return;
         }
-        if (declaredMethodContents.add(content)) {
+        if (own) {
+            ownMethodContents.add(content);
+        }
+        Set<String> jvmMethods = declaredMethodContents.get(content);
+        if (jvmMethods == null) {
+            declaredMethodContents.put(content, new HashSet<>(Set.of(jvmMethod)));
             methods.put(content, tags);
         } else {
+            jvmMethods.add(jvmMethod);
             methods.merge(content, tags, ApiLevels.Tags::mergedWith);
         }
     }
@@ -899,6 +919,9 @@ public class DtsApi {
     private static String withoutParameterNames(String methodContent) {
         return parameterName.matcher(methodContent).replaceAll("$1");
     }
+
+    // Declarations without a LocalVariableTable, abstract and interface methods, get paramN names.
+    private static final Pattern placeholderParameterName = Pattern.compile("([(]|, )param\\d+: ");
 
     // Static members by these names clash with the built-in properties of a class's constructor (TS2699).
     private static final Set<String> functionOwnStatics = Set.of("name", "length", "caller", "arguments", "prototype");
@@ -1083,21 +1106,65 @@ public class DtsApi {
 
     private void writeMethods(Map<String, ApiLevels.Tags> methods) {
         String tabs = getTabs(this.indent + 1);
-        // A same-descriptor copy whose types match a declared overload adds nothing to assignability.
-        Set<String> declaredTypes = new HashSet<>();
-        for (String content : declaredMethodContents) {
-            declaredTypes.add(withoutParameterNames(content));
+        // Declared overloads that differ only in parameter names are one signature to TypeScript,
+        // so each is written once, from the declaration that best names its parameters.
+        Map<String, String> keptByTypes = new HashMap<>();
+        for (String content : methods.keySet()) {
+            if (declaredMethodContents.containsKey(content)) {
+                keptByTypes.merge(withoutParameterNames(content), content,
+                        (kept, candidate) -> keptRank(candidate) < keptRank(kept) ? candidate : kept);
+            }
+        }
+        Map<String, ApiLevels.Tags> keptTags = new HashMap<>();
+        Map<String, Set<String>> keptJvmMethods = new HashMap<>();
+        for (String kept : keptByTypes.values()) {
+            keptTags.put(kept, methods.get(kept));
+            keptJvmMethods.put(kept, new HashSet<>(declaredMethodContents.get(kept)));
         }
         for (Map.Entry<String, ApiLevels.Tags> method : methods.entrySet()) {
-            if (!declaredMethodContents.contains(method.getKey()) && !declaredTypes.add(withoutParameterNames(method.getKey()))) {
+            String content = method.getKey();
+            Set<String> dropped = declaredMethodContents.get(content);
+            String kept = keptByTypes.get(withoutParameterNames(content));
+            if (dropped == null || kept.equals(content)) {
                 continue;
             }
-            String comment = apiLevelComment(tabs, method.getValue().render());
+            // Another declaration of a method the kept line already stands for is an inherited
+            // copy, and the line keeps its own tags. A different method that renders the same is
+            // as callable through it, so their tags are merged.
+            Set<String> jvmMethods = keptJvmMethods.get(kept);
+            if (Collections.disjoint(jvmMethods, dropped)) {
+                keptTags.merge(kept, method.getValue(), ApiLevels.Tags::mergedWith);
+            }
+            jvmMethods.addAll(dropped);
+        }
+
+        // A same-descriptor copy whose types match a declared overload adds nothing to assignability.
+        Set<String> declaredTypes = new HashSet<>(keptByTypes.keySet());
+        for (Map.Entry<String, ApiLevels.Tags> method : methods.entrySet()) {
+            String content = method.getKey();
+            ApiLevels.Tags tags = method.getValue();
+            if (declaredMethodContents.containsKey(content)) {
+                if (!keptTags.containsKey(content)) {
+                    continue;
+                }
+                tags = keptTags.get(content);
+            } else if (!declaredTypes.add(withoutParameterNames(content))) {
+                continue;
+            }
+            String comment = apiLevelComment(tabs, tags.render());
             if (!comment.isEmpty()) {
                 sbContent.appendln(comment);
             }
             sbContent.appendln(method.getKey());
         }
+    }
+
+    // Lower is kept: the class's own declaration with names, any declaration with names, the
+    // class's own, and otherwise the first.
+    private int keptRank(String content) {
+        boolean named = !placeholderParameterName.matcher(content).find();
+        boolean own = ownMethodContents.contains(content);
+        return (named ? 0 : 2) + (own ? 0 : 1);
     }
 
     private void cacheMethodBySignature(Method m) {

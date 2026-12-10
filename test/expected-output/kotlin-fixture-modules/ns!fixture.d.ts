@@ -154,6 +154,57 @@ declare module "ns:native/android/fixture" {
 			}
 		}
 	}
+	export class Overloads {
+		public static class: ns_java_lang.Class<ns_fixture.Overloads>;
+		public constructor();
+	}
+	export namespace Overloads {
+		export class Handler extends ns_fixture.Overloads.Listener {
+			public static class: ns_java_lang.Class<ns_fixture.Overloads.Handler>;
+			public constructor();
+			public onEvent(tag: string, id: number): void;
+			public onLegacy(tag: string): void;
+			/** @deprecated */
+			public onCurrent(tag: string): void;
+		}
+		export abstract class Labeler extends ns_fixture.Overloads.Named {
+			public static class: ns_java_lang.Class<ns_fixture.Overloads.Labeler>;
+			public constructor();
+			public label(text: string, index: number): void;
+		}
+		export class Listener {
+			public static class: ns_java_lang.Class<ns_fixture.Overloads.Listener>;
+			/**
+			 * Constructs a new instance of the fixture.Overloads$Listener interface with the provided implementation. An empty constructor exists calling super() when extending the interface class.
+			 */
+			public constructor(implementation: {
+				onEvent(param0: string, param1: number): void;
+				onLegacy(param0: string): void;
+				onCurrent(param0: string): void;
+			});
+			public constructor();
+			public onEvent(param0: string, param1: number): void;
+			/** @deprecated */
+			public onLegacy(param0: string): void;
+			public onCurrent(param0: string): void;
+		}
+		export class Named {
+			public static class: ns_java_lang.Class<ns_fixture.Overloads.Named>;
+			/**
+			 * Constructs a new instance of the fixture.Overloads$Named interface with the provided implementation. An empty constructor exists calling super() when extending the interface class.
+			 */
+			public constructor(implementation: {
+				label(text: string, index: number): void;
+			});
+			public constructor();
+			public label(text: string, index: number): void;
+		}
+		export class Sizes {
+			public static class: ns_java_lang.Class<ns_fixture.Overloads.Sizes>;
+			public constructor();
+			public resize(width: number): void;
+		}
+	}
 	export class PackageAliases {
 		public static class: ns_java_lang.Class<ns_fixture.PackageAliases>;
 		public constructor();
@@ -164,7 +215,6 @@ declare module "ns:native/android/fixture" {
 		public static class: ns_java_lang.Class<ns_fixture.Panel>;
 		public constructor();
 		public createPanel(featureId: number): string;
-		public createPanel(param0: number): string;
 	}
 	export class PanelCallback {
 		public static class: ns_java_lang.Class<ns_fixture.PanelCallback>;

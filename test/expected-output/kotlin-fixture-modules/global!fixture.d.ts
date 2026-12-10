@@ -26,6 +26,8 @@ declare namespace fixture {
 	type MediaKind = import("ns:native/android/fixture").MediaKind;
 	const Outer: typeof import("ns:native/android/fixture").Outer;
 	type Outer = import("ns:native/android/fixture").Outer;
+	const Overloads: typeof import("ns:native/android/fixture").Overloads;
+	type Overloads = import("ns:native/android/fixture").Overloads;
 	const PackageAliases: typeof import("ns:native/android/fixture").PackageAliases;
 	type PackageAliases = import("ns:native/android/fixture").PackageAliases;
 	const Panel: typeof import("ns:native/android/fixture").Panel;
@@ -63,6 +65,13 @@ declare namespace fixture {
 		namespace Hidden {
 			type Visible = import("ns:native/android/fixture").Outer.Hidden.Visible;
 		}
+	}
+	namespace Overloads {
+		type Handler = import("ns:native/android/fixture").Overloads.Handler;
+		type Labeler = import("ns:native/android/fixture").Overloads.Labeler;
+		type Listener = import("ns:native/android/fixture").Overloads.Listener;
+		type Named = import("ns:native/android/fixture").Overloads.Named;
+		type Sizes = import("ns:native/android/fixture").Overloads.Sizes;
 	}
 	namespace Shape {
 		type Builder = import("ns:native/android/fixture").Shape.Builder;
