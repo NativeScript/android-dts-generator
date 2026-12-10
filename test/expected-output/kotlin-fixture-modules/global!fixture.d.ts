@@ -18,6 +18,10 @@ declare namespace fixture {
 	type Describers = import("ns:native/android/fixture").Describers;
 	const Factory: typeof import("ns:native/android/fixture").Factory;
 	type Factory = import("ns:native/android/fixture").Factory;
+	const Formatter: typeof import("ns:native/android/fixture").Formatter;
+	type Formatter = import("ns:native/android/fixture").Formatter;
+	const Greeting: typeof import("ns:native/android/fixture").Greeting;
+	type Greeting = import("ns:native/android/fixture").Greeting;
 	const Interceptor: typeof import("ns:native/android/fixture").Interceptor;
 	type Interceptor = import("ns:native/android/fixture").Interceptor;
 	const JavaOuter: typeof import("ns:native/android/fixture").JavaOuter;
@@ -40,12 +44,20 @@ declare namespace fixture {
 	type Panel = import("ns:native/android/fixture").Panel;
 	const PanelCallback: typeof import("ns:native/android/fixture").PanelCallback;
 	type PanelCallback = import("ns:native/android/fixture").PanelCallback;
+	const Ranker: typeof import("ns:native/android/fixture").Ranker;
+	type Ranker<T = any> = import("ns:native/android/fixture").Ranker<T>;
+	const ScoredRanker: typeof import("ns:native/android/fixture").ScoredRanker;
+	type ScoredRanker<T = any> = import("ns:native/android/fixture").ScoredRanker<T>;
 	const Session: typeof import("ns:native/android/fixture").Session;
 	type Session = import("ns:native/android/fixture").Session;
 	const Settings: typeof import("ns:native/android/fixture").Settings;
 	type Settings = import("ns:native/android/fixture").Settings;
 	const Shape: typeof import("ns:native/android/fixture").Shape;
 	type Shape = import("ns:native/android/fixture").Shape;
+	const Source: typeof import("ns:native/android/fixture").Source;
+	type Source = import("ns:native/android/fixture").Source;
+	const StrictRanker: typeof import("ns:native/android/fixture").StrictRanker;
+	type StrictRanker<T = any> = import("ns:native/android/fixture").StrictRanker<T>;
 	const Text: typeof import("ns:native/android/fixture").Text;
 	type Text = import("ns:native/android/fixture").Text;
 	const TimedSession: typeof import("ns:native/android/fixture").TimedSession;
@@ -66,6 +78,9 @@ declare namespace fixture {
 	}
 	namespace Factory {
 		type Builder = import("ns:native/android/fixture").Factory.Builder;
+	}
+	namespace Formatter {
+		type DefaultImpls = import("ns:native/android/fixture").Formatter.DefaultImpls;
 	}
 	namespace Interceptor {
 		type Companion = import("ns:native/android/fixture").Interceptor.Companion;

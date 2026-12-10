@@ -24938,7 +24938,6 @@ declare namespace com {
 							 */
 							public constructor(implementation: {
 								onOffsetChanged(param0: com.google.android.material.appbar.AppBarLayout, param1: number): void;
-								onOffsetChanged(param0: any, param1: number): void;
 							});
 							public constructor();
 							public onOffsetChanged(param0: com.google.android.material.appbar.AppBarLayout, param1: number): void;

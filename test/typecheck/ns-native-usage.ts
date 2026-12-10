@@ -1,5 +1,5 @@
 // The module form and its global aliases, used side by side: both spellings name one type.
-import { Bounded, Cache, Circle, Interceptor } from "ns:native/android/fixture";
+import { Bounded, Cache, Circle, Greeting, Interceptor, Ranker, StrictRanker } from "ns:native/android/fixture";
 import type { NativeModules } from "ns:native";
 
 const editor: Cache.Editor = new Cache.Editor(new Cache(), "key", null);
@@ -25,7 +25,28 @@ const circleBuilder: Circle.Builder = builder;
 type FixtureModule = NativeModules["ns:native/android/fixture"];
 const cacheClass: FixtureModule["Cache"] = Cache;
 
+// An implementation object needs only the abstract methods, and fails without any one of them.
+const ranker = new Ranker<string>({ rank: (value: string) => value.length });
+// @ts-expect-error rank is abstract
+new Ranker<string>({ reversed: () => ranker });
+
+const scored = new fixture.ScoredRanker<string>({ rank: () => 0, score: () => 1 });
+// @ts-expect-error score is abstract
+new fixture.ScoredRanker<string>({ rank: () => 0 });
+
+const strict = new StrictRanker<string>({ rank: () => 0, reversed: () => ranker });
+// @ts-expect-error StrictRanker redeclares the default reversed() as abstract
+new StrictRanker<string>({ rank: () => 0 });
+
+const greeting = new Greeting({ name: () => "world" });
+// @ts-expect-error name is abstract
+new Greeting({ get: () => "hello" });
+
+const formatter = new fixture.Formatter({ format: (value: string) => value });
+// @ts-expect-error format is abstract
+new fixture.Formatter({ prefix: () => "" });
+
 // @ts-expect-error a nested class is not a member of its package
 import { Editor } from "ns:native/android/fixture";
 
-export { committed, back, error, interceptor, shape, circleBuilder, cacheClass, Editor };
+export { committed, back, error, interceptor, shape, circleBuilder, cacheClass, Editor, ranker, scored, strict, greeting, formatter };

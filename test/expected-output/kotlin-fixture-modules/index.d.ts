@@ -10,4 +10,7 @@
 //fixture.Bounded:1
 //fixture.Copyable:1
 //fixture.Outcome:1
+//fixture.Ranker:1
+//fixture.ScoredRanker:1
+//fixture.StrictRanker:1
 
