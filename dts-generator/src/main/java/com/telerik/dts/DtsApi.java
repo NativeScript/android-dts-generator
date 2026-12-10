@@ -83,6 +83,9 @@ public class DtsApi {
     private Set<String> ownMethodContents;
     // By identity, for the same reason as copiedBaseMethods.
     private Set<Method> ownMethods;
+    // Whether the class itself declares a written no-argument constructor. Constructors copied from
+    // its bases are written too, but Java does not inherit them.
+    private boolean hasOwnNoArgConstructor;
     // The instance members the supertypes are written with, by name and kind. TypeScript rejects a
     // member whose kind differs from a supertype's (TS2416, TS2425), so the class writes all its
     // instance members of such a name as one `any` property.
@@ -271,6 +274,7 @@ public class DtsApi {
                 declaredMethodContents = new HashMap<>();
                 ownMethodContents = new HashSet<>();
                 ownMethods = Collections.newSetFromMap(new IdentityHashMap<>());
+                hasOwnNoArgConstructor = false;
                 ownMethods.addAll(Arrays.asList(currClass.getMethods()));
                 if (this.mergeClassVersions) {
                     for (JavaClass version : ClassRepo.findAllVersions(currentFileClassname)) {
@@ -291,7 +295,7 @@ public class DtsApi {
                     List<Method> allInterfacesMethods = getAllInterfacesMethods(allInterfaces);
                     Set<Field> allInterfaceFields = getAllInterfacesFields(allInterfaces);
 
-                    processInterfaceConstructor(currClass, typeDefinition, allInterfacesMethods);
+                    processInterfaceConstructor(currClass, typeDefinition, allInterfaces);
 
                     for (Method method : allInterfacesMethods) {
                         processMethod(method, currClass, typeDefinition, methods);
@@ -337,7 +341,28 @@ public class DtsApi {
                     }
                 }
 
-                writeMethods(methods);
+                // A native subclass's super() receives the options when Java creates the instance.
+                // Only a class with a no-argument constructor can also be created from JavaScript
+                // with options alone. The options types live in ns:interop, which only typings
+                // written as ns:native modules reference.
+                String optionsConstructor = null;
+                if (nsNativeModules && !isInterface && !currClass.isEnum()) {
+                    String options = null;
+                    if (!currClass.isFinal()) {
+                        options = hasOwnNoArgConstructor ? "ClassOptions" : "NativeOptions";
+                    } else if (!methods.containsKey(getTabs(this.indent + 1) + "public constructor();")
+                            && extendsNestedClassOfOuterBase(currClass)) {
+                        // TypeScript requires the static side to stay assignable to the base
+                        // nested class's, options constructor included, unless a no-argument
+                        // constructor stands in for it.
+                        options = "NativeOptions";
+                    }
+                    if (options != null) {
+                        optionsConstructor = getTabs(this.indent + 1) + "public constructor(options: import(\"ns:interop\")." + options + ");";
+                    }
+                }
+
+                writeMethods(methods, optionsConstructor);
 
                 sbContent.appendln(tabs + "}");
                 if (getSimpleClassname(currClass).equals("AccessibilityDelegate")) {
@@ -615,6 +640,29 @@ public class DtsApi {
         return new ArrayList<>(shadowed);
     }
 
+    // Whether the class extends the same-named nested class of a base of its outer class, which
+    // makes TypeScript compare their static sides.
+    private boolean extendsNestedClassOfOuterBase(JavaClass clazz) {
+        String className = clazz.getClassName();
+        int separator = className.lastIndexOf('$');
+        if (separator < 0) {
+            return false;
+        }
+        String name = className.substring(separator + 1);
+        JavaClass outer = ClassRepo.findClass(className.substring(0, separator));
+        if (outer == null || name.equals("AccessibilityDelegate")) {
+            return false;
+        }
+        Set<String> visited = new HashSet<>();
+        for (JavaClass ancestor = getSuperClass(outer); ancestor != null && visited.add(ancestor.getClassName()); ancestor = getSuperClass(ancestor)) {
+            if (ClassRepo.nestedClassNames(ancestor.getClassName()).contains(name)
+                    && isSubclassOf(className, ancestor.getClassName() + "$" + name)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     private boolean isSubclassOf(String className, String ancestorName) {
         Set<String> visited = new HashSet<>();
         for (JavaClass current = ClassRepo.findClass(className); current != null && visited.add(current.getClassName()); current = getSuperClass(current)) {
@@ -748,34 +796,98 @@ public class DtsApi {
         return common;
     }
 
-    private void processInterfaceConstructor(JavaClass classInterface, TypeDefinition typeDefinition, List<Method> allInterfacesMethods) {
+    private void processInterfaceConstructor(JavaClass classInterface, TypeDefinition typeDefinition, List<JavaClass> allInterfaces) {
         String tabs = getTabs(this.indent + 1);
 
-        generateInterfaceConstructorContent(classInterface, typeDefinition, tabs, allInterfacesMethods);
+        generateInterfaceConstructorContent(classInterface, typeDefinition, tabs, implementationMethods(allInterfaces));
     }
 
-    private void generateInterfaceConstructorContent(JavaClass classInterface, TypeDefinition typeDefinition, String tabs, List<Method> methods) {
+    private void generateInterfaceConstructorContent(JavaClass classInterface, TypeDefinition typeDefinition, String tabs, List<Tuple<Method, Boolean>> methods) {
         generateInterfaceConstructorCommentBlock(classInterface, tabs);
 
         sbContent.appendln(tabs + "public constructor(implementation: {");
 
-        for (Method m : methods) {
-            // An interface with a companion object or constant fields carries a static initializer,
-            // which is not something an implementation provides.
-            if (m.isSynthetic() || m.getName().equals("<clinit>")) {
-                continue;
-            }
-            sbContent.append(getTabs(this.indent + 2) + getMethodName(m) + getMethodParamSignature(classInterface, typeDefinition, m));
-            String bmSig = "";
-            if (!isConstructor(m)) {
-                bmSig += ": " + returnTypeOf(m, typeDefinition);
-            }
-            sbContent.appendln(bmSig + ";");
+        for (Tuple<Method, Boolean> method : methods) {
+            Method m = method.x;
+            sbContent.appendln(getTabs(this.indent + 2) + getMethodName(m) + (method.y ? "?" : "")
+                    + getMethodParamSignature(classInterface, typeDefinition, m) + ": " + returnTypeOf(m, typeDefinition) + ";");
         }
 
         sbContent.appendln(tabs + "});");
 
         sbContent.appendln(tabs + "public constructor();");
+    }
+
+    // Every Java object already implements these, so an interface redeclaring one never requires it.
+    private static final Set<String> objectMethods = Set.of("equals(Ljava/lang/Object;)Z", "hashCode()I", "toString()Ljava/lang/String;");
+
+    // The methods an implementation object provides, each paired with whether it is optional: one per
+    // JVM method (name and descriptor), in the order of its first declaration. As in the JVM's
+    // selection of an interface method, only the maximally specific declarations count, and the
+    // method has an implementation when exactly one of them is not abstract.
+    private List<Tuple<Method, Boolean>> implementationMethods(List<JavaClass> interfaces) {
+        Map<String, JavaClass> unique = new LinkedHashMap<>();
+        for (JavaClass intface : interfaces) {
+            unique.putIfAbsent(intface.getClassName(), intface);
+        }
+
+        Map<String, Set<String>> superInterfaces = new HashMap<>();
+        Map<String, List<Tuple<JavaClass, Method>>> declarations = new LinkedHashMap<>();
+        for (JavaClass intface : unique.values()) {
+            Set<String> supers = new HashSet<>();
+            for (JavaClass superInterface : getAllInterfaces(intface)) {
+                if (superInterface != intface) {
+                    supers.add(superInterface.getClassName());
+                }
+            }
+            superInterfaces.put(intface.getClassName(), supers);
+
+            for (Method m : intface.getMethods()) {
+                // Static methods include <clinit>, and private ones are not inherited.
+                if (m.isStatic() || !m.isPublic()) {
+                    continue;
+                }
+                declarations.computeIfAbsent(m.getName() + m.getSignature(), k -> new ArrayList<>()).add(new Tuple<>(intface, m));
+            }
+        }
+
+        List<Tuple<Method, Boolean>> resolved = new ArrayList<>();
+        Set<String> requiredNames = new HashSet<>();
+        for (Map.Entry<String, List<Tuple<JavaClass, Method>>> entry : declarations.entrySet()) {
+            List<Tuple<JavaClass, Method>> candidates = entry.getValue();
+            List<Method> mostSpecific = new ArrayList<>();
+            for (Tuple<JavaClass, Method> candidate : candidates) {
+                String name = candidate.x.getClassName();
+                if (candidates.stream().noneMatch(other -> superInterfaces.get(other.x.getClassName()).contains(name))) {
+                    mostSpecific.add(candidate.y);
+                }
+            }
+
+            // A synthetic bridge counts as the default it is, but is never declared: the declaration
+            // shown is the most specific one written in the source.
+            Method shown = Stream.concat(mostSpecific.stream(), candidates.stream().map(c -> c.y))
+                    .filter(m -> !m.isSynthetic())
+                    .findFirst()
+                    .orElse(null);
+            if (shown == null) {
+                continue;
+            }
+
+            boolean optional = objectMethods.contains(entry.getKey())
+                    || mostSpecific.stream().filter(m -> !m.isAbstract()).count() == 1;
+            if (!optional) {
+                requiredNames.add(shown.getName());
+            }
+            resolved.add(new Tuple<>(shown, optional));
+        }
+
+        // One JavaScript function serves every overload of a name, and TypeScript rejects overloads
+        // that mix optional and required.
+        List<Tuple<Method, Boolean>> methods = new ArrayList<>();
+        for (Tuple<Method, Boolean> method : resolved) {
+            methods.add(new Tuple<>(method.x, method.y && !requiredNames.contains(method.x.getName())));
+        }
+        return methods;
     }
 
     private void generateInterfaceConstructorCommentBlock(JavaClass classInterface, String tabs) {
@@ -950,6 +1062,9 @@ public class DtsApi {
     private void addMethod(Map<String, ApiLevels.Tags> methods, JavaClass clazz, TypeDefinition typeDefinition, String tabs, Method method, boolean sameDescriptorCopy) {
         String jvmMethod = method.getName() + method.getSignature();
         boolean own = ownMethods.contains(method);
+        if (own && isConstructor(method) && method.getArgumentTypes().length == 0) {
+            hasOwnNoArgConstructor = true;
+        }
         ApiLevels.Tags tags = memberTags(clazz, jvmMethod, isDeprecated(method));
         String content = generateMethodContent(clazz, typeDefinition, tabs, method, method.isStatic());
         String name = method.getName();
@@ -1181,7 +1296,9 @@ public class DtsApi {
         return m.getReturnType();
     }
 
-    private void writeMethods(Map<String, ApiLevels.Tags> methods) {
+    // Writes the class's methods and, after its last constructor, optionsConstructor when it is not
+    // null. A class written without constructors inherits its base's, which declaring one would hide.
+    private void writeMethods(Map<String, ApiLevels.Tags> methods, String optionsConstructor) {
         String tabs = getTabs(this.indent + 1);
         // Declared overloads that differ only in parameter names are one signature to TypeScript,
         // so each is written once, from the declaration that best names its parameters.
@@ -1217,6 +1334,7 @@ public class DtsApi {
 
         // A same-descriptor copy whose types match a declared overload adds nothing to assignability.
         Set<String> declaredTypes = new HashSet<>(keptByTypes.keySet());
+        List<String> written = new ArrayList<>();
         for (Map.Entry<String, ApiLevels.Tags> method : methods.entrySet()) {
             String content = method.getKey();
             ApiLevels.Tags tags = method.getValue();
@@ -1236,9 +1354,25 @@ public class DtsApi {
             commentLines.addAll(tags.render());
             String comment = apiLevelComment(tabs, commentLines);
             if (!comment.isEmpty()) {
-                sbContent.appendln(comment);
+                written.add(comment);
             }
-            sbContent.appendln(method.getKey());
+            written.add(content);
+        }
+
+        if (optionsConstructor != null) {
+            String constructorPrefix = tabs + "public constructor(";
+            int afterLastConstructor = -1;
+            for (int i = 0; i < written.size(); i++) {
+                if (written.get(i).startsWith(constructorPrefix)) {
+                    afterLastConstructor = i + 1;
+                }
+            }
+            if (afterLastConstructor >= 0) {
+                written.add(afterLastConstructor, optionsConstructor);
+            }
+        }
+        for (String line : written) {
+            sbContent.appendln(line);
         }
     }
 
@@ -1778,7 +1912,11 @@ public class DtsApi {
                 throw new RuntimeException("Unexpected type=" + type.getSignature());
             }
         } else if (isArray) {
-            tsType.append(referenceTo("androidNative.Array")).append("<");
+            if (nsNativeModules) {
+                tsType.append("import(\"ns:interop/android\").JavaArray<");
+            } else {
+                tsType.append(referenceTo("androidNative.Array")).append("<");
+            }
             Type elementType = ((ArrayType) type).getElementType();
             useAnyInsteadOfJavaLangObject(elementType, typeDefinition, tsType);
             tsType.append(">");

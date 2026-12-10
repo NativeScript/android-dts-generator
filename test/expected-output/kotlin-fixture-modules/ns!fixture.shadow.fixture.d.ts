@@ -11,6 +11,7 @@ declare module "ns:native/android/fixture.shadow.fixture" {
 	export class Echo extends ns_fixture.Copyable<ns_fixture_shadow_fixture.Echo> {
 		public static class: ns_java_lang.Class<ns_fixture_shadow_fixture.Echo>;
 		public constructor();
+		public constructor(options: import("ns:interop").ClassOptions);
 		public copyOf(): ns_fixture_shadow_fixture.Echo;
 		public widget(): ns_Upper_pkg.Widget;
 		public copyOf(): any;
@@ -19,11 +20,13 @@ declare module "ns:native/android/fixture.shadow.fixture" {
 	export class Ellipse extends Ellipse$base {
 		public static class: ns_java_lang.Class<ns_fixture_shadow_fixture.Ellipse>;
 		public constructor();
+		public constructor(options: import("ns:interop").ClassOptions);
 	}
 	export namespace Ellipse {
 		export class Builder {
 			public static class: ns_java_lang.Class<ns_fixture_shadow_fixture.Ellipse.Builder>;
 			public constructor();
+			public constructor(options: import("ns:interop").ClassOptions);
 		}
 	}
 }

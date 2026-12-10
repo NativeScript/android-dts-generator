@@ -12,11 +12,32 @@ declare namespace Upper {
 }
 
 declare namespace fixture {
+	export class Account extends fixture.Document {
+		public static class: java.lang.Class<fixture.Account>;
+		public constructor(id: string);
+	}
+	export namespace Account {
+		export class Builder extends fixture.Document.Builder {
+			public static class: java.lang.Class<fixture.Account.Builder>;
+			public constructor(id: string);
+		}
+	}
+}
+
+declare namespace fixture {
 	export class AlertPanel extends fixture.Panel {
 		public static class: java.lang.Class<fixture.AlertPanel>;
 		public constructor();
 		public createPanel(param0: number): string | null;
 		public createPanel(featureId: number): string;
+	}
+}
+
+declare namespace fixture {
+	export class Badge {
+		public static class: java.lang.Class<fixture.Badge>;
+		public constructor(label: string);
+		public constructor(label: string, count: number);
 	}
 }
 
@@ -125,6 +146,19 @@ declare namespace fixture {
 }
 
 declare namespace fixture {
+	export class Document {
+		public static class: java.lang.Class<fixture.Document>;
+		public constructor(id: string);
+	}
+	export namespace Document {
+		export class Builder {
+			public static class: java.lang.Class<fixture.Document.Builder>;
+			public constructor(id: string);
+		}
+	}
+}
+
+declare namespace fixture {
 	export class Factory {
 		public static class: java.lang.Class<fixture.Factory>;
 		public constructor();
@@ -135,6 +169,47 @@ declare namespace fixture {
 			public create(): fixture.Factory;
 			public static create(): fixture.Factory;
 		}
+	}
+}
+
+declare namespace fixture {
+	export class Formatter {
+		public static class: java.lang.Class<fixture.Formatter>;
+		/**
+		 * Constructs a new instance of the fixture.Formatter interface with the provided implementation. An empty constructor exists calling super() when extending the interface class.
+		 */
+		public constructor(implementation: {
+			format(param0: string): string;
+			prefix?(): string;
+		});
+		public constructor();
+		public format(param0: string): string;
+		public prefix(): string;
+	}
+	export namespace Formatter {
+		export class DefaultImpls {
+			public static class: java.lang.Class<fixture.Formatter.DefaultImpls>;
+			/** @deprecated */
+			public static prefix($this: fixture.Formatter): string;
+		}
+	}
+}
+
+declare namespace fixture {
+	export class Greeting extends fixture.Source {
+		public static class: java.lang.Class<fixture.Greeting>;
+		/**
+		 * Constructs a new instance of the fixture.Greeting interface with the provided implementation. An empty constructor exists calling super() when extending the interface class.
+		 */
+		public constructor(implementation: {
+			get?(): string;
+			get?(): any;
+			name(): string;
+		});
+		public constructor();
+		public get(): string;
+		public get(): any;
+		public name(): string;
 	}
 }
 
@@ -304,6 +379,14 @@ declare namespace fixture {
 }
 
 declare namespace fixture {
+	export class Notice extends fixture.Shape {
+		public static class: java.lang.Class<fixture.Notice>;
+		public constructor();
+		public constructor(text: string);
+	}
+}
+
+declare namespace fixture {
 	export class Outcome<T>  extends java.lang.Object {
 		public static class: java.lang.Class<fixture.Outcome<any>>;
 		public static "valueOrNull-impl"(param0: any): any;
@@ -379,7 +462,7 @@ declare namespace fixture {
 			 * Constructs a new instance of the fixture.Overloads$Named interface with the provided implementation. An empty constructor exists calling super() when extending the interface class.
 			 */
 			public constructor(implementation: {
-				label(text: string, index: number): void;
+				label?(text: string, index: number): void;
 			});
 			public constructor();
 			public label(text: string, index: number): void;
@@ -420,6 +503,58 @@ declare namespace fixture {
 		});
 		public constructor();
 		public createPanel(param0: number): string | null;
+	}
+}
+
+declare namespace fixture {
+	export class Ranker<T>  extends java.lang.Object {
+		public static class: java.lang.Class<fixture.Ranker<any>>;
+		/**
+		 * Constructs a new instance of the fixture.Ranker<any> interface with the provided implementation. An empty constructor exists calling super() when extending the interface class.
+		 */
+		public constructor(implementation: {
+			rank(param0: T): number;
+			rank(value: T, weight: number): number;
+			reversed?(): fixture.Ranker<T>;
+			equals?(param0: any): boolean;
+			hashCode?(): number;
+			toString?(): string;
+		});
+		public constructor();
+		public rank(param0: T): number;
+		public rank(value: T, weight: number): number;
+		public reversed(): fixture.Ranker<T>;
+		public static constant(rank: number): fixture.Ranker<any>;
+		public equals(param0: any): boolean;
+		public hashCode(): number;
+		public toString(): string;
+	}
+}
+
+declare namespace fixture {
+	export class ScoredRanker<T>  extends fixture.Ranker<any> {
+		public static class: java.lang.Class<fixture.ScoredRanker<any>>;
+		/**
+		 * Constructs a new instance of the fixture.ScoredRanker<any> interface with the provided implementation. An empty constructor exists calling super() when extending the interface class.
+		 */
+		public constructor(implementation: {
+			score(param0: any): number;
+			rank(param0: any): number;
+			rank(value: any, weight: number): number;
+			reversed?(): fixture.Ranker<any>;
+			equals?(param0: any): boolean;
+			hashCode?(): number;
+			toString?(): string;
+		});
+		public constructor();
+		public score(param0: any): number;
+		public rank(param0: any): number;
+		public rank(value: any, weight: number): number;
+		public reversed(): fixture.Ranker<any>;
+		public static constant(rank: number): fixture.Ranker<any>;
+		public equals(param0: any): boolean;
+		public hashCode(): number;
+		public toString(): string;
 	}
 }
 
@@ -465,6 +600,55 @@ declare namespace fixture {
 			public constructor();
 			public corners(count: number): fixture.Shape.Builder;
 		}
+	}
+}
+
+declare namespace fixture {
+	export class Shelf {
+		public static class: java.lang.Class<fixture.Shelf>;
+		public constructor();
+		public badges(counts: androidNative.Array<number>): androidNative.Array<fixture.Badge>;
+	}
+}
+
+declare namespace fixture {
+	export class Source {
+		public static class: java.lang.Class<fixture.Source>;
+		/**
+		 * Constructs a new instance of the fixture.Source interface with the provided implementation. An empty constructor exists calling super() when extending the interface class.
+		 */
+		public constructor(implementation: {
+			get(): any;
+			name(): string;
+		});
+		public constructor();
+		public get(): any;
+		public name(): string;
+	}
+}
+
+declare namespace fixture {
+	export class StrictRanker<T>  extends fixture.Ranker<any> {
+		public static class: java.lang.Class<fixture.StrictRanker<any>>;
+		/**
+		 * Constructs a new instance of the fixture.StrictRanker<any> interface with the provided implementation. An empty constructor exists calling super() when extending the interface class.
+		 */
+		public constructor(implementation: {
+			reversed(): fixture.Ranker<any>;
+			rank(param0: any): number;
+			rank(value: any, weight: number): number;
+			equals?(param0: any): boolean;
+			hashCode?(): number;
+			toString?(): string;
+		});
+		public constructor();
+		public reversed(): fixture.Ranker<any>;
+		public rank(param0: any): number;
+		public rank(value: any, weight: number): number;
+		public static constant(rank: number): fixture.Ranker<any>;
+		public equals(param0: any): boolean;
+		public hashCode(): number;
+		public toString(): string;
 	}
 }
 
@@ -602,4 +786,7 @@ declare namespace fixture {
 //fixture.Bounded:1
 //fixture.Copyable:1
 //fixture.Outcome:1
+//fixture.Ranker:1
+//fixture.ScoredRanker:1
+//fixture.StrictRanker:1
 

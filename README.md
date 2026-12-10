@@ -60,6 +60,8 @@ The output directory then holds:
 - `global!<package>.d.ts`, which aliases the package's classes under their global names, so code that still writes `android.view.View` compiles against the module declarations.
 - `index.d.ts`, which references every module file and carries the generics information that `android.d.ts` ends with; `globals.d.ts`, which references `index.d.ts` and every alias file.
 
+The modules type Java arrays as `JavaArray<T>` from `ns:interop/android`, and give each class a native subclass can extend an options constructor (`import("ns:interop").ClassOptions`, or `NativeOptions` when the class has no constructor without arguments) for its `super()`. `android-declarations.d.ts` declares minimal versions of these types, which merge with the runtime's full `ns:interop` typings, and keeps `androidNative.Array` as a deprecated alias of `JavaArray`. `android.d.ts` types arrays as `androidNative.Array<T>` and has no options constructors.
+
 ```ts
 import { View } from "ns:native/android/android.view";
 class MyView extends View {}

@@ -2,8 +2,12 @@
 /// <reference path="./ns!fixture.d.ts" />
 
 declare namespace fixture {
+	const Account: typeof import("ns:native/android/fixture").Account;
+	type Account = import("ns:native/android/fixture").Account;
 	const AlertPanel: typeof import("ns:native/android/fixture").AlertPanel;
 	type AlertPanel = import("ns:native/android/fixture").AlertPanel;
+	const Badge: typeof import("ns:native/android/fixture").Badge;
+	type Badge = import("ns:native/android/fixture").Badge;
 	const Bounded: typeof import("ns:native/android/fixture").Bounded;
 	type Bounded<E = any> = import("ns:native/android/fixture").Bounded<E>;
 	const Cache: typeof import("ns:native/android/fixture").Cache;
@@ -16,8 +20,14 @@ declare namespace fixture {
 	type Copyable<T = any> = import("ns:native/android/fixture").Copyable<T>;
 	const Describers: typeof import("ns:native/android/fixture").Describers;
 	type Describers = import("ns:native/android/fixture").Describers;
+	const Document: typeof import("ns:native/android/fixture").Document;
+	type Document = import("ns:native/android/fixture").Document;
 	const Factory: typeof import("ns:native/android/fixture").Factory;
 	type Factory = import("ns:native/android/fixture").Factory;
+	const Formatter: typeof import("ns:native/android/fixture").Formatter;
+	type Formatter = import("ns:native/android/fixture").Formatter;
+	const Greeting: typeof import("ns:native/android/fixture").Greeting;
+	type Greeting = import("ns:native/android/fixture").Greeting;
 	const Interceptor: typeof import("ns:native/android/fixture").Interceptor;
 	type Interceptor = import("ns:native/android/fixture").Interceptor;
 	const JavaOuter: typeof import("ns:native/android/fixture").JavaOuter;
@@ -28,6 +38,8 @@ declare namespace fixture {
 	type Limits = import("ns:native/android/fixture").Limits;
 	const MediaKind: typeof import("ns:native/android/fixture").MediaKind;
 	type MediaKind = import("ns:native/android/fixture").MediaKind;
+	const Notice: typeof import("ns:native/android/fixture").Notice;
+	type Notice = import("ns:native/android/fixture").Notice;
 	const Outcome: typeof import("ns:native/android/fixture").Outcome;
 	type Outcome<T = any> = import("ns:native/android/fixture").Outcome<T>;
 	const Outer: typeof import("ns:native/android/fixture").Outer;
@@ -40,18 +52,31 @@ declare namespace fixture {
 	type Panel = import("ns:native/android/fixture").Panel;
 	const PanelCallback: typeof import("ns:native/android/fixture").PanelCallback;
 	type PanelCallback = import("ns:native/android/fixture").PanelCallback;
+	const Ranker: typeof import("ns:native/android/fixture").Ranker;
+	type Ranker<T = any> = import("ns:native/android/fixture").Ranker<T>;
+	const ScoredRanker: typeof import("ns:native/android/fixture").ScoredRanker;
+	type ScoredRanker<T = any> = import("ns:native/android/fixture").ScoredRanker<T>;
 	const Session: typeof import("ns:native/android/fixture").Session;
 	type Session = import("ns:native/android/fixture").Session;
 	const Settings: typeof import("ns:native/android/fixture").Settings;
 	type Settings = import("ns:native/android/fixture").Settings;
 	const Shape: typeof import("ns:native/android/fixture").Shape;
 	type Shape = import("ns:native/android/fixture").Shape;
+	const Shelf: typeof import("ns:native/android/fixture").Shelf;
+	type Shelf = import("ns:native/android/fixture").Shelf;
+	const Source: typeof import("ns:native/android/fixture").Source;
+	type Source = import("ns:native/android/fixture").Source;
+	const StrictRanker: typeof import("ns:native/android/fixture").StrictRanker;
+	type StrictRanker<T = any> = import("ns:native/android/fixture").StrictRanker<T>;
 	const Text: typeof import("ns:native/android/fixture").Text;
 	type Text = import("ns:native/android/fixture").Text;
 	const TimedSession: typeof import("ns:native/android/fixture").TimedSession;
 	type TimedSession = import("ns:native/android/fixture").TimedSession;
 	const Window: typeof import("ns:native/android/fixture").Window;
 	type Window = import("ns:native/android/fixture").Window;
+	namespace Account {
+		type Builder = import("ns:native/android/fixture").Account.Builder;
+	}
 	namespace Cache {
 		type Editor = import("ns:native/android/fixture").Cache.Editor;
 	}
@@ -64,8 +89,14 @@ declare namespace fixture {
 		type Describer = import("ns:native/android/fixture").Describers.Describer;
 		type ListDescriber = import("ns:native/android/fixture").Describers.ListDescriber;
 	}
+	namespace Document {
+		type Builder = import("ns:native/android/fixture").Document.Builder;
+	}
 	namespace Factory {
 		type Builder = import("ns:native/android/fixture").Factory.Builder;
+	}
+	namespace Formatter {
+		type DefaultImpls = import("ns:native/android/fixture").Formatter.DefaultImpls;
 	}
 	namespace Interceptor {
 		type Companion = import("ns:native/android/fixture").Interceptor.Companion;

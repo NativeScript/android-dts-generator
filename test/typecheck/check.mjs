@@ -5,10 +5,13 @@
 // so must each output's android-declarations.d.ts next to the platform's. The module form is
 // checked through a usage file that mixes module imports with the global aliases. The AndroidX
 // output is generated without --super, so the generator cannot repeat the overloads of the
-// platform classes it extends; only its syntax is checked.
+// platform classes it extends; only its syntax is checked. The ns:interop declarations two module
+// form outputs write must merge with each other, with a global form output's, with the runtime's
+// and with older androidNative.Array forms, and alone they must still declare androidNative.Array.
 import ts from "typescript";
 import fs from "node:fs";
 import path from "node:path";
+import os from "node:os";
 import { fileURLToPath } from "node:url";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -20,6 +23,11 @@ const moduleFiles = fs
     .filter((file) => /^(ns|global)!.*\.d\.ts$/.test(file))
     .sort()
     .map((file) => `${modules}/${file}`);
+const moduleDeclarations = `${modules}/android-declarations.d.ts`;
+// A second module form output, such as a library's next to the platform's, writes the same file.
+const moduleDeclarationsCopy = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "dts-typecheck-")), "android-declarations.d.ts");
+fs.copyFileSync(path.join(here, moduleDeclarations), moduleDeclarationsCopy);
+
 const checks = [
     { files: ["../expected-output/kotlin-fixture/android.d.ts"], allErrors: true },
     { files: ["../expected-output/android.d.ts"], allErrors: false },
@@ -28,16 +36,32 @@ const checks = [
         extraRoots: ["ns-native-bridge.d.ts"],
         allErrors: true,
     },
+    {
+        declarations: moduleDeclarations,
+        files: ["../expected-output/kotlin-fixture/android-declarations.d.ts", "ns-interop-runtime.d.ts", "interop-merge.ts"],
+        extraRoots: [moduleDeclarationsCopy, "legacy-declarations.d.ts"],
+        allErrors: true,
+    },
+    {
+        declarations: moduleDeclarations,
+        files: ["java-array-alias.ts"],
+        withoutPlatform: true,
+        allErrors: true,
+    },
 ];
 
 let failed = false;
 for (const check of checks) {
     const files = check.files.map((file) => path.resolve(here, file));
-    const declarations = path.join(path.dirname(files[0]), "android-declarations.d.ts");
+    const declarations = check.declarations
+        ? path.resolve(here, check.declarations)
+        : path.join(path.dirname(files[0]), "android-declarations.d.ts");
     const program = ts.createProgram({
         rootNames: [
-            path.join(platform, "android-declarations.d.ts"),
-            path.join(platform, "android-platform-37.d.ts"),
+            ...(check.withoutPlatform ? [] : [
+                path.join(platform, "android-declarations.d.ts"),
+                path.join(platform, "android-platform-37.d.ts"),
+            ]),
             declarations,
             ...(check.extraRoots ?? []).map((file) => path.resolve(here, file)),
             ...files,

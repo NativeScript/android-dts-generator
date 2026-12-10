@@ -11,11 +11,29 @@ declare module "ns:native/android/fixture" {
 	import * as ns_fixture_aliases_a$__b from "ns:native/android/fixture.aliases.a_.b";
 	import * as ns_java_lang from "ns:native/android/java.lang";
 	import * as ns_java_util from "ns:native/android/java.util";
+	export class Account extends ns_fixture.Document {
+		public static class: ns_java_lang.Class<ns_fixture.Account>;
+		public constructor(id: string);
+	}
+	export namespace Account {
+		export class Builder extends ns_fixture.Document.Builder {
+			public static class: ns_java_lang.Class<ns_fixture.Account.Builder>;
+			public constructor(id: string);
+			public constructor(options: import("ns:interop").NativeOptions);
+		}
+	}
 	export class AlertPanel extends ns_fixture.Panel {
 		public static class: ns_java_lang.Class<ns_fixture.AlertPanel>;
 		public constructor();
+		public constructor(options: import("ns:interop").ClassOptions);
 		public createPanel(param0: number): string | null;
 		public createPanel(featureId: number): string;
+	}
+	export class Badge {
+		public static class: ns_java_lang.Class<ns_fixture.Badge>;
+		public constructor(label: string);
+		public constructor(label: string, count: number);
+		public constructor(options: import("ns:interop").NativeOptions);
 	}
 	export class Bounded<E>  extends ns_java_lang.Object {
 		public static class: ns_java_lang.Class<ns_fixture.Bounded<any>>;
@@ -72,11 +90,13 @@ declare module "ns:native/android/fixture" {
 		export abstract class BaseDescriber extends ns_fixture.Describers.ListDescriber {
 			public static class: ns_java_lang.Class<ns_fixture.Describers.BaseDescriber>;
 			public constructor();
+			public constructor(options: import("ns:interop").ClassOptions);
 			public describe(param0: number): string;
 		}
 		export class DayDescriber extends ns_fixture.Describers.BaseDescriber {
 			public static class: ns_java_lang.Class<ns_fixture.Describers.DayDescriber>;
 			public constructor();
+			public constructor(options: import("ns:interop").ClassOptions);
 			public describe(position: number): string | null;
 			public describe(param0: number): string;
 		}
@@ -103,6 +123,18 @@ declare module "ns:native/android/fixture" {
 			public describe(param0: number): string;
 		}
 	}
+	export class Document {
+		public static class: ns_java_lang.Class<ns_fixture.Document>;
+		public constructor(id: string);
+		public constructor(options: import("ns:interop").NativeOptions);
+	}
+	export namespace Document {
+		export class Builder {
+			public static class: ns_java_lang.Class<ns_fixture.Document.Builder>;
+			public constructor(id: string);
+			public constructor(options: import("ns:interop").NativeOptions);
+		}
+	}
 	export class Factory {
 		public static class: ns_java_lang.Class<ns_fixture.Factory>;
 		public constructor();
@@ -113,6 +145,41 @@ declare module "ns:native/android/fixture" {
 			public create(): ns_fixture.Factory;
 			public static create(): ns_fixture.Factory;
 		}
+	}
+	export class Formatter {
+		public static class: ns_java_lang.Class<ns_fixture.Formatter>;
+		/**
+		 * Constructs a new instance of the fixture.Formatter interface with the provided implementation. An empty constructor exists calling super() when extending the interface class.
+		 */
+		public constructor(implementation: {
+			format(param0: string): string;
+			prefix?(): string;
+		});
+		public constructor();
+		public format(param0: string): string;
+		public prefix(): string;
+	}
+	export namespace Formatter {
+		export class DefaultImpls {
+			public static class: ns_java_lang.Class<ns_fixture.Formatter.DefaultImpls>;
+			/** @deprecated */
+			public static prefix($this: ns_fixture.Formatter): string;
+		}
+	}
+	export class Greeting extends ns_fixture.Source {
+		public static class: ns_java_lang.Class<ns_fixture.Greeting>;
+		/**
+		 * Constructs a new instance of the fixture.Greeting interface with the provided implementation. An empty constructor exists calling super() when extending the interface class.
+		 */
+		public constructor(implementation: {
+			get?(): string;
+			get?(): any;
+			name(): string;
+		});
+		public constructor();
+		public get(): string;
+		public get(): any;
+		public name(): string;
 	}
 	export class Interceptor {
 		public static class: ns_java_lang.Class<ns_fixture.Interceptor>;
@@ -135,6 +202,7 @@ declare module "ns:native/android/fixture" {
 	export class JavaOuter {
 		public static class: ns_java_lang.Class<ns_fixture.JavaOuter>;
 		public constructor();
+		public constructor(options: import("ns:interop").ClassOptions);
 		public static describe(size: number, count: number, ratio: number, label: string): string;
 		public format(size: number, count: number, ratio: number, label: string): string;
 	}
@@ -143,6 +211,7 @@ declare module "ns:native/android/fixture" {
 			public static class: ns_java_lang.Class<ns_fixture.JavaOuter.Inner>;
 			public constructor(outer: ns_fixture.JavaOuter, items: ns_java_util.List<string>, size: number);
 			public constructor(outer: ns_fixture.JavaOuter, count: number);
+			public constructor(options: import("ns:interop").NativeOptions);
 		}
 	}
 	export class KindClash {
@@ -153,11 +222,13 @@ declare module "ns:native/android/fixture" {
 		export class CountBase {
 			public static class: ns_java_lang.Class<ns_fixture.KindClash.CountBase>;
 			public constructor();
+			public constructor(options: import("ns:interop").ClassOptions);
 			public count(): number;
 		}
 		export class CountField extends ns_fixture.KindClash.CountBase {
 			public static class: ns_java_lang.Class<ns_fixture.KindClash.CountField>;
 			public constructor();
+			public constructor(options: import("ns:interop").ClassOptions);
 			/** count: string - rendered as any: a supertype declares count() as a method. */
 			public count: any;
 		}
@@ -165,44 +236,52 @@ declare module "ns:native/android/fixture" {
 			public static class: ns_java_lang.Class<ns_fixture.KindClash.LabelBase>;
 			public label: string;
 			public constructor();
+			public constructor(options: import("ns:interop").ClassOptions);
 		}
 		export class LabelMethods extends ns_fixture.KindClash.LabelBase {
 			public static class: ns_java_lang.Class<ns_fixture.KindClash.LabelMethods>;
 			public constructor();
+			public constructor(options: import("ns:interop").ClassOptions);
 			/** label(): string; label(index: number): string - rendered as any: a supertype declares label as a field. */
 			public label: any;
 		}
 		export class Level1 {
 			public static class: ns_java_lang.Class<ns_fixture.KindClash.Level1>;
 			public constructor();
+			public constructor(options: import("ns:interop").ClassOptions);
 			public code(): string;
 		}
 		export class Level2 extends ns_fixture.KindClash.Level1 {
 			public static class: ns_java_lang.Class<ns_fixture.KindClash.Level2>;
 			public constructor();
+			public constructor(options: import("ns:interop").ClassOptions);
 			/** code: string - rendered as any: a supertype declares code() as a method. */
 			public code: any;
 		}
 		export class Level3 extends ns_fixture.KindClash.Level2 {
 			public static class: ns_java_lang.Class<ns_fixture.KindClash.Level3>;
 			public constructor();
+			public constructor(options: import("ns:interop").ClassOptions);
 			/** code(): string; code(radix: number): string - rendered as any: a supertype declares code as a field. */
 			public code: any;
 		}
 		export class SizeBase {
 			public static class: ns_java_lang.Class<ns_fixture.KindClash.SizeBase>;
 			public constructor();
+			public constructor(options: import("ns:interop").ClassOptions);
 			public size(): number;
 		}
 		export class SizeLeaf extends ns_fixture.KindClash.SizeBase {
 			public static class: ns_java_lang.Class<ns_fixture.KindClash.SizeLeaf>;
 			public constructor();
+			public constructor(options: import("ns:interop").ClassOptions);
 			public size(): number;
 		}
 		export class TitleHolder {
 			public static class: ns_java_lang.Class<ns_fixture.KindClash.TitleHolder>;
 			public title: string;
 			public constructor();
+			public constructor(options: import("ns:interop").ClassOptions);
 		}
 		export class Titled {
 			public static class: ns_java_lang.Class<ns_fixture.KindClash.Titled>;
@@ -218,17 +297,20 @@ declare module "ns:native/android/fixture" {
 		export abstract class TitledBase extends ns_fixture.KindClash.Titled {
 			public static class: ns_java_lang.Class<ns_fixture.KindClash.TitledBase>;
 			public constructor();
+			public constructor(options: import("ns:interop").ClassOptions);
 			public title(): string;
 		}
 		export abstract class TitledField extends ns_fixture.KindClash.TitledBase {
 			public static class: ns_java_lang.Class<ns_fixture.KindClash.TitledField>;
 			public constructor();
+			public constructor(options: import("ns:interop").ClassOptions);
 			/** title: string; title(): string - rendered as any: a supertype declares title() as a method. */
 			public title: any;
 		}
 		export abstract class TitledHolder extends ns_fixture.KindClash.TitleHolder implements ns_fixture.KindClash.Titled {
 			public static class: ns_java_lang.Class<ns_fixture.KindClash.TitledHolder>;
 			public constructor();
+			public constructor(options: import("ns:interop").ClassOptions);
 			/** title(): string - rendered as any: a supertype declares title as a field. */
 			public title: any;
 		}
@@ -264,6 +346,12 @@ declare module "ns:native/android/fixture" {
 			public static "-deprecated_parse"(value: string): ns_fixture.MediaKind | null;
 		}
 	}
+	export class Notice extends ns_fixture.Shape {
+		public static class: ns_java_lang.Class<ns_fixture.Notice>;
+		public constructor();
+		public constructor(text: string);
+		public constructor(options: import("ns:interop").NativeOptions);
+	}
 	export class Outcome<T>  extends ns_java_lang.Object {
 		public static class: ns_java_lang.Class<ns_fixture.Outcome<any>>;
 		public static "valueOrNull-impl"(param0: any): any;
@@ -296,11 +384,13 @@ declare module "ns:native/android/fixture" {
 	export class Overloads {
 		public static class: ns_java_lang.Class<ns_fixture.Overloads>;
 		public constructor();
+		public constructor(options: import("ns:interop").ClassOptions);
 	}
 	export namespace Overloads {
 		export class Handler extends ns_fixture.Overloads.Listener {
 			public static class: ns_java_lang.Class<ns_fixture.Overloads.Handler>;
 			public constructor();
+			public constructor(options: import("ns:interop").ClassOptions);
 			public onEvent(tag: string, id: number): void;
 			public onLegacy(tag: string): void;
 			/** @deprecated */
@@ -309,6 +399,7 @@ declare module "ns:native/android/fixture" {
 		export abstract class Labeler extends ns_fixture.Overloads.Named {
 			public static class: ns_java_lang.Class<ns_fixture.Overloads.Labeler>;
 			public constructor();
+			public constructor(options: import("ns:interop").ClassOptions);
 			public label(text: string, index: number): void;
 		}
 		export class Listener {
@@ -333,7 +424,7 @@ declare module "ns:native/android/fixture" {
 			 * Constructs a new instance of the fixture.Overloads$Named interface with the provided implementation. An empty constructor exists calling super() when extending the interface class.
 			 */
 			public constructor(implementation: {
-				label(text: string, index: number): void;
+				label?(text: string, index: number): void;
 			});
 			public constructor();
 			public label(text: string, index: number): void;
@@ -341,18 +432,21 @@ declare module "ns:native/android/fixture" {
 		export class Sizes {
 			public static class: ns_java_lang.Class<ns_fixture.Overloads.Sizes>;
 			public constructor();
+			public constructor(options: import("ns:interop").ClassOptions);
 			public resize(width: number): void;
 		}
 	}
 	export class PackageAliases {
 		public static class: ns_java_lang.Class<ns_fixture.PackageAliases>;
 		public constructor();
+		public constructor(options: import("ns:interop").ClassOptions);
 		public static take(left: ns_fixture_aliases_a$__b.Left, right: ns_fixture_aliases_a_$_b.Right): void;
 		public static widget(): ns_Upper_pkg.Widget;
 	}
 	export class Panel extends ns_fixture.PanelCallback {
 		public static class: ns_java_lang.Class<ns_fixture.Panel>;
 		public constructor();
+		public constructor(options: import("ns:interop").ClassOptions);
 		public createPanel(featureId: number): string;
 	}
 	export class PanelCallback {
@@ -365,6 +459,52 @@ declare module "ns:native/android/fixture" {
 		});
 		public constructor();
 		public createPanel(param0: number): string | null;
+	}
+	export class Ranker<T>  extends ns_java_lang.Object {
+		public static class: ns_java_lang.Class<ns_fixture.Ranker<any>>;
+		/**
+		 * Constructs a new instance of the fixture.Ranker<any> interface with the provided implementation. An empty constructor exists calling super() when extending the interface class.
+		 */
+		public constructor(implementation: {
+			rank(param0: T): number;
+			rank(value: T, weight: number): number;
+			reversed?(): ns_fixture.Ranker<T>;
+			equals?(param0: any): boolean;
+			hashCode?(): number;
+			toString?(): string;
+		});
+		public constructor();
+		public rank(param0: T): number;
+		public rank(value: T, weight: number): number;
+		public reversed(): ns_fixture.Ranker<T>;
+		public static constant(rank: number): ns_fixture.Ranker<any>;
+		public equals(param0: any): boolean;
+		public hashCode(): number;
+		public toString(): string;
+	}
+	export class ScoredRanker<T>  extends ns_fixture.Ranker<any> {
+		public static class: ns_java_lang.Class<ns_fixture.ScoredRanker<any>>;
+		/**
+		 * Constructs a new instance of the fixture.ScoredRanker<any> interface with the provided implementation. An empty constructor exists calling super() when extending the interface class.
+		 */
+		public constructor(implementation: {
+			score(param0: any): number;
+			rank(param0: any): number;
+			rank(value: any, weight: number): number;
+			reversed?(): ns_fixture.Ranker<any>;
+			equals?(param0: any): boolean;
+			hashCode?(): number;
+			toString?(): string;
+		});
+		public constructor();
+		public score(param0: any): number;
+		public rank(param0: any): number;
+		public rank(value: any, weight: number): number;
+		public reversed(): ns_fixture.Ranker<any>;
+		public static constant(rank: number): ns_fixture.Ranker<any>;
+		public equals(param0: any): boolean;
+		public hashCode(): number;
+		public toString(): string;
 	}
 	export class Session {
 		public static class: ns_java_lang.Class<ns_fixture.Session>;
@@ -394,6 +534,7 @@ declare module "ns:native/android/fixture" {
 	export class Shape {
 		public static class: ns_java_lang.Class<ns_fixture.Shape>;
 		public constructor();
+		public constructor(options: import("ns:interop").ClassOptions);
 	}
 	export namespace Shape {
 		export class Builder {
@@ -401,6 +542,47 @@ declare module "ns:native/android/fixture" {
 			public constructor();
 			public corners(count: number): ns_fixture.Shape.Builder;
 		}
+	}
+	export class Shelf {
+		public static class: ns_java_lang.Class<ns_fixture.Shelf>;
+		public constructor();
+		public constructor(options: import("ns:interop").ClassOptions);
+		public badges(counts: import("ns:interop/android").JavaArray<number>): import("ns:interop/android").JavaArray<ns_fixture.Badge>;
+	}
+	export class Source {
+		public static class: ns_java_lang.Class<ns_fixture.Source>;
+		/**
+		 * Constructs a new instance of the fixture.Source interface with the provided implementation. An empty constructor exists calling super() when extending the interface class.
+		 */
+		public constructor(implementation: {
+			get(): any;
+			name(): string;
+		});
+		public constructor();
+		public get(): any;
+		public name(): string;
+	}
+	export class StrictRanker<T>  extends ns_fixture.Ranker<any> {
+		public static class: ns_java_lang.Class<ns_fixture.StrictRanker<any>>;
+		/**
+		 * Constructs a new instance of the fixture.StrictRanker<any> interface with the provided implementation. An empty constructor exists calling super() when extending the interface class.
+		 */
+		public constructor(implementation: {
+			reversed(): ns_fixture.Ranker<any>;
+			rank(param0: any): number;
+			rank(value: any, weight: number): number;
+			equals?(param0: any): boolean;
+			hashCode?(): number;
+			toString?(): string;
+		});
+		public constructor();
+		public reversed(): ns_fixture.Ranker<any>;
+		public rank(param0: any): number;
+		public rank(value: any, weight: number): number;
+		public static constant(rank: number): ns_fixture.Ranker<any>;
+		public equals(param0: any): boolean;
+		public hashCode(): number;
+		public toString(): string;
 	}
 	export class Text {
 		public static class: ns_java_lang.Class<ns_fixture.Text>;
