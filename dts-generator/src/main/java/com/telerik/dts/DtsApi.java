@@ -343,9 +343,10 @@ public class DtsApi {
 
                 // A native subclass's super() receives the options when Java creates the instance.
                 // Only a class with a no-argument constructor can also be created from JavaScript
-                // with options alone.
+                // with options alone. The options types live in ns:interop, which only typings
+                // written as ns:native modules reference.
                 String optionsConstructor = null;
-                if (!isInterface && !currClass.isEnum()) {
+                if (nsNativeModules && !isInterface && !currClass.isEnum()) {
                     String options = null;
                     if (!currClass.isFinal()) {
                         options = hasOwnNoArgConstructor ? "ClassOptions" : "NativeOptions";
@@ -1911,7 +1912,11 @@ public class DtsApi {
                 throw new RuntimeException("Unexpected type=" + type.getSignature());
             }
         } else if (isArray) {
-            tsType.append("import(\"ns:interop/android\").JavaArray<");
+            if (nsNativeModules) {
+                tsType.append("import(\"ns:interop/android\").JavaArray<");
+            } else {
+                tsType.append(referenceTo("androidNative.Array")).append("<");
+            }
             Type elementType = ((ArrayType) type).getElementType();
             useAnyInsteadOfJavaLangObject(elementType, typeDefinition, tsType);
             tsType.append(">");

@@ -1,5 +1,5 @@
-// Two copies of the generated android-declarations.d.ts, the older forms of androidNative.Array and
-// the runtime's ns:interop typings, in one program. A script, so nothing imports the modules.
+// Two copies of the android-declarations.d.ts module form outputs write, a global form output's, the
+// older forms of androidNative.Array and the runtime's ns:interop typings, in one program. A script, so nothing imports the modules.
 declare const javaArray: import("ns:interop/android").JavaArray<number>;
 declare const legacyArray: androidNative.Array<number>;
 const fromJavaArray: androidNative.Array<number> = javaArray;
