@@ -78,6 +78,23 @@ public class ClassRepo {
 			});
 	}
 
+	/** The package of every class in the input and super jars. */
+	public static Set<String> knownPackages() {
+		Set<String> packages = new HashSet<>();
+		for (List<ClassMapProvider> providers : Arrays.asList(cachedProviders, cachedSuperProviders)) {
+			for (ClassMapProvider provider : providers) {
+				for (String className : provider.getClassMap().keySet()) {
+					String outer = className.contains("$") ? className.substring(0, className.indexOf('$')) : className;
+					int lastDot = outer.lastIndexOf('.');
+					if (lastDot > 0) {
+						packages.add(outer.substring(0, lastDot));
+					}
+				}
+			}
+		}
+		return packages;
+	}
+
 	public static JavaClass findClass(String className) {
 		JavaClass clazz = null;
 		for (ClassMapProvider classMapProvider : cachedProviders) {

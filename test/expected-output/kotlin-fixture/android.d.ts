@@ -2,6 +2,15 @@
 
 /// <reference path="android-declarations.d.ts"/>
 
+declare namespace Upper {
+	export namespace pkg {
+		export class Widget {
+			public static class: java.lang.Class<Upper.pkg.Widget>;
+			public constructor();
+		}
+	}
+}
+
 declare namespace fixture {
 	export class AlertPanel extends fixture.Panel {
 		public static class: java.lang.Class<fixture.AlertPanel>;
@@ -182,6 +191,15 @@ declare namespace fixture {
 }
 
 declare namespace fixture {
+	export class PackageAliases {
+		public static class: java.lang.Class<fixture.PackageAliases>;
+		public constructor();
+		public static take(left: fixture.aliases.a_.b.Left, right: fixture.aliases.a._b.Right): void;
+		public static widget(): Upper.pkg.Widget;
+	}
+}
+
+declare namespace fixture {
 	export class Panel extends fixture.PanelCallback {
 		public static class: java.lang.Class<fixture.Panel>;
 		public constructor();
@@ -244,6 +262,32 @@ declare namespace fixture {
 		public static class: java.lang.Class<fixture.Window>;
 		public constructor();
 		public enable(scrim: number, label: string): string;
+	}
+}
+
+declare namespace fixture {
+	export namespace aliases {
+		export namespace a {
+			export namespace _b {
+				export class Right {
+					public static class: java.lang.Class<fixture.aliases.a._b.Right>;
+					public constructor();
+				}
+			}
+		}
+	}
+}
+
+declare namespace fixture {
+	export namespace aliases {
+		export namespace a_ {
+			export namespace b {
+				export class Left {
+					public static class: java.lang.Class<fixture.aliases.a_.b.Left>;
+					public constructor();
+				}
+			}
+		}
 	}
 }
 

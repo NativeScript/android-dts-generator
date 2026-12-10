@@ -1,43 +1,59 @@
 // Type-checks the expected output against the published Android platform typings.
 //
 // The generated declarations must never contain syntax or grammar errors (TS1xxx). The Kotlin
-// fixture must type-check cleanly as well, and so must each output's android-declarations.d.ts
-// next to the platform's. The AndroidX output is generated without --super, so the generator
-// cannot repeat the overloads of the platform classes it extends; only its syntax is checked.
+// fixture must type-check cleanly as well, in both its global and its ns:native module form, and
+// so must each output's android-declarations.d.ts next to the platform's. The module form is
+// checked through a usage file that mixes module imports with the global aliases. The AndroidX
+// output is generated without --super, so the generator cannot repeat the overloads of the
+// platform classes it extends; only its syntax is checked.
 import ts from "typescript";
+import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const platform = path.join(here, "node_modules/@nativescript/types-android/lib/android");
 
+const modules = "../expected-output/kotlin-fixture-modules";
+const moduleFiles = fs
+    .readdirSync(path.join(here, modules))
+    .filter((file) => /^(ns|global)!.*\.d\.ts$/.test(file))
+    .sort()
+    .map((file) => `${modules}/${file}`);
 const checks = [
-    { file: "../expected-output/kotlin-fixture/android.d.ts", allErrors: true },
-    { file: "../expected-output/android.d.ts", allErrors: false },
+    { files: ["../expected-output/kotlin-fixture/android.d.ts"], allErrors: true },
+    { files: ["../expected-output/android.d.ts"], allErrors: false },
+    {
+        files: [...moduleFiles, "ns-native-usage.ts"],
+        extraRoots: ["ns-native-bridge.d.ts"],
+        allErrors: true,
+    },
 ];
 
 let failed = false;
 for (const check of checks) {
-    const file = path.resolve(here, check.file);
-    const declarations = path.join(path.dirname(file), "android-declarations.d.ts");
+    const files = check.files.map((file) => path.resolve(here, file));
+    const declarations = path.join(path.dirname(files[0]), "android-declarations.d.ts");
     const program = ts.createProgram({
         rootNames: [
             path.join(platform, "android-declarations.d.ts"),
             path.join(platform, "android-platform-37.d.ts"),
             declarations,
-            file,
+            ...(check.extraRoots ?? []).map((file) => path.resolve(here, file)),
+            ...files,
         ],
         options: { noEmit: true, strict: true, skipLibCheck: false, noResolve: true, lib: ["lib.es2020.d.ts"], types: [] },
     });
 
-    for (const [checked, allErrors] of [[declarations, true], [file, check.allErrors]]) {
-        const source = program.getSourceFile(checked);
+    const checked = [[declarations, true], ...files.map((file) => [file, check.allErrors])];
+    for (const [file, allErrors] of checked) {
+        const source = program.getSourceFile(file);
         const diagnostics = [
             ...program.getSyntacticDiagnostics(source),
             ...program.getSemanticDiagnostics(source),
         ].filter((d) => allErrors || d.code < 2000);
 
-        const name = path.relative(here, checked);
+        const name = path.relative(here, file);
         for (const d of diagnostics) {
             const { line, character } = source.getLineAndCharacterOfPosition(d.start ?? 0);
             console.log(`${name}(${line + 1},${character + 1}): TS${d.code}: ${ts.flattenDiagnosticMessageText(d.messageText, " ")}`);
