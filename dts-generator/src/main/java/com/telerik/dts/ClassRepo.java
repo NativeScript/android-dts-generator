@@ -95,6 +95,17 @@ public class ClassRepo {
 		return packages;
 	}
 
+	/** The class from the input jars, or null when only a --super jar or no jar defines it. */
+	public static JavaClass findInputClass(String className) {
+		for (ClassMapProvider classMapProvider : cachedProviders) {
+			JavaClass clazz = classMapProvider.getClassMap().get(className);
+			if (clazz != null) {
+				return clazz;
+			}
+		}
+		return null;
+	}
+
 	public static JavaClass findClass(String className) {
 		JavaClass clazz = null;
 		for (ClassMapProvider classMapProvider : cachedProviders) {

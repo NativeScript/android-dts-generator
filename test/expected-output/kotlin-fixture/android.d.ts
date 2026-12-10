@@ -29,6 +29,22 @@ declare namespace fixture {
 }
 
 declare namespace fixture {
+	export class Box<T>  extends java.lang.Object {
+		public static class: java.lang.Class<fixture.Box<any>>;
+		public constructor();
+	}
+}
+
+declare namespace fixture {
+	export class Buffer {
+		public static class: java.lang.Class<fixture.Buffer>;
+		public head: any /* fixture.Segment */;
+		public segments: java.util.List<any /* fixture.Segment */>;
+		public constructor(head: any /* fixture.Segment */ | null);
+	}
+}
+
+declare namespace fixture {
 	export class Cache {
 		public static class: java.lang.Class<fixture.Cache>;
 		public constructor();
@@ -83,6 +99,20 @@ declare namespace fixture {
 }
 
 declare namespace fixture {
+	export class Disposable {
+		public static class: java.lang.Class<fixture.Disposable>;
+		/**
+		 * Constructs a new instance of the fixture.Disposable interface with the provided implementation. An empty constructor exists calling super() when extending the interface class.
+		 */
+		public constructor(implementation: {
+			dispose(): void;
+		});
+		public constructor();
+		public dispose(): void;
+	}
+}
+
+declare namespace fixture {
 	export class Factory {
 		public static class: java.lang.Class<fixture.Factory>;
 		public constructor();
@@ -93,6 +123,20 @@ declare namespace fixture {
 			public create(): fixture.Factory;
 			public static create(): fixture.Factory;
 		}
+	}
+}
+
+declare namespace fixture {
+	export class HandleImpl extends fixture.Disposable {
+		public static class: java.lang.Class<fixture.HandleImpl>;
+		public dispose(): void;
+		public handle(): number;
+	}
+}
+
+declare namespace fixture {
+	export class IntBox extends fixture.Box<any> {
+		public static class: java.lang.Class<fixture.IntBox>;
 	}
 }
 
@@ -114,6 +158,22 @@ declare namespace fixture {
 			public getNONE(): fixture.Interceptor;
 			public static getNONE(): fixture.Interceptor;
 		}
+	}
+}
+
+declare namespace fixture {
+	export class JavaHandle extends fixture.Disposable {
+		public static class: java.lang.Class<fixture.JavaHandle>;
+		/**
+		 * Constructs a new instance of the fixture.JavaHandle interface with the provided implementation. An empty constructor exists calling super() when extending the interface class.
+		 */
+		public constructor(implementation: {
+			handle(): number;
+			dispose(): void;
+		});
+		public constructor();
+		public handle(): number;
+		public dispose(): void;
 	}
 }
 
@@ -185,6 +245,7 @@ declare namespace fixture {
 				public static class: java.lang.Class<fixture.Outer.Hidden.Visible>;
 				public constructor();
 				public ping(): number;
+				public owner(): any /* fixture.Outer.Hidden */;
 			}
 		}
 	}
@@ -219,6 +280,33 @@ declare namespace fixture {
 		});
 		public constructor();
 		public createPanel(param0: number): string | null;
+	}
+}
+
+declare namespace fixture {
+	export class Pool {
+		public static class: java.lang.Class<fixture.Pool>;
+		public constructor();
+		public size(): number;
+	}
+}
+
+declare namespace fixture {
+	export namespace Registry {
+		export class Companion {
+			public static class: java.lang.Class<fixture.Registry.Companion>;
+			public create(): any /* fixture.Registry */;
+			public static create(): any /* fixture.Registry */;
+		}
+	}
+}
+
+declare namespace fixture {
+	export class SegmentPool extends fixture.Pool {
+		public static class: java.lang.Class<fixture.SegmentPool>;
+		public constructor();
+		public take(): any /* fixture.Segment */;
+		public all(): java.util.List<any /* fixture.Segment */>;
 	}
 }
 
@@ -293,5 +381,6 @@ declare namespace fixture {
 
 //Generics information:
 //fixture.Bounded:1
+//fixture.Box:1
 //fixture.Copyable:1
 

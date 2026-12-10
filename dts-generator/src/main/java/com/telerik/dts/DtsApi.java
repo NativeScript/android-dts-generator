@@ -39,6 +39,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.IdentityHashMap;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.List;
@@ -93,6 +94,8 @@ public class DtsApi {
     private Pattern jsFieldPattern = Pattern.compile("^[a-zA-Z$_][a-zA-Z0-9$_]*$");
 
     private final ApiLevels apiLevels;
+
+    private final Map<String, Boolean> skippedInputClasses = new HashMap<>();
 
     // ns:native module output: each class is written into its package's body, and its package
     // segments are the module rather than namespaces.
@@ -160,29 +163,15 @@ public class DtsApi {
 
 
                 String simpleClassName = getSimpleClassname(currClass);
-                if (isObfuscated(simpleClassName)) {
+                if (isSkippedClass(currClass)) {
                     continue;
                 }
 
                 this.currentClassKotlin = KotlinTypeInfo.of(currClass);
-                if (this.currentClassKotlin.isInternalClass()) {
-                    continue;
-                }
                 Signature signature = this.getSignature(currClass);
                 TypeDefinition typeDefinition = null;
                 if (signature != null) {
                     typeDefinition = new TypeDefinition(signature.getSignature(), currentFileClassname);
-                }
-
-                if (currentFileClassname.startsWith("java.util.function") ||
-                        currentFileClassname.startsWith("android.support.v4.media.routing.MediaRouterJellybeanMr1") ||
-                        currentFileClassname.startsWith("android.support.v4.media.routing.MediaRouterJellybeanMr2") ||
-                        currentFileClassname.contains(".debugger.") ||
-                        currentFileClassname.endsWith("package-info") ||
-                        currentFileClassname.endsWith("module-info") ||
-                        currentFileClassname.endsWith("Kt") ||
-                        hasUnspellableNameSegment(currentFileClassname)) {
-                    continue;
                 }
 
                 // check if processed class hijacks a namespace
@@ -452,16 +441,31 @@ public class DtsApi {
 
             List<ReferenceType> interfaces = typeDefinition.getInterfaces();
             if (parent != null) {
+                if (parent instanceof ObjectType && isSkippedInputClass(((ObjectType) parent).getClassName())) {
+                    // The type arguments are left for replaceGenericsInText to fill with any.
+                    parent = ObjectType.getInstance(nearestWrittenAncestor(((ObjectType) parent).getClassName()));
+                }
                 String parentType = getTypeScriptTypeFromJavaType(parent, typeDefinition);
                 result.append(" extends ");
                 result.append(isAnyType(parentType) ? DtsApi.JavaLangObject : parentType);
             }
             if (interfaces.size() == 1 || (this.allGenericImplements && interfaces.size() > 0)) {
-                List<String> implemented = new ArrayList<>();
+                Set<String> implemented = new LinkedHashSet<>();
                 for (ReferenceType referenceType : interfaces) {
-                    String tsType = getTypeScriptTypeFromJavaType(referenceType, typeDefinition);
-                    if (!this.isPrimitiveTSType(tsType) && !isAnyType(tsType)) {
-                        implemented.add(tsType);
+                    List<ReferenceType> written = Collections.singletonList(referenceType);
+                    JavaClass skipped = referenceType instanceof ObjectType && isSkippedInputClass(((ObjectType) referenceType).getClassName())
+                            ? ClassRepo.findInputClass(((ObjectType) referenceType).getClassName())
+                            : null;
+                    if (skipped != null) {
+                        written = writtenInterfaces(skipped).stream()
+                                .map(clazz -> (ReferenceType) ObjectType.getInstance(clazz.getClassName()))
+                                .collect(Collectors.toList());
+                    }
+                    for (ReferenceType writtenType : written) {
+                        String tsType = getTypeScriptTypeFromJavaType(writtenType, typeDefinition);
+                        if (!this.isPrimitiveTSType(tsType) && !isAnyType(tsType)) {
+                            implemented.add(tsType);
+                        }
                     }
                 }
                 if (!implemented.isEmpty()) {
@@ -471,7 +475,10 @@ public class DtsApi {
             return result.toString();
         } else {
             JavaClass superClass = getSuperClass(currClass);
-            List<JavaClass> interfaces = getInterfaces(currClass);
+            List<JavaClass> interfaces = getInterfaces(currClass).stream()
+                    .flatMap(declared -> writtenInterfaces(declared).stream())
+                    .distinct()
+                    .collect(Collectors.toList());
             if (interfaces.size() == 1 && superClass == null && currClass.getSuperclassName().equals(DtsApi.JavaLangObject)) {
                 superClass = interfaces.get(0);
                 interfaces.clear();
@@ -503,6 +510,9 @@ public class DtsApi {
 
         }
 
+        if (superClass != null && isSkippedInputClass(superClass.getClassName())) {
+            superClass = ClassRepo.findClass(nearestWrittenAncestor(superClass.getClassName()));
+        }
         if (superClass != null) {
             String extendedClass = isUnusableSupertype(superClass)
                     ? DtsApi.JavaLangObject
@@ -601,6 +611,57 @@ public class DtsApi {
     // possibly followed by a comment naming the type, and a class can neither extend nor implement any.
     private static boolean isAnyType(String tsType) {
         return tsType.equals("any") || tsType.startsWith("any /*");
+    }
+
+    private boolean isSkippedClass(JavaClass clazz) {
+        String className = clazz.getClassName();
+        return isObfuscated(getSimpleClassname(clazz)) ||
+                className.startsWith("java.util.function") ||
+                className.startsWith("android.support.v4.media.routing.MediaRouterJellybeanMr1") ||
+                className.startsWith("android.support.v4.media.routing.MediaRouterJellybeanMr2") ||
+                className.contains(".debugger.") ||
+                className.endsWith("package-info") ||
+                className.endsWith("module-info") ||
+                className.endsWith("Kt") ||
+                hasUnspellableNameSegment(className) ||
+                KotlinTypeInfo.of(clazz).isInternalClass();
+    }
+
+    // Only input classes count. A --super class is written by the run that generates its own jar,
+    // and a class missing from every jar keeps its name: other typings, such as the platform's,
+    // usually declare it.
+    private boolean isSkippedInputClass(String className) {
+        Boolean skipped = skippedInputClasses.get(className);
+        if (skipped == null) {
+            JavaClass clazz = ClassRepo.findInputClass(className);
+            skipped = clazz != null && isSkippedClass(clazz);
+            skippedInputClasses.put(className, skipped);
+        }
+        return skipped;
+    }
+
+    // A skipped superclass is replaced by its nearest ancestor that is not skipped: one that is
+    // written, comes from --super, or is missing from every jar.
+    private String nearestWrittenAncestor(String className) {
+        String name = className;
+        while (isSkippedInputClass(name)) {
+            String superName = this.superOverrides.get(name);
+            name = superName != null ? superName : ClassRepo.findInputClass(name).getSuperclassName();
+        }
+        return name;
+    }
+
+    // A skipped interface is replaced by the interfaces it extends that are not skipped. Members
+    // are collected through skipped interfaces too, so the implementing class has theirs.
+    private List<JavaClass> writtenInterfaces(JavaClass clazz) {
+        if (!isSkippedInputClass(clazz.getClassName())) {
+            return Collections.singletonList(clazz);
+        }
+        List<JavaClass> written = new ArrayList<>();
+        for (JavaClass extended : getInterfaces(clazz)) {
+            written.addAll(writtenInterfaces(extended));
+        }
+        return written;
     }
 
     private boolean isUnusableSupertype(JavaClass clazz) {
@@ -1456,7 +1517,8 @@ public class DtsApi {
                 convertToTypeScriptType(type, typeDefinition, sb);
                 tsType = sb.toString();
 
-                if (isPrivateGoogleApiClass(tsType)) {
+                // A comment cannot nest in another.
+                if (isPrivateGoogleApiClass(tsType) && !tsType.contains("/*")) {
                     tsType = "any /* " + tsType + "*/";
                 }
         }
@@ -1517,6 +1579,10 @@ public class DtsApi {
             // Replaced as a whole, generic arguments included.
             if (isIgnoredType(typeName)) {
                 tsType.append("any");
+                return;
+            }
+            if (isSkippedInputClass(objType.getClassName())) {
+                tsType.append("any /* ").append(typeName).append(" */");
                 return;
             }
 

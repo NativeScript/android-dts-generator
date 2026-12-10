@@ -47,6 +47,7 @@ class Outer {
     internal class Hidden {
         class Visible {
             fun ping(): Int = 1
+            fun owner(): Hidden = Hidden()
         }
     }
 

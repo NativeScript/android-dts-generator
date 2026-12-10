@@ -22,6 +22,16 @@ declare module "ns:native/android/fixture" {
 		public constructor(error: E);
 		public getError(): E;
 	}
+	export class Box<T>  extends ns_java_lang.Object {
+		public static class: ns_java_lang.Class<ns_fixture.Box<any>>;
+		public constructor();
+	}
+	export class Buffer {
+		public static class: ns_java_lang.Class<ns_fixture.Buffer>;
+		public head: any /* fixture.Segment */;
+		public segments: ns_java_util.List<any /* fixture.Segment */>;
+		public constructor(head: any /* fixture.Segment */ | null);
+	}
 	export class Cache {
 		public static class: ns_java_lang.Class<ns_fixture.Cache>;
 		public constructor();
@@ -64,6 +74,17 @@ declare module "ns:native/android/fixture" {
 		public constructor();
 		public copyOf(): T | null;
 	}
+	export class Disposable {
+		public static class: ns_java_lang.Class<ns_fixture.Disposable>;
+		/**
+		 * Constructs a new instance of the fixture.Disposable interface with the provided implementation. An empty constructor exists calling super() when extending the interface class.
+		 */
+		public constructor(implementation: {
+			dispose(): void;
+		});
+		public constructor();
+		public dispose(): void;
+	}
 	export class Factory {
 		public static class: ns_java_lang.Class<ns_fixture.Factory>;
 		public constructor();
@@ -74,6 +95,14 @@ declare module "ns:native/android/fixture" {
 			public create(): ns_fixture.Factory;
 			public static create(): ns_fixture.Factory;
 		}
+	}
+	export class HandleImpl extends ns_fixture.Disposable {
+		public static class: ns_java_lang.Class<ns_fixture.HandleImpl>;
+		public dispose(): void;
+		public handle(): number;
+	}
+	export class IntBox extends ns_fixture.Box<any> {
+		public static class: ns_java_lang.Class<ns_fixture.IntBox>;
 	}
 	export class Interceptor {
 		public static class: ns_java_lang.Class<ns_fixture.Interceptor>;
@@ -92,6 +121,19 @@ declare module "ns:native/android/fixture" {
 			public getNONE(): ns_fixture.Interceptor;
 			public static getNONE(): ns_fixture.Interceptor;
 		}
+	}
+	export class JavaHandle extends ns_fixture.Disposable {
+		public static class: ns_java_lang.Class<ns_fixture.JavaHandle>;
+		/**
+		 * Constructs a new instance of the fixture.JavaHandle interface with the provided implementation. An empty constructor exists calling super() when extending the interface class.
+		 */
+		public constructor(implementation: {
+			handle(): number;
+			dispose(): void;
+		});
+		public constructor();
+		public handle(): number;
+		public dispose(): void;
 	}
 	export class JavaOuter {
 		public static class: ns_java_lang.Class<ns_fixture.JavaOuter>;
@@ -151,6 +193,7 @@ declare module "ns:native/android/fixture" {
 				public static class: ns_java_lang.Class<ns_fixture.Outer.Hidden.Visible>;
 				public constructor();
 				public ping(): number;
+				public owner(): any /* fixture.Outer.Hidden */;
 			}
 		}
 	}
@@ -176,6 +219,24 @@ declare module "ns:native/android/fixture" {
 		});
 		public constructor();
 		public createPanel(param0: number): string | null;
+	}
+	export class Pool {
+		public static class: ns_java_lang.Class<ns_fixture.Pool>;
+		public constructor();
+		public size(): number;
+	}
+	export namespace Registry {
+		export class Companion {
+			public static class: ns_java_lang.Class<ns_fixture.Registry.Companion>;
+			public create(): any /* fixture.Registry */;
+			public static create(): any /* fixture.Registry */;
+		}
+	}
+	export class SegmentPool extends ns_fixture.Pool {
+		public static class: ns_java_lang.Class<ns_fixture.SegmentPool>;
+		public constructor();
+		public take(): any /* fixture.Segment */;
+		public all(): ns_java_util.List<any /* fixture.Segment */>;
 	}
 	export class Settings {
 		public static class: ns_java_lang.Class<ns_fixture.Settings>;

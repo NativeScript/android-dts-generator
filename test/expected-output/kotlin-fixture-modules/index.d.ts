@@ -5,5 +5,6 @@
 
 //Generics information:
 //fixture.Bounded:1
+//fixture.Box:1
 //fixture.Copyable:1
 
