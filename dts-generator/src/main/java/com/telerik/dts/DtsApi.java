@@ -83,6 +83,9 @@ public class DtsApi {
     private Set<String> ownMethodContents;
     // By identity, for the same reason as copiedBaseMethods.
     private Set<Method> ownMethods;
+    // Whether the class itself declares a written no-argument constructor. Constructors copied from
+    // its bases are written too, but Java does not inherit them.
+    private boolean hasOwnNoArgConstructor;
     // The instance members the supertypes are written with, by name and kind. TypeScript rejects a
     // member whose kind differs from a supertype's (TS2416, TS2425), so the class writes all its
     // instance members of such a name as one `any` property.
@@ -271,6 +274,7 @@ public class DtsApi {
                 declaredMethodContents = new HashMap<>();
                 ownMethodContents = new HashSet<>();
                 ownMethods = Collections.newSetFromMap(new IdentityHashMap<>());
+                hasOwnNoArgConstructor = false;
                 ownMethods.addAll(Arrays.asList(currClass.getMethods()));
                 if (this.mergeClassVersions) {
                     for (JavaClass version : ClassRepo.findAllVersions(currentFileClassname)) {
@@ -337,30 +341,32 @@ public class DtsApi {
                     }
                 }
 
-                String declaredName = simpleClassName.equals("AccessibilityDelegate") ? getFullClassNameConcatenated(currClass) : simpleClassName;
-                String typeArguments = typeSuffix.trim();
-                boolean hasInitializers = !isInterface && !ClassRepo.nestedClassNames(currentFileClassname).contains("Initializers");
+                // A native subclass's super() receives the options when Java creates the instance.
+                // Only a class with a no-argument constructor can also be created from JavaScript
+                // with options alone.
                 String optionsConstructor = null;
-                if (hasInitializers) {
-                    String className = currentFileClassname.replace('$', '.');
-                    String initializers = referenceTo(className.substring(0, className.lastIndexOf('.') + 1) + declaredName) + ".Initializers" + typeArguments;
-                    optionsConstructor = getTabs(this.indent + 1) + "public constructor(options: " + referenceTo("androidNative.ClassOptions") + "<" + initializers + ">);";
+                if (!isInterface && !currClass.isEnum()) {
+                    String options = null;
+                    if (!currClass.isFinal()) {
+                        options = hasOwnNoArgConstructor ? "androidNative.ClassOptions" : "androidNative.NativeOptions";
+                    } else if (!methods.containsKey(getTabs(this.indent + 1) + "public constructor();")
+                            && extendsNestedClassOfOuterBase(currClass)) {
+                        // TypeScript requires the static side to stay assignable to the base
+                        // nested class's, options constructor included, unless a no-argument
+                        // constructor stands in for it.
+                        options = "androidNative.NativeOptions";
+                    }
+                    if (options != null) {
+                        optionsConstructor = getTabs(this.indent + 1) + "public constructor(options: " + referenceTo(options) + ");";
+                    }
                 }
 
-                List<String> constructorParameters = writeMethods(methods, optionsConstructor);
+                writeMethods(methods, optionsConstructor);
 
                 sbContent.appendln(tabs + "}");
                 if (getSimpleClassname(currClass).equals("AccessibilityDelegate")) {
                     String innerClassAlias = "export type " + getSimpleClassname(currClass) + " = " + getFullClassNameConcatenated(currClass);
                     sbContent.appendln(tabs + innerClassAlias);
-                }
-                if (hasInitializers && !constructorParameters.isEmpty()) {
-                    if (nsNativeModules) {
-                        List<String> path = new ArrayList<>(openNamespaces);
-                        path.add(declaredName);
-                        packageDeclarations.get(currentPackage).add(new NsNativeModules.Declaration(path, "Initializers", typeArguments, false));
-                    }
-                    writeInitializers(tabs, declaredName, typeArguments, constructorParameters);
                 }
             }
             if (sbContent != null) {
@@ -631,6 +637,29 @@ public class DtsApi {
             }
         }
         return new ArrayList<>(shadowed);
+    }
+
+    // Whether the class extends the same-named nested class of a base of its outer class, which
+    // makes TypeScript compare their static sides.
+    private boolean extendsNestedClassOfOuterBase(JavaClass clazz) {
+        String className = clazz.getClassName();
+        int separator = className.lastIndexOf('$');
+        if (separator < 0) {
+            return false;
+        }
+        String name = className.substring(separator + 1);
+        JavaClass outer = ClassRepo.findClass(className.substring(0, separator));
+        if (outer == null || name.equals("AccessibilityDelegate")) {
+            return false;
+        }
+        Set<String> visited = new HashSet<>();
+        for (JavaClass ancestor = getSuperClass(outer); ancestor != null && visited.add(ancestor.getClassName()); ancestor = getSuperClass(ancestor)) {
+            if (ClassRepo.nestedClassNames(ancestor.getClassName()).contains(name)
+                    && isSubclassOf(className, ancestor.getClassName() + "$" + name)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private boolean isSubclassOf(String className, String ancestorName) {
@@ -1032,6 +1061,9 @@ public class DtsApi {
     private void addMethod(Map<String, ApiLevels.Tags> methods, JavaClass clazz, TypeDefinition typeDefinition, String tabs, Method method, boolean sameDescriptorCopy) {
         String jvmMethod = method.getName() + method.getSignature();
         boolean own = ownMethods.contains(method);
+        if (own && isConstructor(method) && method.getArgumentTypes().length == 0) {
+            hasOwnNoArgConstructor = true;
+        }
         ApiLevels.Tags tags = memberTags(clazz, jvmMethod, isDeprecated(method));
         String content = generateMethodContent(clazz, typeDefinition, tabs, method, method.isStatic());
         String name = method.getName();
@@ -1264,8 +1296,8 @@ public class DtsApi {
     }
 
     // Writes the class's methods and, after its last constructor, optionsConstructor when it is not
-    // null. Returns the parameter list of each constructor written.
-    private List<String> writeMethods(Map<String, ApiLevels.Tags> methods, String optionsConstructor) {
+    // null. A class written without constructors inherits its base's, which declaring one would hide.
+    private void writeMethods(Map<String, ApiLevels.Tags> methods, String optionsConstructor) {
         String tabs = getTabs(this.indent + 1);
         // Declared overloads that differ only in parameter names are one signature to TypeScript,
         // so each is written once, from the declaration that best names its parameters.
@@ -1326,36 +1358,20 @@ public class DtsApi {
             written.add(content);
         }
 
-        String constructorPrefix = tabs + "public constructor(";
-        List<String> constructorParameters = new ArrayList<>();
-        int afterLastConstructor = -1;
-        for (int i = 0; i < written.size(); i++) {
-            String line = written.get(i);
-            if (line.startsWith(constructorPrefix) && line.endsWith(");")) {
-                constructorParameters.add(line.substring(constructorPrefix.length(), line.length() - 2));
-                afterLastConstructor = i + 1;
+        if (optionsConstructor != null) {
+            String constructorPrefix = tabs + "public constructor(";
+            int afterLastConstructor = -1;
+            for (int i = 0; i < written.size(); i++) {
+                if (written.get(i).startsWith(constructorPrefix)) {
+                    afterLastConstructor = i + 1;
+                }
             }
-        }
-        if (optionsConstructor != null && afterLastConstructor >= 0) {
-            written.add(afterLastConstructor, optionsConstructor);
+            if (afterLastConstructor >= 0) {
+                written.add(afterLastConstructor, optionsConstructor);
+            }
         }
         for (String line : written) {
             sbContent.appendln(line);
-        }
-        return constructorParameters;
-    }
-
-    // The arguments each constructor takes, as a union of labeled tuples. A generic class's
-    // parameters default to any, as the generator writes a raw reference to it. The namespace is
-    // left open, so the class's nested classes are written into it.
-    private void writeInitializers(String tabs, String declaredName, String typeArguments, List<String> constructorParameters) {
-        String typeParameters = typeArguments.isEmpty() ? ""
-                : typeArguments.replaceAll("([\\w$]+)(?=[,>])", "$1 = any");
-        sbContent.appendln(tabs + "export namespace " + declaredName + " {");
-        openNamespaces.add(declaredName);
-        sbContent.appendln(tabs + "\texport type Initializers" + typeParameters + " =");
-        for (int i = 0; i < constructorParameters.size(); i++) {
-            sbContent.appendln(tabs + "\t\t| [" + constructorParameters.get(i) + "]" + (i == constructorParameters.size() - 1 ? ";" : ""));
         }
     }
 

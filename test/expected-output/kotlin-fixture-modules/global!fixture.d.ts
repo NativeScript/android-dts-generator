@@ -2,6 +2,8 @@
 /// <reference path="./ns!fixture.d.ts" />
 
 declare namespace fixture {
+	const Account: typeof import("ns:native/android/fixture").Account;
+	type Account = import("ns:native/android/fixture").Account;
 	const AlertPanel: typeof import("ns:native/android/fixture").AlertPanel;
 	type AlertPanel = import("ns:native/android/fixture").AlertPanel;
 	const Badge: typeof import("ns:native/android/fixture").Badge;
@@ -18,6 +20,8 @@ declare namespace fixture {
 	type Copyable<T = any> = import("ns:native/android/fixture").Copyable<T>;
 	const Describers: typeof import("ns:native/android/fixture").Describers;
 	type Describers = import("ns:native/android/fixture").Describers;
+	const Document: typeof import("ns:native/android/fixture").Document;
+	type Document = import("ns:native/android/fixture").Document;
 	const Factory: typeof import("ns:native/android/fixture").Factory;
 	type Factory = import("ns:native/android/fixture").Factory;
 	const Formatter: typeof import("ns:native/android/fixture").Formatter;
@@ -34,6 +38,8 @@ declare namespace fixture {
 	type Limits = import("ns:native/android/fixture").Limits;
 	const MediaKind: typeof import("ns:native/android/fixture").MediaKind;
 	type MediaKind = import("ns:native/android/fixture").MediaKind;
+	const Notice: typeof import("ns:native/android/fixture").Notice;
+	type Notice = import("ns:native/android/fixture").Notice;
 	const Outcome: typeof import("ns:native/android/fixture").Outcome;
 	type Outcome<T = any> = import("ns:native/android/fixture").Outcome<T>;
 	const Outer: typeof import("ns:native/android/fixture").Outer;
@@ -66,47 +72,25 @@ declare namespace fixture {
 	type TimedSession = import("ns:native/android/fixture").TimedSession;
 	const Window: typeof import("ns:native/android/fixture").Window;
 	type Window = import("ns:native/android/fixture").Window;
-	namespace AlertPanel {
-		type Initializers = import("ns:native/android/fixture").AlertPanel.Initializers;
-	}
-	namespace Badge {
-		type Initializers = import("ns:native/android/fixture").Badge.Initializers;
-	}
-	namespace Bounded {
-		type Initializers<E = any> = import("ns:native/android/fixture").Bounded.Initializers<E>;
+	namespace Account {
+		type Builder = import("ns:native/android/fixture").Account.Builder;
 	}
 	namespace Cache {
-		type Initializers = import("ns:native/android/fixture").Cache.Initializers;
 		type Editor = import("ns:native/android/fixture").Cache.Editor;
-		namespace Editor {
-			type Initializers = import("ns:native/android/fixture").Cache.Editor.Initializers;
-		}
-	}
-	namespace Callbacks {
-		type Initializers = import("ns:native/android/fixture").Callbacks.Initializers;
 	}
 	namespace Circle {
-		type Initializers = import("ns:native/android/fixture").Circle.Initializers;
 		type Builder = import("ns:native/android/fixture").Circle.Builder;
-		namespace Builder {
-			type Initializers = import("ns:native/android/fixture").Circle.Builder.Initializers;
-		}
 	}
 	namespace Describers {
-		type Initializers = import("ns:native/android/fixture").Describers.Initializers;
 		type BaseDescriber = import("ns:native/android/fixture").Describers.BaseDescriber;
 		type DayDescriber = import("ns:native/android/fixture").Describers.DayDescriber;
 		type Describer = import("ns:native/android/fixture").Describers.Describer;
 		type ListDescriber = import("ns:native/android/fixture").Describers.ListDescriber;
-		namespace BaseDescriber {
-			type Initializers = import("ns:native/android/fixture").Describers.BaseDescriber.Initializers;
-		}
-		namespace DayDescriber {
-			type Initializers = import("ns:native/android/fixture").Describers.DayDescriber.Initializers;
-		}
+	}
+	namespace Document {
+		type Builder = import("ns:native/android/fixture").Document.Builder;
 	}
 	namespace Factory {
-		type Initializers = import("ns:native/android/fixture").Factory.Initializers;
 		type Builder = import("ns:native/android/fixture").Factory.Builder;
 	}
 	namespace Formatter {
@@ -116,14 +100,9 @@ declare namespace fixture {
 		type Companion = import("ns:native/android/fixture").Interceptor.Companion;
 	}
 	namespace JavaOuter {
-		type Initializers = import("ns:native/android/fixture").JavaOuter.Initializers;
 		type Inner = import("ns:native/android/fixture").JavaOuter.Inner;
-		namespace Inner {
-			type Initializers = import("ns:native/android/fixture").JavaOuter.Inner.Initializers;
-		}
 	}
 	namespace KindClash {
-		type Initializers = import("ns:native/android/fixture").KindClash.Initializers;
 		type CountBase = import("ns:native/android/fixture").KindClash.CountBase;
 		type CountField = import("ns:native/android/fixture").KindClash.CountField;
 		type LabelBase = import("ns:native/android/fixture").KindClash.LabelBase;
@@ -138,100 +117,28 @@ declare namespace fixture {
 		type TitledBase = import("ns:native/android/fixture").KindClash.TitledBase;
 		type TitledField = import("ns:native/android/fixture").KindClash.TitledField;
 		type TitledHolder = import("ns:native/android/fixture").KindClash.TitledHolder;
-		namespace CountBase {
-			type Initializers = import("ns:native/android/fixture").KindClash.CountBase.Initializers;
-		}
-		namespace CountField {
-			type Initializers = import("ns:native/android/fixture").KindClash.CountField.Initializers;
-		}
-		namespace LabelBase {
-			type Initializers = import("ns:native/android/fixture").KindClash.LabelBase.Initializers;
-		}
-		namespace LabelMethods {
-			type Initializers = import("ns:native/android/fixture").KindClash.LabelMethods.Initializers;
-		}
-		namespace Level1 {
-			type Initializers = import("ns:native/android/fixture").KindClash.Level1.Initializers;
-		}
-		namespace Level2 {
-			type Initializers = import("ns:native/android/fixture").KindClash.Level2.Initializers;
-		}
-		namespace Level3 {
-			type Initializers = import("ns:native/android/fixture").KindClash.Level3.Initializers;
-		}
-		namespace SizeBase {
-			type Initializers = import("ns:native/android/fixture").KindClash.SizeBase.Initializers;
-		}
-		namespace SizeLeaf {
-			type Initializers = import("ns:native/android/fixture").KindClash.SizeLeaf.Initializers;
-		}
-		namespace TitleHolder {
-			type Initializers = import("ns:native/android/fixture").KindClash.TitleHolder.Initializers;
-		}
-		namespace TitledBase {
-			type Initializers = import("ns:native/android/fixture").KindClash.TitledBase.Initializers;
-		}
-		namespace TitledField {
-			type Initializers = import("ns:native/android/fixture").KindClash.TitledField.Initializers;
-		}
-		namespace TitledHolder {
-			type Initializers = import("ns:native/android/fixture").KindClash.TitledHolder.Initializers;
-		}
 	}
 	namespace MediaKind {
 		type Companion = import("ns:native/android/fixture").MediaKind.Companion;
 	}
 	namespace Outer {
-		type Initializers = import("ns:native/android/fixture").Outer.Initializers;
 		type After = import("ns:native/android/fixture").Outer.After;
-		namespace After {
-			type Initializers = import("ns:native/android/fixture").Outer.After.Initializers;
-		}
 		namespace Hidden {
 			type Visible = import("ns:native/android/fixture").Outer.Hidden.Visible;
-			namespace Visible {
-				type Initializers = import("ns:native/android/fixture").Outer.Hidden.Visible.Initializers;
-			}
 		}
 	}
 	namespace Overloads {
-		type Initializers = import("ns:native/android/fixture").Overloads.Initializers;
 		type Handler = import("ns:native/android/fixture").Overloads.Handler;
 		type Labeler = import("ns:native/android/fixture").Overloads.Labeler;
 		type Listener = import("ns:native/android/fixture").Overloads.Listener;
 		type Named = import("ns:native/android/fixture").Overloads.Named;
 		type Sizes = import("ns:native/android/fixture").Overloads.Sizes;
-		namespace Handler {
-			type Initializers = import("ns:native/android/fixture").Overloads.Handler.Initializers;
-		}
-		namespace Labeler {
-			type Initializers = import("ns:native/android/fixture").Overloads.Labeler.Initializers;
-		}
-		namespace Sizes {
-			type Initializers = import("ns:native/android/fixture").Overloads.Sizes.Initializers;
-		}
-	}
-	namespace PackageAliases {
-		type Initializers = import("ns:native/android/fixture").PackageAliases.Initializers;
-	}
-	namespace Panel {
-		type Initializers = import("ns:native/android/fixture").Panel.Initializers;
 	}
 	namespace Session {
 		type Key = import("ns:native/android/fixture").Session.Key;
 	}
-	namespace Settings {
-		type Initializers = import("ns:native/android/fixture").Settings.Initializers;
-	}
 	namespace Shape {
-		type Initializers = import("ns:native/android/fixture").Shape.Initializers;
 		type Builder = import("ns:native/android/fixture").Shape.Builder;
-		namespace Builder {
-			type Initializers = import("ns:native/android/fixture").Shape.Builder.Initializers;
-		}
-	}
-	namespace Window {
-		type Initializers = import("ns:native/android/fixture").Window.Initializers;
 	}
 }
 

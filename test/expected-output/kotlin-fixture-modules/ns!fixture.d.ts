@@ -11,88 +11,64 @@ declare module "ns:native/android/fixture" {
 	import * as ns_fixture_aliases_a$__b from "ns:native/android/fixture.aliases.a_.b";
 	import * as ns_java_lang from "ns:native/android/java.lang";
 	import * as ns_java_util from "ns:native/android/java.util";
+	export class Account extends ns_fixture.Document {
+		public static class: ns_java_lang.Class<ns_fixture.Account>;
+		public constructor(id: string);
+	}
+	export namespace Account {
+		export class Builder extends ns_fixture.Document.Builder {
+			public static class: ns_java_lang.Class<ns_fixture.Account.Builder>;
+			public constructor(id: string);
+			public constructor(options: androidNative.NativeOptions);
+		}
+	}
 	export class AlertPanel extends ns_fixture.Panel {
 		public static class: ns_java_lang.Class<ns_fixture.AlertPanel>;
 		public constructor();
-		public constructor(options: androidNative.ClassOptions<ns_fixture.AlertPanel.Initializers>);
+		public constructor(options: androidNative.ClassOptions);
 		public createPanel(param0: number): string | null;
 		public createPanel(featureId: number): string;
-	}
-	export namespace AlertPanel {
-		export type Initializers =
-			| [];
 	}
 	export class Badge {
 		public static class: ns_java_lang.Class<ns_fixture.Badge>;
 		public constructor(label: string);
 		public constructor(label: string, count: number);
-		public constructor(options: androidNative.ClassOptions<ns_fixture.Badge.Initializers>);
-	}
-	export namespace Badge {
-		export type Initializers =
-			| [label: string]
-			| [label: string, count: number];
+		public constructor(options: androidNative.NativeOptions);
 	}
 	export class Bounded<E>  extends ns_java_lang.Object {
 		public static class: ns_java_lang.Class<ns_fixture.Bounded<any>>;
 		public constructor(error: E);
-		public constructor(options: androidNative.ClassOptions<ns_fixture.Bounded.Initializers<E>>);
 		public getError(): E;
-	}
-	export namespace Bounded {
-		export type Initializers<E = any> =
-			| [error: E];
 	}
 	export class Cache {
 		public static class: ns_java_lang.Class<ns_fixture.Cache>;
 		public constructor();
-		public constructor(options: androidNative.ClassOptions<ns_fixture.Cache.Initializers>);
 	}
 	export namespace Cache {
-		export type Initializers =
-			| [];
 		export class Editor {
 			public static class: ns_java_lang.Class<ns_fixture.Cache.Editor>;
 			public constructor(outer: ns_fixture.Cache, key: string, note: string | null);
-			public constructor(options: androidNative.ClassOptions<ns_fixture.Cache.Editor.Initializers>);
 			public getKey(): string;
 			public getNote(): string | null;
 			public commit(): boolean;
-		}
-		export namespace Editor {
-			export type Initializers =
-				| [outer: ns_fixture.Cache, key: string, note: string | null];
 		}
 	}
 	export class Callbacks {
 		public static class: ns_java_lang.Class<ns_fixture.Callbacks>;
 		public constructor();
-		public constructor(options: androidNative.ClassOptions<ns_fixture.Callbacks.Initializers>);
 		public register(callback: any): void;
 		public handlers(): ns_java_util.Map<string,any>;
-	}
-	export namespace Callbacks {
-		export type Initializers =
-			| [];
 	}
 	const Circle$base: Omit<typeof ns_fixture.Shape, "Builder"> & (abstract new (...args: any[]) => ns_fixture.Shape);
 	export class Circle extends Circle$base {
 		public static class: ns_java_lang.Class<ns_fixture.Circle>;
 		public constructor();
-		public constructor(options: androidNative.ClassOptions<ns_fixture.Circle.Initializers>);
 	}
 	export namespace Circle {
-		export type Initializers =
-			| [];
 		export class Builder {
 			public static class: ns_java_lang.Class<ns_fixture.Circle.Builder>;
 			public constructor();
-			public constructor(options: androidNative.ClassOptions<ns_fixture.Circle.Builder.Initializers>);
 			public radius(value: number): ns_fixture.Circle.Builder;
-		}
-		export namespace Builder {
-			export type Initializers =
-				| [];
 		}
 	}
 	export class Copyable<T>  extends ns_java_lang.Object {
@@ -109,31 +85,20 @@ declare module "ns:native/android/fixture" {
 	export class Describers {
 		public static class: ns_java_lang.Class<ns_fixture.Describers>;
 		public constructor();
-		public constructor(options: androidNative.ClassOptions<ns_fixture.Describers.Initializers>);
 	}
 	export namespace Describers {
-		export type Initializers =
-			| [];
 		export abstract class BaseDescriber extends ns_fixture.Describers.ListDescriber {
 			public static class: ns_java_lang.Class<ns_fixture.Describers.BaseDescriber>;
 			public constructor();
-			public constructor(options: androidNative.ClassOptions<ns_fixture.Describers.BaseDescriber.Initializers>);
+			public constructor(options: androidNative.ClassOptions);
 			public describe(param0: number): string;
-		}
-		export namespace BaseDescriber {
-			export type Initializers =
-				| [];
 		}
 		export class DayDescriber extends ns_fixture.Describers.BaseDescriber {
 			public static class: ns_java_lang.Class<ns_fixture.Describers.DayDescriber>;
 			public constructor();
-			public constructor(options: androidNative.ClassOptions<ns_fixture.Describers.DayDescriber.Initializers>);
+			public constructor(options: androidNative.ClassOptions);
 			public describe(position: number): string | null;
 			public describe(param0: number): string;
-		}
-		export namespace DayDescriber {
-			export type Initializers =
-				| [];
 		}
 		export class Describer {
 			public static class: ns_java_lang.Class<ns_fixture.Describers.Describer>;
@@ -158,14 +123,23 @@ declare module "ns:native/android/fixture" {
 			public describe(param0: number): string;
 		}
 	}
+	export class Document {
+		public static class: ns_java_lang.Class<ns_fixture.Document>;
+		public constructor(id: string);
+		public constructor(options: androidNative.NativeOptions);
+	}
+	export namespace Document {
+		export class Builder {
+			public static class: ns_java_lang.Class<ns_fixture.Document.Builder>;
+			public constructor(id: string);
+			public constructor(options: androidNative.NativeOptions);
+		}
+	}
 	export class Factory {
 		public static class: ns_java_lang.Class<ns_fixture.Factory>;
 		public constructor();
-		public constructor(options: androidNative.ClassOptions<ns_fixture.Factory.Initializers>);
 	}
 	export namespace Factory {
-		export type Initializers =
-			| [];
 		export class Builder {
 			public static class: ns_java_lang.Class<ns_fixture.Factory.Builder>;
 			public create(): ns_fixture.Factory;
@@ -228,136 +202,86 @@ declare module "ns:native/android/fixture" {
 	export class JavaOuter {
 		public static class: ns_java_lang.Class<ns_fixture.JavaOuter>;
 		public constructor();
-		public constructor(options: androidNative.ClassOptions<ns_fixture.JavaOuter.Initializers>);
+		public constructor(options: androidNative.ClassOptions);
 		public static describe(size: number, count: number, ratio: number, label: string): string;
 		public format(size: number, count: number, ratio: number, label: string): string;
 	}
 	export namespace JavaOuter {
-		export type Initializers =
-			| [];
 		export class Inner {
 			public static class: ns_java_lang.Class<ns_fixture.JavaOuter.Inner>;
 			public constructor(outer: ns_fixture.JavaOuter, items: ns_java_util.List<string>, size: number);
 			public constructor(outer: ns_fixture.JavaOuter, count: number);
-			public constructor(options: androidNative.ClassOptions<ns_fixture.JavaOuter.Inner.Initializers>);
-		}
-		export namespace Inner {
-			export type Initializers =
-				| [outer: ns_fixture.JavaOuter, items: ns_java_util.List<string>, size: number]
-				| [outer: ns_fixture.JavaOuter, count: number];
+			public constructor(options: androidNative.NativeOptions);
 		}
 	}
 	export class KindClash {
 		public static class: ns_java_lang.Class<ns_fixture.KindClash>;
 		public constructor();
-		public constructor(options: androidNative.ClassOptions<ns_fixture.KindClash.Initializers>);
 	}
 	export namespace KindClash {
-		export type Initializers =
-			| [];
 		export class CountBase {
 			public static class: ns_java_lang.Class<ns_fixture.KindClash.CountBase>;
 			public constructor();
-			public constructor(options: androidNative.ClassOptions<ns_fixture.KindClash.CountBase.Initializers>);
+			public constructor(options: androidNative.ClassOptions);
 			public count(): number;
-		}
-		export namespace CountBase {
-			export type Initializers =
-				| [];
 		}
 		export class CountField extends ns_fixture.KindClash.CountBase {
 			public static class: ns_java_lang.Class<ns_fixture.KindClash.CountField>;
 			public constructor();
-			public constructor(options: androidNative.ClassOptions<ns_fixture.KindClash.CountField.Initializers>);
+			public constructor(options: androidNative.ClassOptions);
 			/** count: string - rendered as any: a supertype declares count() as a method. */
 			public count: any;
-		}
-		export namespace CountField {
-			export type Initializers =
-				| [];
 		}
 		export class LabelBase {
 			public static class: ns_java_lang.Class<ns_fixture.KindClash.LabelBase>;
 			public label: string;
 			public constructor();
-			public constructor(options: androidNative.ClassOptions<ns_fixture.KindClash.LabelBase.Initializers>);
-		}
-		export namespace LabelBase {
-			export type Initializers =
-				| [];
+			public constructor(options: androidNative.ClassOptions);
 		}
 		export class LabelMethods extends ns_fixture.KindClash.LabelBase {
 			public static class: ns_java_lang.Class<ns_fixture.KindClash.LabelMethods>;
 			public constructor();
-			public constructor(options: androidNative.ClassOptions<ns_fixture.KindClash.LabelMethods.Initializers>);
+			public constructor(options: androidNative.ClassOptions);
 			/** label(): string; label(index: number): string - rendered as any: a supertype declares label as a field. */
 			public label: any;
-		}
-		export namespace LabelMethods {
-			export type Initializers =
-				| [];
 		}
 		export class Level1 {
 			public static class: ns_java_lang.Class<ns_fixture.KindClash.Level1>;
 			public constructor();
-			public constructor(options: androidNative.ClassOptions<ns_fixture.KindClash.Level1.Initializers>);
+			public constructor(options: androidNative.ClassOptions);
 			public code(): string;
-		}
-		export namespace Level1 {
-			export type Initializers =
-				| [];
 		}
 		export class Level2 extends ns_fixture.KindClash.Level1 {
 			public static class: ns_java_lang.Class<ns_fixture.KindClash.Level2>;
 			public constructor();
-			public constructor(options: androidNative.ClassOptions<ns_fixture.KindClash.Level2.Initializers>);
+			public constructor(options: androidNative.ClassOptions);
 			/** code: string - rendered as any: a supertype declares code() as a method. */
 			public code: any;
-		}
-		export namespace Level2 {
-			export type Initializers =
-				| [];
 		}
 		export class Level3 extends ns_fixture.KindClash.Level2 {
 			public static class: ns_java_lang.Class<ns_fixture.KindClash.Level3>;
 			public constructor();
-			public constructor(options: androidNative.ClassOptions<ns_fixture.KindClash.Level3.Initializers>);
+			public constructor(options: androidNative.ClassOptions);
 			/** code(): string; code(radix: number): string - rendered as any: a supertype declares code as a field. */
 			public code: any;
-		}
-		export namespace Level3 {
-			export type Initializers =
-				| [];
 		}
 		export class SizeBase {
 			public static class: ns_java_lang.Class<ns_fixture.KindClash.SizeBase>;
 			public constructor();
-			public constructor(options: androidNative.ClassOptions<ns_fixture.KindClash.SizeBase.Initializers>);
+			public constructor(options: androidNative.ClassOptions);
 			public size(): number;
-		}
-		export namespace SizeBase {
-			export type Initializers =
-				| [];
 		}
 		export class SizeLeaf extends ns_fixture.KindClash.SizeBase {
 			public static class: ns_java_lang.Class<ns_fixture.KindClash.SizeLeaf>;
 			public constructor();
-			public constructor(options: androidNative.ClassOptions<ns_fixture.KindClash.SizeLeaf.Initializers>);
+			public constructor(options: androidNative.ClassOptions);
 			public size(): number;
-		}
-		export namespace SizeLeaf {
-			export type Initializers =
-				| [];
 		}
 		export class TitleHolder {
 			public static class: ns_java_lang.Class<ns_fixture.KindClash.TitleHolder>;
 			public title: string;
 			public constructor();
-			public constructor(options: androidNative.ClassOptions<ns_fixture.KindClash.TitleHolder.Initializers>);
-		}
-		export namespace TitleHolder {
-			export type Initializers =
-				| [];
+			public constructor(options: androidNative.ClassOptions);
 		}
 		export class Titled {
 			public static class: ns_java_lang.Class<ns_fixture.KindClash.Titled>;
@@ -373,34 +297,22 @@ declare module "ns:native/android/fixture" {
 		export abstract class TitledBase extends ns_fixture.KindClash.Titled {
 			public static class: ns_java_lang.Class<ns_fixture.KindClash.TitledBase>;
 			public constructor();
-			public constructor(options: androidNative.ClassOptions<ns_fixture.KindClash.TitledBase.Initializers>);
+			public constructor(options: androidNative.ClassOptions);
 			public title(): string;
-		}
-		export namespace TitledBase {
-			export type Initializers =
-				| [];
 		}
 		export abstract class TitledField extends ns_fixture.KindClash.TitledBase {
 			public static class: ns_java_lang.Class<ns_fixture.KindClash.TitledField>;
 			public constructor();
-			public constructor(options: androidNative.ClassOptions<ns_fixture.KindClash.TitledField.Initializers>);
+			public constructor(options: androidNative.ClassOptions);
 			/** title: string; title(): string - rendered as any: a supertype declares title() as a method. */
 			public title: any;
-		}
-		export namespace TitledField {
-			export type Initializers =
-				| [];
 		}
 		export abstract class TitledHolder extends ns_fixture.KindClash.TitleHolder implements ns_fixture.KindClash.Titled {
 			public static class: ns_java_lang.Class<ns_fixture.KindClash.TitledHolder>;
 			public constructor();
-			public constructor(options: androidNative.ClassOptions<ns_fixture.KindClash.TitledHolder.Initializers>);
+			public constructor(options: androidNative.ClassOptions);
 			/** title(): string - rendered as any: a supertype declares title as a field. */
 			public title: any;
-		}
-		export namespace TitledHolder {
-			export type Initializers =
-				| [];
 		}
 	}
 	export class Limits {
@@ -434,6 +346,12 @@ declare module "ns:native/android/fixture" {
 			public static "-deprecated_parse"(value: string): ns_fixture.MediaKind | null;
 		}
 	}
+	export class Notice extends ns_fixture.Shape {
+		public static class: ns_java_lang.Class<ns_fixture.Notice>;
+		public constructor();
+		public constructor(text: string);
+		public constructor(options: androidNative.NativeOptions);
+	}
 	export class Outcome<T>  extends ns_java_lang.Object {
 		public static class: ns_java_lang.Class<ns_fixture.Outcome<any>>;
 		public static "valueOrNull-impl"(param0: any): any;
@@ -449,63 +367,40 @@ declare module "ns:native/android/fixture" {
 	export class Outer {
 		public static class: ns_java_lang.Class<ns_fixture.Outer>;
 		public constructor();
-		public constructor(options: androidNative.ClassOptions<ns_fixture.Outer.Initializers>);
 	}
 	export namespace Outer {
-		export type Initializers =
-			| [];
 		export class After {
 			public static class: ns_java_lang.Class<ns_fixture.Outer.After>;
 			public constructor();
-			public constructor(options: androidNative.ClassOptions<ns_fixture.Outer.After.Initializers>);
-		}
-		export namespace After {
-			export type Initializers =
-				| [];
 		}
 		export namespace Hidden {
 			export class Visible {
 				public static class: ns_java_lang.Class<ns_fixture.Outer.Hidden.Visible>;
 				public constructor();
-				public constructor(options: androidNative.ClassOptions<ns_fixture.Outer.Hidden.Visible.Initializers>);
 				public ping(): number;
-			}
-			export namespace Visible {
-				export type Initializers =
-					| [];
 			}
 		}
 	}
 	export class Overloads {
 		public static class: ns_java_lang.Class<ns_fixture.Overloads>;
 		public constructor();
-		public constructor(options: androidNative.ClassOptions<ns_fixture.Overloads.Initializers>);
+		public constructor(options: androidNative.ClassOptions);
 	}
 	export namespace Overloads {
-		export type Initializers =
-			| [];
 		export class Handler extends ns_fixture.Overloads.Listener {
 			public static class: ns_java_lang.Class<ns_fixture.Overloads.Handler>;
 			public constructor();
-			public constructor(options: androidNative.ClassOptions<ns_fixture.Overloads.Handler.Initializers>);
+			public constructor(options: androidNative.ClassOptions);
 			public onEvent(tag: string, id: number): void;
 			public onLegacy(tag: string): void;
 			/** @deprecated */
 			public onCurrent(tag: string): void;
 		}
-		export namespace Handler {
-			export type Initializers =
-				| [];
-		}
 		export abstract class Labeler extends ns_fixture.Overloads.Named {
 			public static class: ns_java_lang.Class<ns_fixture.Overloads.Labeler>;
 			public constructor();
-			public constructor(options: androidNative.ClassOptions<ns_fixture.Overloads.Labeler.Initializers>);
+			public constructor(options: androidNative.ClassOptions);
 			public label(text: string, index: number): void;
-		}
-		export namespace Labeler {
-			export type Initializers =
-				| [];
 		}
 		export class Listener {
 			public static class: ns_java_lang.Class<ns_fixture.Overloads.Listener>;
@@ -537,34 +432,22 @@ declare module "ns:native/android/fixture" {
 		export class Sizes {
 			public static class: ns_java_lang.Class<ns_fixture.Overloads.Sizes>;
 			public constructor();
-			public constructor(options: androidNative.ClassOptions<ns_fixture.Overloads.Sizes.Initializers>);
+			public constructor(options: androidNative.ClassOptions);
 			public resize(width: number): void;
-		}
-		export namespace Sizes {
-			export type Initializers =
-				| [];
 		}
 	}
 	export class PackageAliases {
 		public static class: ns_java_lang.Class<ns_fixture.PackageAliases>;
 		public constructor();
-		public constructor(options: androidNative.ClassOptions<ns_fixture.PackageAliases.Initializers>);
+		public constructor(options: androidNative.ClassOptions);
 		public static take(left: ns_fixture_aliases_a$__b.Left, right: ns_fixture_aliases_a_$_b.Right): void;
 		public static widget(): ns_Upper_pkg.Widget;
-	}
-	export namespace PackageAliases {
-		export type Initializers =
-			| [];
 	}
 	export class Panel extends ns_fixture.PanelCallback {
 		public static class: ns_java_lang.Class<ns_fixture.Panel>;
 		public constructor();
-		public constructor(options: androidNative.ClassOptions<ns_fixture.Panel.Initializers>);
+		public constructor(options: androidNative.ClassOptions);
 		public createPanel(featureId: number): string;
-	}
-	export namespace Panel {
-		export type Initializers =
-			| [];
 	}
 	export class PanelCallback {
 		public static class: ns_java_lang.Class<ns_fixture.PanelCallback>;
@@ -643,33 +526,21 @@ declare module "ns:native/android/fixture" {
 		public static class: ns_java_lang.Class<ns_fixture.Settings>;
 		public label: string;
 		public constructor();
-		public constructor(options: androidNative.ClassOptions<ns_fixture.Settings.Initializers>);
 		public getIdleCallback(): ns_java_lang.Runnable | null;
 		public setIdleCallback(idleCallback: ns_java_lang.Runnable | null): void;
 		public getLabel(): string;
 		public setLabel(label: string): void;
 	}
-	export namespace Settings {
-		export type Initializers =
-			| [];
-	}
 	export class Shape {
 		public static class: ns_java_lang.Class<ns_fixture.Shape>;
 		public constructor();
-		public constructor(options: androidNative.ClassOptions<ns_fixture.Shape.Initializers>);
+		public constructor(options: androidNative.ClassOptions);
 	}
 	export namespace Shape {
-		export type Initializers =
-			| [];
 		export class Builder {
 			public static class: ns_java_lang.Class<ns_fixture.Shape.Builder>;
 			public constructor();
-			public constructor(options: androidNative.ClassOptions<ns_fixture.Shape.Builder.Initializers>);
 			public corners(count: number): ns_fixture.Shape.Builder;
-		}
-		export namespace Builder {
-			export type Initializers =
-				| [];
 		}
 	}
 	export class Source {
@@ -729,12 +600,7 @@ declare module "ns:native/android/fixture" {
 	export class Window {
 		public static class: ns_java_lang.Class<ns_fixture.Window>;
 		public constructor();
-		public constructor(options: androidNative.ClassOptions<ns_fixture.Window.Initializers>);
 		public enable(scrim: number, label: string): string;
-	}
-	export namespace Window {
-		export type Initializers =
-			| [];
 	}
 }
 

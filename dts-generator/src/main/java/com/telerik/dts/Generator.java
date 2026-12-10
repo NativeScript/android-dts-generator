@@ -142,14 +142,16 @@ public class Generator {
         // library's), so this has to merge with itself and with the `class` earlier generators wrote.
         // An index signature declared twice does not merge; one inherited from Record does.
         String arrayDeclaration = "declare namespace androidNative {\tinterface Array<T> extends Record<number, T> { length: number; } }\n";
-        // The string key keeps the type weak, so an ordinary argument does not match it, and unlike
-        // a unique symbol it can be declared in every copy of this file.
-        String classOptionsDeclaration = "declare namespace androidNative {\n"
-                + "\t/** The options object a native subclass's constructor takes. The runtime's ns:interop typings add its keys. */\n"
-                + "\tinterface ClassOptions<A> { readonly \"androidNative.ClassOptions\"?: A }\n"
+        // A string-keyed optional brand keeps each type weak, so an ordinary argument does not match
+        // it, and unlike a unique symbol it can be declared in every copy of this file.
+        String optionsDeclaration = "declare namespace androidNative {\n"
+                + "\t/** The options a native subclass passes on to super() of a class with a no-argument constructor. The runtime's ns:interop typings add its keys. */\n"
+                + "\tinterface ClassOptions { readonly \"androidNative.ClassOptions\"?: never }\n"
+                + "\t/** The options a native subclass passes on to super() of a class without a no-argument constructor: only the ones Java passes when it creates the instance. */\n"
+                + "\tinterface NativeOptions { readonly \"androidNative.NativeOptions\"?: never }\n"
                 + "}\n";
 
-        for (String declaration : new String[] { arrayDeclaration, classOptionsDeclaration }) {
+        for (String declaration : new String[] { arrayDeclaration, optionsDeclaration }) {
             String existingContent = this.fileHelper.readFileContent(this.declarationsFileName);
             if (existingContent == null || !existingContent.contains(declaration)) {
                 this.fileHelper.writeToFile(declaration, this.declarationsFileName, true);

@@ -46,25 +46,34 @@ const formatter = new fixture.Formatter({ format: (value: string) => value });
 // @ts-expect-error format is abstract
 new fixture.Formatter({ prefix: () => "" });
 
-// A class takes its Java constructors' arguments or the options object a native subclass's
-// constructor receives, and nothing else.
-type Equals<A, B> = (<T>() => T extends A ? 1 : 2) extends (<T>() => T extends B ? 1 : 2) ? true : false;
+// A class that can be subclassed takes its Java constructors' arguments or the options a native
+// subclass passes on to super(), and nothing else.
 const badge = new Badge("new");
 const counted = new fixture.Badge("new", 3);
 // @ts-expect-error a number is neither a label nor an options object
 new Badge(5);
 // @ts-expect-error an unrelated object is not an options object
 new Badge({ foo: 1 });
-const badgeInitializers: Equals<fixture.Badge.Initializers, [label: string] | [label: string, count: number]> = true;
-const boundedInitializers: Equals<Bounded.Initializers<string>, [error: string]> = true;
-const rawBoundedInitializers: Equals<fixture.Bounded.Initializers, [error: any]> = true;
+const panel = new fixture.Panel({});
+// @ts-expect-error a string is not an options object
+new fixture.Panel("not options");
+// A class with a no-argument constructor takes ClassOptions, one without takes NativeOptions, even
+// when its typings repeat its base's no-argument constructor.
+declare const classOptions: androidNative.ClassOptions;
+declare const nativeOptions: androidNative.NativeOptions;
+const panelOptions = new fixture.Panel(classOptions);
+const badgeOptions = new Badge(nativeOptions);
+const noticeOptions = new fixture.Notice(nativeOptions);
+// @ts-expect-error Notice's Java class has no no-argument constructor
+new fixture.Notice(classOptions);
+// @ts-expect-error a final class cannot be subclassed, so it takes no options
+new Cache({});
 class NativeBadge extends Badge {}
-const nativeBadge: abstract new (options: androidNative.ClassOptions<Badge.Initializers>) => Badge = NativeBadge;
-declare const options: androidNative.ClassOptions<any>;
+const nativeBadge: Badge = new NativeBadge("new", 3);
 // @ts-expect-error an interface takes an implementation object, not an options object
-new Ranker<string>(options);
+new Ranker<string>(classOptions);
 
 // @ts-expect-error a nested class is not a member of its package
 import { Editor } from "ns:native/android/fixture";
 
-export { committed, back, error, interceptor, shape, circleBuilder, cacheClass, Editor, ranker, scored, strict, greeting, formatter, badge, counted, badgeInitializers, boundedInitializers, rawBoundedInitializers, nativeBadge };
+export { committed, back, error, interceptor, shape, circleBuilder, cacheClass, Editor, ranker, scored, strict, greeting, formatter, badge, counted, panel, panelOptions, badgeOptions, noticeOptions, nativeBadge };
