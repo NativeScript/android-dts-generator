@@ -26,6 +26,8 @@ declare namespace fixture {
 	type MediaKind = import("ns:native/android/fixture").MediaKind;
 	const Outer: typeof import("ns:native/android/fixture").Outer;
 	type Outer = import("ns:native/android/fixture").Outer;
+	const PackageAliases: typeof import("ns:native/android/fixture").PackageAliases;
+	type PackageAliases = import("ns:native/android/fixture").PackageAliases;
 	const Panel: typeof import("ns:native/android/fixture").Panel;
 	type Panel = import("ns:native/android/fixture").Panel;
 	const PanelCallback: typeof import("ns:native/android/fixture").PanelCallback;

@@ -45,9 +45,12 @@ public final class NsNativeModules {
         return "global!" + pkg + ".d.ts";
     }
 
-    /** The local name a module binds another package's module to; unique per package. */
+    /**
+     * The local name a module binds another package's module to. Distinct packages get distinct
+     * names: {@code $} and {@code _} are escaped with {@code $}, so {@code _} alone stands for a dot.
+     */
     static String alias(String pkg) {
-        return "ns_" + pkg.replace("_", "__").replace('.', '_');
+        return "ns_" + pkg.replace("$", "$$").replace("_", "$_").replace('.', '_');
     }
 
     /**
@@ -129,7 +132,7 @@ public final class NsNativeModules {
                 parts.add(0, alias.getKey());
             }
         }
-        if (parts.size() < 2 || !Character.isLowerCase(parts.get(0).charAt(0)) || parts.get(0).equals("androidNative")) {
+        if (parts.size() < 2 || parts.get(0).equals("androidNative")) {
             return null;
         }
 
@@ -140,7 +143,7 @@ public final class NsNativeModules {
                 break;
             }
         }
-        if (split < 0) {
+        if (split < 0 && Character.isLowerCase(parts.get(0).charAt(0))) {
             for (int i = 1; i < parts.size(); i++) {
                 if (Character.isUpperCase(parts.get(i).charAt(0))) {
                     split = i;

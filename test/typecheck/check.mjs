@@ -7,6 +7,7 @@
 // output is generated without --super, so the generator cannot repeat the overloads of the
 // platform classes it extends; only its syntax is checked.
 import ts from "typescript";
+import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -14,11 +15,16 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const platform = path.join(here, "node_modules/@nativescript/types-android/lib/android");
 
 const modules = "../expected-output/kotlin-fixture-modules";
+const moduleFiles = fs
+    .readdirSync(path.join(here, modules))
+    .filter((file) => /^(ns|global)!.*\.d\.ts$/.test(file))
+    .sort()
+    .map((file) => `${modules}/${file}`);
 const checks = [
     { files: ["../expected-output/kotlin-fixture/android.d.ts"], allErrors: true },
     { files: ["../expected-output/android.d.ts"], allErrors: false },
     {
-        files: [`${modules}/ns!fixture.d.ts`, `${modules}/global!fixture.d.ts`, "ns-native-usage.ts"],
+        files: [...moduleFiles, "ns-native-usage.ts"],
         extraRoots: ["ns-native-bridge.d.ts"],
         allErrors: true,
     },

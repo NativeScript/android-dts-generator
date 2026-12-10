@@ -1,8 +1,14 @@
 /* eslint-disable */
+/// <reference path="./ns!Upper.pkg.d.ts" />
+/// <reference path="./ns!fixture.aliases.a._b.d.ts" />
+/// <reference path="./ns!fixture.aliases.a_.b.d.ts" />
 /// <reference path="./android-declarations.d.ts" />
 
 declare module "ns:native/android/fixture" {
+	import * as ns_Upper_pkg from "ns:native/android/Upper.pkg";
 	import * as ns_fixture from "ns:native/android/fixture";
+	import * as ns_fixture_aliases_a_$_b from "ns:native/android/fixture.aliases.a._b";
+	import * as ns_fixture_aliases_a$__b from "ns:native/android/fixture.aliases.a_.b";
 	import * as ns_java_lang from "ns:native/android/java.lang";
 	import * as ns_java_util from "ns:native/android/java.util";
 	export class AlertPanel extends ns_fixture.Panel {
@@ -147,6 +153,12 @@ declare module "ns:native/android/fixture" {
 				public ping(): number;
 			}
 		}
+	}
+	export class PackageAliases {
+		public static class: ns_java_lang.Class<ns_fixture.PackageAliases>;
+		public constructor();
+		public static take(left: ns_fixture_aliases_a$__b.Left, right: ns_fixture_aliases_a_$_b.Right): void;
+		public static widget(): ns_Upper_pkg.Widget;
 	}
 	export class Panel extends ns_fixture.PanelCallback {
 		public static class: ns_java_lang.Class<ns_fixture.Panel>;
