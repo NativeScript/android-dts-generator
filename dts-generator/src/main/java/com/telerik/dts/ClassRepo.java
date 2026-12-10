@@ -52,6 +52,41 @@ public class ClassRepo {
 		return nestedClassNames.getOrDefault(className, Collections.emptySet());
 	}
 
+	private static Map<String, Set<String>> packageMembers;
+	private static Map<String, Set<String>> classMembers;
+
+	/**
+	 * Whether a dotted package or class name directly contains member, as one of its classes or,
+	 * unless classesOnly, one of its subpackages. Covers the input and --super jars.
+	 */
+	public static boolean declares(String dottedName, String member, boolean classesOnly) {
+		if (classMembers == null) {
+			packageMembers = new HashMap<>();
+			classMembers = new HashMap<>();
+			List<ClassMapProvider> providers = new ArrayList<>(cachedProviders);
+			providers.addAll(cachedSuperProviders);
+			for (ClassMapProvider classMapProvider : providers) {
+				for (String name : classMapProvider.getClassMap().keySet()) {
+					int classStart = name.lastIndexOf('.', name.contains("$") ? name.indexOf('$') : name.length()) + 1;
+					String[] packageParts = classStart == 0 ? new String[0] : name.substring(0, classStart - 1).split("\\.");
+					for (int i = 1; i < packageParts.length; i++) {
+						packageMembers.computeIfAbsent(String.join(".", Arrays.copyOfRange(packageParts, 0, i)), k -> new HashSet<>())
+								.add(packageParts[i]);
+					}
+					String outer = classStart == 0 ? "" : name.substring(0, classStart - 1);
+					for (String part : name.substring(classStart).split("\\$")) {
+						if (!outer.isEmpty()) {
+							classMembers.computeIfAbsent(outer, k -> new HashSet<>()).add(part);
+						}
+						outer = outer.isEmpty() ? part : outer + "." + part;
+					}
+				}
+			}
+		}
+		return classMembers.getOrDefault(dottedName, Collections.emptySet()).contains(member)
+				|| (!classesOnly && packageMembers.getOrDefault(dottedName, Collections.emptySet()).contains(member));
+	}
+
 	public static List<JavaClass> superClasses() {
 		List<JavaClass> classes = new ArrayList<>();
 		for (ClassMapProvider classMapProvider : cachedSuperProviders) {

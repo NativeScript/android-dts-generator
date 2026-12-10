@@ -125,6 +125,10 @@ public final class NsNativeModules {
             return null;
         }
         List<String> parts = new ArrayList<>(segments);
+        // A module's import alias cannot be shadowed, so it needs no globalThis.
+        if (parts.size() > 2 && parts.get(0).equals("globalThis")) {
+            parts.remove(0);
+        }
         for (Map.Entry<String, String> alias : rootAliases.entrySet()) {
             List<String> aliased = Arrays.asList(alias.getValue().split("\\."));
             if (parts.size() > aliased.size() && parts.subList(0, aliased.size()).equals(aliased)) {

@@ -83,6 +83,48 @@ declare namespace fixture {
 }
 
 declare namespace fixture {
+	export class Describers {
+		public static class: java.lang.Class<fixture.Describers>;
+		public constructor();
+	}
+	export namespace Describers {
+		export abstract class BaseDescriber extends fixture.Describers.ListDescriber {
+			public static class: java.lang.Class<fixture.Describers.BaseDescriber>;
+			public constructor();
+			public describe(param0: number): string;
+		}
+		export class DayDescriber extends fixture.Describers.BaseDescriber {
+			public static class: java.lang.Class<fixture.Describers.DayDescriber>;
+			public constructor();
+			public describe(position: number): string | null;
+			public describe(param0: number): string;
+		}
+		export class Describer {
+			public static class: java.lang.Class<fixture.Describers.Describer>;
+			/**
+			 * Constructs a new instance of the fixture.Describers$Describer interface with the provided implementation. An empty constructor exists calling super() when extending the interface class.
+			 */
+			public constructor(implementation: {
+				describe(param0: number): string;
+			});
+			public constructor();
+			public describe(param0: number): string;
+		}
+		export class ListDescriber extends fixture.Describers.Describer {
+			public static class: java.lang.Class<fixture.Describers.ListDescriber>;
+			/**
+			 * Constructs a new instance of the fixture.Describers$ListDescriber interface with the provided implementation. An empty constructor exists calling super() when extending the interface class.
+			 */
+			public constructor(implementation: {
+				describe(param0: number): string;
+			});
+			public constructor();
+			public describe(param0: number): string;
+		}
+	}
+}
+
+declare namespace fixture {
 	export class Factory {
 		public static class: java.lang.Class<fixture.Factory>;
 		public constructor();
@@ -134,6 +176,97 @@ declare namespace fixture {
 }
 
 declare namespace fixture {
+	export class KindClash {
+		public static class: java.lang.Class<fixture.KindClash>;
+		public constructor();
+	}
+	export namespace KindClash {
+		export class CountBase {
+			public static class: java.lang.Class<fixture.KindClash.CountBase>;
+			public constructor();
+			public count(): number;
+		}
+		export class CountField extends fixture.KindClash.CountBase {
+			public static class: java.lang.Class<fixture.KindClash.CountField>;
+			public constructor();
+			/** count: string - rendered as any: a supertype declares count() as a method. */
+			public count: any;
+		}
+		export class LabelBase {
+			public static class: java.lang.Class<fixture.KindClash.LabelBase>;
+			public label: string;
+			public constructor();
+		}
+		export class LabelMethods extends fixture.KindClash.LabelBase {
+			public static class: java.lang.Class<fixture.KindClash.LabelMethods>;
+			public constructor();
+			/** label(): string; label(index: number): string - rendered as any: a supertype declares label as a field. */
+			public label: any;
+		}
+		export class Level1 {
+			public static class: java.lang.Class<fixture.KindClash.Level1>;
+			public constructor();
+			public code(): string;
+		}
+		export class Level2 extends fixture.KindClash.Level1 {
+			public static class: java.lang.Class<fixture.KindClash.Level2>;
+			public constructor();
+			/** code: string - rendered as any: a supertype declares code() as a method. */
+			public code: any;
+		}
+		export class Level3 extends fixture.KindClash.Level2 {
+			public static class: java.lang.Class<fixture.KindClash.Level3>;
+			public constructor();
+			/** code(): string; code(radix: number): string - rendered as any: a supertype declares code as a field. */
+			public code: any;
+		}
+		export class SizeBase {
+			public static class: java.lang.Class<fixture.KindClash.SizeBase>;
+			public constructor();
+			public size(): number;
+		}
+		export class SizeLeaf extends fixture.KindClash.SizeBase {
+			public static class: java.lang.Class<fixture.KindClash.SizeLeaf>;
+			public constructor();
+			public size(): number;
+		}
+		export class TitleHolder {
+			public static class: java.lang.Class<fixture.KindClash.TitleHolder>;
+			public title: string;
+			public constructor();
+		}
+		export class Titled {
+			public static class: java.lang.Class<fixture.KindClash.Titled>;
+			/**
+			 * Constructs a new instance of the fixture.KindClash$Titled interface with the provided implementation. An empty constructor exists calling super() when extending the interface class.
+			 */
+			public constructor(implementation: {
+				title(): string;
+			});
+			public constructor();
+			public title(): string;
+		}
+		export abstract class TitledBase extends fixture.KindClash.Titled {
+			public static class: java.lang.Class<fixture.KindClash.TitledBase>;
+			public constructor();
+			public title(): string;
+		}
+		export abstract class TitledField extends fixture.KindClash.TitledBase {
+			public static class: java.lang.Class<fixture.KindClash.TitledField>;
+			public constructor();
+			/** title: string; title(): string - rendered as any: a supertype declares title() as a method. */
+			public title: any;
+		}
+		export abstract class TitledHolder extends fixture.KindClash.TitleHolder implements fixture.KindClash.Titled {
+			public static class: java.lang.Class<fixture.KindClash.TitledHolder>;
+			public constructor();
+			/** title(): string - rendered as any: a supertype declares title as a field. */
+			public title: any;
+		}
+	}
+}
+
+declare namespace fixture {
 	export class Limits {
 		public static class: java.lang.Class<fixture.Limits>;
 		public static INSTANCE: fixture.Limits;
@@ -167,6 +300,21 @@ declare namespace fixture {
 			/** @deprecated */
 			public static "-deprecated_parse"(value: string): fixture.MediaKind | null;
 		}
+	}
+}
+
+declare namespace fixture {
+	export class Outcome<T>  extends java.lang.Object {
+		public static class: java.lang.Class<fixture.Outcome<any>>;
+		public static "valueOrNull-impl"(param0: any): any;
+		public static "toString-impl"(param0: any): string;
+		public toString(): string;
+		public static "hashCode-impl"(param0: any): number;
+		public hashCode(): number;
+		public static "equals-impl"(param0: any, other: any): boolean;
+		public equals(other: any): boolean;
+		public static "constructor-impl"(holder: any): any;
+		public static "equals-impl0"(p1: any, p2: any): boolean;
 	}
 }
 
@@ -276,6 +424,25 @@ declare namespace fixture {
 }
 
 declare namespace fixture {
+	export class Session {
+		public static class: java.lang.Class<fixture.Session>;
+		/**
+		 * Constructs a new instance of the fixture.Session interface with the provided implementation. An empty constructor exists calling super() when extending the interface class.
+		 */
+		public constructor(implementation: {
+			close(): void;
+		});
+		public constructor();
+		public close(): void;
+	}
+	export namespace Session {
+		export class Key {
+			public static class: java.lang.Class<fixture.Session.Key>;
+		}
+	}
+}
+
+declare namespace fixture {
 	export class Settings {
 		public static class: java.lang.Class<fixture.Settings>;
 		public label: string;
@@ -307,6 +474,22 @@ declare namespace fixture {
 		public static INSTANCE: fixture.Text;
 		public shout(receiver: string, times: number): string;
 		public tagged(receiver: string, label: string | null): string;
+	}
+}
+
+declare namespace fixture {
+	export class TimedSession extends fixture.Session {
+		public static class: java.lang.Class<fixture.TimedSession>;
+		/**
+		 * Constructs a new instance of the fixture.TimedSession interface with the provided implementation. An empty constructor exists calling super() when extending the interface class.
+		 */
+		public constructor(implementation: {
+			timeout(): number;
+			close(): void;
+		});
+		public constructor();
+		public timeout(): number;
+		public close(): void;
 	}
 }
 
@@ -344,7 +527,79 @@ declare namespace fixture {
 	}
 }
 
+declare namespace fixture {
+	export namespace shadow {
+		export class Holder {
+			public static class: java.lang.Class<globalThis.fixture.shadow.Holder>;
+			public constructor();
+		}
+		export namespace Holder {
+			export class Upper {
+				public static class: java.lang.Class<globalThis.fixture.shadow.Holder.Upper>;
+				public constructor();
+				public widget(): globalThis.Upper.pkg.Widget;
+			}
+		}
+	}
+}
+
+declare namespace fixture {
+	export namespace shadow {
+		export class Sibling {
+			public static class: java.lang.Class<globalThis.fixture.shadow.Sibling>;
+			public constructor();
+			public widget(): globalThis.Upper.pkg.Widget;
+			public outer(): globalThis.fixture.JavaOuter;
+		}
+	}
+}
+
+declare namespace fixture {
+	export namespace shadow {
+		export namespace Upper {
+			export class Badge {
+				public static class: java.lang.Class<globalThis.fixture.shadow.Upper.Badge>;
+				public constructor();
+				public widget(): globalThis.Upper.pkg.Widget;
+			}
+		}
+	}
+}
+
+declare namespace fixture {
+	export namespace shadow {
+		export namespace fixture {
+			export class Echo extends globalThis.fixture.Copyable<globalThis.fixture.shadow.fixture.Echo> {
+				public static class: java.lang.Class<globalThis.fixture.shadow.fixture.Echo>;
+				public constructor();
+				public copyOf(): globalThis.fixture.shadow.fixture.Echo;
+				public widget(): globalThis.Upper.pkg.Widget;
+				public copyOf(): any;
+			}
+		}
+	}
+}
+
+declare namespace fixture {
+	export namespace shadow {
+		export namespace fixture {
+			const Ellipse$base: Omit<typeof globalThis.fixture.Shape, "Builder"> & (abstract new (...args: any[]) => globalThis.fixture.Shape);
+			export class Ellipse extends Ellipse$base {
+				public static class: java.lang.Class<globalThis.fixture.shadow.fixture.Ellipse>;
+				public constructor();
+			}
+			export namespace Ellipse {
+				export class Builder {
+					public static class: java.lang.Class<globalThis.fixture.shadow.fixture.Ellipse.Builder>;
+					public constructor();
+				}
+			}
+		}
+	}
+}
+
 //Generics information:
 //fixture.Bounded:1
 //fixture.Copyable:1
+//fixture.Outcome:1
 
