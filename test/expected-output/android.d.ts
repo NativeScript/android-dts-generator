@@ -40,9 +40,6 @@ declare namespace android {
 							public notify(packageName: string, id: number, tag: string, notification: android.app.Notification): void;
 							public cancel(packageName: string, id: number, tag: string): void;
 							public cancelAll(packageName: string): void;
-							public notify(param0: string, param1: number, param2: string, param3: android.app.Notification): void;
-							public cancel(param0: string, param1: number, param2: string): void;
-							public cancelAll(param0: string): void;
 						}
 					}
 				}
@@ -154,8 +151,6 @@ declare namespace android {
 							public static class: java.lang.Class<android.support.v4.media.MediaBrowserCompat.ItemCallback.StubApi23>;
 							public onItemLoaded(itemParcel: android.os.Parcel): void;
 							public onError(itemId: string): void;
-							public onItemLoaded(param0: android.os.Parcel): void;
-							public onError(param0: string): void;
 						}
 					}
 					export class ItemReceiver extends android.support.v4.os.ResultReceiver {
@@ -225,14 +220,7 @@ declare namespace android {
 						public onLoadChildren(callback: android.os.Messenger, parentId: string, list: java.util.List<any>, options: android.os.Bundle, notifyChildrenChangedOptions: android.os.Bundle): void;
 						public getNotifyChildrenChangedOptions(): android.os.Bundle;
 						public subscribe(param0: string, param1: android.os.Bundle | null, param2: android.support.v4.media.MediaBrowserCompat.SubscriptionCallback): void;
-						public unsubscribe(param0: string, param1: android.support.v4.media.MediaBrowserCompat.SubscriptionCallback): void;
-						public getItem(param0: string, param1: android.support.v4.media.MediaBrowserCompat.ItemCallback): void;
-						public search(param0: string, param1: android.os.Bundle, param2: android.support.v4.media.MediaBrowserCompat.SearchCallback): void;
-						public sendCustomAction(param0: string, param1: android.os.Bundle, param2: android.support.v4.media.MediaBrowserCompat.CustomActionCallback | null): void;
 						public getNotifyChildrenChangedOptions(): android.os.Bundle | null;
-						public onServiceConnected(param0: android.os.Messenger, param1: string, param2: android.support.v4.media.session.MediaSessionCompat.Token, param3: android.os.Bundle): void;
-						public onConnectionFailed(param0: android.os.Messenger): void;
-						public onLoadChildren(param0: android.os.Messenger, param1: string, param2: java.util.List<any>, param3: android.os.Bundle, param4: android.os.Bundle): void;
 					}
 					export class MediaBrowserImplApi23 extends android.support.v4.media.MediaBrowserCompat.MediaBrowserImplApi21 {
 						public static class: java.lang.Class<android.support.v4.media.MediaBrowserCompat.MediaBrowserImplApi23>;
@@ -251,7 +239,6 @@ declare namespace android {
 						public subscribe(param0: string, param1: android.os.Bundle | null, param2: android.support.v4.media.MediaBrowserCompat.SubscriptionCallback): void;
 						public subscribe(parentId: string, options: android.os.Bundle, callback: android.support.v4.media.MediaBrowserCompat.SubscriptionCallback): void;
 						public unsubscribe(param0: string, param1: android.support.v4.media.MediaBrowserCompat.SubscriptionCallback): void;
-						public getItem(param0: string, param1: android.support.v4.media.MediaBrowserCompat.ItemCallback): void;
 						public search(param0: string, param1: android.os.Bundle, param2: android.support.v4.media.MediaBrowserCompat.SearchCallback): void;
 						public sendCustomAction(param0: string, param1: android.os.Bundle, param2: android.support.v4.media.MediaBrowserCompat.CustomActionCallback | null): void;
 						public getNotifyChildrenChangedOptions(): android.os.Bundle | null;
@@ -275,8 +262,6 @@ declare namespace android {
 						public getRoot(): string;
 						public getExtras(): android.os.Bundle | null;
 						public getSessionToken(): android.support.v4.media.session.MediaSessionCompat.Token;
-						public subscribe(param0: string, param1: android.os.Bundle | null, param2: android.support.v4.media.MediaBrowserCompat.SubscriptionCallback): void;
-						public unsubscribe(param0: string, param1: android.support.v4.media.MediaBrowserCompat.SubscriptionCallback): void;
 						public getItem(param0: string, param1: android.support.v4.media.MediaBrowserCompat.ItemCallback): void;
 						public search(param0: string, param1: android.os.Bundle, param2: android.support.v4.media.MediaBrowserCompat.SearchCallback): void;
 						public sendCustomAction(param0: string, param1: android.os.Bundle, param2: android.support.v4.media.MediaBrowserCompat.CustomActionCallback | null): void;
@@ -305,14 +290,7 @@ declare namespace android {
 						public onLoadChildren(callback: android.os.Messenger, parentId: string, list: java.util.List<any>, options: android.os.Bundle, notifyChildrenChangedOptions: android.os.Bundle): void;
 						public getNotifyChildrenChangedOptions(): android.os.Bundle;
 						public subscribe(param0: string, param1: android.os.Bundle | null, param2: android.support.v4.media.MediaBrowserCompat.SubscriptionCallback): void;
-						public unsubscribe(param0: string, param1: android.support.v4.media.MediaBrowserCompat.SubscriptionCallback): void;
-						public getItem(param0: string, param1: android.support.v4.media.MediaBrowserCompat.ItemCallback): void;
-						public search(param0: string, param1: android.os.Bundle, param2: android.support.v4.media.MediaBrowserCompat.SearchCallback): void;
-						public sendCustomAction(param0: string, param1: android.os.Bundle, param2: android.support.v4.media.MediaBrowserCompat.CustomActionCallback | null): void;
 						public getNotifyChildrenChangedOptions(): android.os.Bundle | null;
-						public onServiceConnected(param0: android.os.Messenger, param1: string, param2: android.support.v4.media.session.MediaSessionCompat.Token, param3: android.os.Bundle): void;
-						public onConnectionFailed(param0: android.os.Messenger): void;
-						public onLoadChildren(param0: android.os.Messenger, param1: string, param2: java.util.List<any>, param3: android.os.Bundle, param4: android.os.Bundle): void;
 					}
 					export namespace MediaBrowserImplBase {
 						export class MediaServiceConnection {
@@ -400,8 +378,6 @@ declare namespace android {
 							public static class: java.lang.Class<android.support.v4.media.MediaBrowserCompat.SubscriptionCallback.StubApi21>;
 							public onChildrenLoaded(parentId: string, children: java.util.List<any>): void;
 							public onError(parentId: string): void;
-							public onChildrenLoaded(param0: string, param1: java.util.List<any>): void;
-							public onError(param0: string): void;
 						}
 						export class StubApi26 extends android.support.v4.media.MediaBrowserCompat.SubscriptionCallback.StubApi21 implements android.support.v4.media.MediaBrowserCompatApi26.SubscriptionCallback {
 							public static class: java.lang.Class<android.support.v4.media.MediaBrowserCompat.SubscriptionCallback.StubApi26>;
@@ -409,10 +385,6 @@ declare namespace android {
 							public onChildrenLoaded(parentId: string, children: java.util.List<any>, options: android.os.Bundle): void;
 							public onError(parentId: string): void;
 							public onError(parentId: string, options: android.os.Bundle): void;
-							public onChildrenLoaded(param0: string, param1: java.util.List<any>, param2: android.os.Bundle): void;
-							public onError(param0: string, param1: android.os.Bundle): void;
-							public onChildrenLoaded(param0: string, param1: java.util.List<any>): void;
-							public onError(param0: string): void;
 						}
 					}
 				}
@@ -966,17 +938,6 @@ declare namespace android {
 								public onCaptioningEnabledChanged(enabled: boolean): void;
 								public onShuffleModeChanged(shuffleMode: number): void;
 								public onSessionReady(): void;
-								public onEvent(param0: string, param1: android.os.Bundle): void;
-								public onPlaybackStateChanged(param0: android.support.v4.media.session.PlaybackStateCompat): void;
-								public onMetadataChanged(param0: android.support.v4.media.MediaMetadataCompat): void;
-								public onQueueChanged(param0: java.util.List<android.support.v4.media.session.MediaSessionCompat.QueueItem>): void;
-								public onQueueTitleChanged(param0: string): void;
-								public onExtrasChanged(param0: android.os.Bundle): void;
-								public onVolumeInfoChanged(param0: android.support.v4.media.session.ParcelableVolumeInfo): void;
-								public onRepeatModeChanged(param0: number): void;
-								public onShuffleModeChangedRemoved(param0: boolean): void;
-								public onCaptioningEnabledChanged(param0: boolean): void;
-								public onShuffleModeChanged(param0: number): void;
 							}
 						}
 					}
@@ -1209,31 +1170,6 @@ declare namespace android {
 								public setShuffleModeEnabledRemoved(shuffleMode: boolean): void;
 								public setShuffleMode(shuffleMode: number): void;
 								public sendCustomAction(action: string, args: android.os.Bundle): void;
-								public sendCommand(param0: string, param1: android.os.Bundle, param2: android.support.v4.media.session.MediaSessionCompat.ResultReceiverWrapper): void;
-								public sendMediaButton(param0: android.view.KeyEvent): boolean;
-								public registerCallbackListener(param0: android.support.v4.media.session.IMediaControllerCallback): void;
-								public unregisterCallbackListener(param0: android.support.v4.media.session.IMediaControllerCallback): void;
-								public adjustVolume(param0: number, param1: number, param2: string): void;
-								public setVolumeTo(param0: number, param1: number, param2: string): void;
-								public addQueueItem(param0: android.support.v4.media.MediaDescriptionCompat): void;
-								public addQueueItemAt(param0: android.support.v4.media.MediaDescriptionCompat, param1: number): void;
-								public removeQueueItem(param0: android.support.v4.media.MediaDescriptionCompat): void;
-								public removeQueueItemAt(param0: number): void;
-								public prepareFromMediaId(param0: string, param1: android.os.Bundle): void;
-								public prepareFromSearch(param0: string, param1: android.os.Bundle): void;
-								public prepareFromUri(param0: android.net.Uri, param1: android.os.Bundle): void;
-								public playFromMediaId(param0: string, param1: android.os.Bundle): void;
-								public playFromSearch(param0: string, param1: android.os.Bundle): void;
-								public playFromUri(param0: android.net.Uri, param1: android.os.Bundle): void;
-								public skipToQueueItem(param0: number): void;
-								public seekTo(param0: number): void;
-								public rate(param0: android.support.v4.media.RatingCompat): void;
-								public rateWithExtras(param0: android.support.v4.media.RatingCompat, param1: android.os.Bundle): void;
-								public setCaptioningEnabled(param0: boolean): void;
-								public setRepeatMode(param0: number): void;
-								public setShuffleModeEnabledRemoved(param0: boolean): void;
-								public setShuffleMode(param0: number): void;
-								public sendCustomAction(param0: string, param1: android.os.Bundle): void;
 							}
 						}
 					}
@@ -1326,13 +1262,6 @@ declare namespace android {
 								public onQueueTitleChanged(title: string): void;
 								public onExtrasChanged(extras: android.os.Bundle): void;
 								public onAudioInfoChanged(type: number, stream: number, control: number, max: number, current: number): void;
-								public onSessionEvent(param0: string, param1: android.os.Bundle): void;
-								public onPlaybackStateChanged(param0: any): void;
-								public onMetadataChanged(param0: any): void;
-								public onQueueChanged(param0: java.util.List<any>): void;
-								public onQueueTitleChanged(param0: string): void;
-								public onExtrasChanged(param0: android.os.Bundle): void;
-								public onAudioInfoChanged(param0: number, param1: number, param2: number, param3: number, param4: number): void;
 							}
 							export class StubCompat extends android.support.v4.media.session.IMediaControllerCallback.Stub {
 								public static class: java.lang.Class<android.support.v4.media.session.MediaControllerCompat.Callback.StubCompat>;
@@ -1349,17 +1278,6 @@ declare namespace android {
 								public onExtrasChanged(extras: android.os.Bundle): void;
 								public onVolumeInfoChanged(info: android.support.v4.media.session.ParcelableVolumeInfo): void;
 								public onSessionReady(): void;
-								public onEvent(param0: string, param1: android.os.Bundle): void;
-								public onPlaybackStateChanged(param0: android.support.v4.media.session.PlaybackStateCompat): void;
-								public onMetadataChanged(param0: android.support.v4.media.MediaMetadataCompat): void;
-								public onQueueChanged(param0: java.util.List<android.support.v4.media.session.MediaSessionCompat.QueueItem>): void;
-								public onQueueTitleChanged(param0: string): void;
-								public onExtrasChanged(param0: android.os.Bundle): void;
-								public onVolumeInfoChanged(param0: android.support.v4.media.session.ParcelableVolumeInfo): void;
-								public onRepeatModeChanged(param0: number): void;
-								public onShuffleModeChangedRemoved(param0: boolean): void;
-								public onCaptioningEnabledChanged(param0: boolean): void;
-								public onShuffleModeChanged(param0: number): void;
 							}
 						}
 						export class MediaControllerExtraData extends androidx.core.app.ComponentActivity.ExtraData {
@@ -1453,15 +1371,6 @@ declare namespace android {
 							public isSessionReady(): boolean;
 							public getPackageName(): string;
 							public getMediaController(): any;
-							public registerCallback(param0: android.support.v4.media.session.MediaControllerCompat.Callback, param1: android.os.Handler): void;
-							public unregisterCallback(param0: android.support.v4.media.session.MediaControllerCompat.Callback): void;
-							public dispatchMediaButtonEvent(param0: android.view.KeyEvent): boolean;
-							public addQueueItem(param0: android.support.v4.media.MediaDescriptionCompat): void;
-							public addQueueItem(param0: android.support.v4.media.MediaDescriptionCompat, param1: number): void;
-							public removeQueueItem(param0: android.support.v4.media.MediaDescriptionCompat): void;
-							public setVolumeTo(param0: number, param1: number): void;
-							public adjustVolume(param0: number, param1: number): void;
-							public sendCommand(param0: string, param1: android.os.Bundle, param2: android.os.ResultReceiver): void;
 						}
 						export namespace MediaControllerImplApi21 {
 							export class ExtraBinderRequestResultReceiver {
@@ -1478,11 +1387,6 @@ declare namespace android {
 								public onVolumeInfoChanged(info: android.support.v4.media.session.ParcelableVolumeInfo): void;
 								public onEvent(param0: string, param1: android.os.Bundle): void;
 								public onPlaybackStateChanged(param0: android.support.v4.media.session.PlaybackStateCompat): void;
-								public onMetadataChanged(param0: android.support.v4.media.MediaMetadataCompat): void;
-								public onQueueChanged(param0: java.util.List<android.support.v4.media.session.MediaSessionCompat.QueueItem>): void;
-								public onQueueTitleChanged(param0: string): void;
-								public onExtrasChanged(param0: android.os.Bundle): void;
-								public onVolumeInfoChanged(param0: android.support.v4.media.session.ParcelableVolumeInfo): void;
 								public onRepeatModeChanged(param0: number): void;
 								public onShuffleModeChangedRemoved(param0: boolean): void;
 								public onCaptioningEnabledChanged(param0: boolean): void;
@@ -1502,7 +1406,6 @@ declare namespace android {
 							public getQueue(): java.util.List<android.support.v4.media.session.MediaSessionCompat.QueueItem>;
 							public addQueueItem(description: android.support.v4.media.MediaDescriptionCompat, index: number): void;
 							public addQueueItem(param0: android.support.v4.media.MediaDescriptionCompat): void;
-							public addQueueItem(param0: android.support.v4.media.MediaDescriptionCompat, param1: number): void;
 							public removeQueueItem(param0: android.support.v4.media.MediaDescriptionCompat): void;
 							public getQueueTitle(): string;
 							public getExtras(): android.os.Bundle;
@@ -1532,7 +1435,6 @@ declare namespace android {
 							public getQueue(): java.util.List<android.support.v4.media.session.MediaSessionCompat.QueueItem>;
 							public addQueueItem(description: android.support.v4.media.MediaDescriptionCompat, index: number): void;
 							public addQueueItem(param0: android.support.v4.media.MediaDescriptionCompat): void;
-							public addQueueItem(param0: android.support.v4.media.MediaDescriptionCompat, param1: number): void;
 							public removeQueueItem(param0: android.support.v4.media.MediaDescriptionCompat): void;
 							public getQueueTitle(): string;
 							public getExtras(): android.os.Bundle;
@@ -1578,15 +1480,6 @@ declare namespace android {
 							public isSessionReady(): boolean;
 							public getPackageName(): string;
 							public getMediaController(): any;
-							public registerCallback(param0: android.support.v4.media.session.MediaControllerCompat.Callback, param1: android.os.Handler): void;
-							public unregisterCallback(param0: android.support.v4.media.session.MediaControllerCompat.Callback): void;
-							public dispatchMediaButtonEvent(param0: android.view.KeyEvent): boolean;
-							public addQueueItem(param0: android.support.v4.media.MediaDescriptionCompat): void;
-							public addQueueItem(param0: android.support.v4.media.MediaDescriptionCompat, param1: number): void;
-							public removeQueueItem(param0: android.support.v4.media.MediaDescriptionCompat): void;
-							public setVolumeTo(param0: number, param1: number): void;
-							public adjustVolume(param0: number, param1: number): void;
-							public sendCommand(param0: string, param1: android.os.Bundle, param2: android.os.ResultReceiver): void;
 						}
 						export class PlaybackInfo {
 							public static class: java.lang.Class<android.support.v4.media.session.MediaControllerCompat.PlaybackInfo>;
@@ -1641,7 +1534,6 @@ declare namespace android {
 							public rewind(): void;
 							public skipToNext(): void;
 							public skipToPrevious(): void;
-							public setRating(param0: android.support.v4.media.RatingCompat, param1: android.os.Bundle): void;
 							public setRating(rating: android.support.v4.media.RatingCompat): void;
 							public setRating(rating: android.support.v4.media.RatingCompat, extras: android.os.Bundle): void;
 							public setCaptioningEnabled(enabled: boolean): void;
@@ -1651,7 +1543,6 @@ declare namespace android {
 							public playFromSearch(query: string, extras: android.os.Bundle): void;
 							public playFromUri(uri: android.net.Uri, extras: android.os.Bundle): void;
 							public skipToQueueItem(id: number): void;
-							public sendCustomAction(param0: string, param1: android.os.Bundle): void;
 							public sendCustomAction(customAction: android.support.v4.media.session.PlaybackStateCompat.CustomAction, args: android.os.Bundle): void;
 							public sendCustomAction(action: string, args: android.os.Bundle): void;
 						}
@@ -1687,13 +1578,11 @@ declare namespace android {
 							public skipToNext(): void;
 							public rewind(): void;
 							public skipToPrevious(): void;
-							public setRating(param0: android.support.v4.media.RatingCompat, param1: android.os.Bundle): void;
 							public setRating(rating: android.support.v4.media.RatingCompat): void;
 							public setRating(rating: android.support.v4.media.RatingCompat, extras: android.os.Bundle): void;
 							public setCaptioningEnabled(enabled: boolean): void;
 							public setRepeatMode(repeatMode: number): void;
 							public setShuffleMode(shuffleMode: number): void;
-							public sendCustomAction(param0: string, param1: android.os.Bundle): void;
 							public sendCustomAction(customAction: android.support.v4.media.session.PlaybackStateCompat.CustomAction, args: android.os.Bundle): void;
 							public sendCustomAction(action: string, args: android.os.Bundle): void;
 						}
@@ -1978,20 +1867,10 @@ declare namespace android {
 								public onSetRating(ratingObj: any): void;
 								public onSetRating(ratingObj: any, extras: android.os.Bundle): void;
 								public onCustomAction(action: string, extras: android.os.Bundle): void;
-								public onCommand(param0: string, param1: android.os.Bundle, param2: android.os.ResultReceiver): void;
-								public onMediaButtonEvent(param0: android.content.Intent): boolean;
-								public onPlayFromMediaId(param0: string, param1: android.os.Bundle): void;
-								public onPlayFromSearch(param0: string, param1: android.os.Bundle): void;
-								public onSkipToQueueItem(param0: number): void;
-								public onSeekTo(param0: number): void;
-								public onSetRating(param0: any): void;
-								public onSetRating(param0: any, param1: android.os.Bundle): void;
-								public onCustomAction(param0: string, param1: android.os.Bundle): void;
 							}
 							export class StubApi23 extends android.support.v4.media.session.MediaSessionCompat.Callback.StubApi21 implements android.support.v4.media.session.MediaSessionCompatApi23.Callback {
 								public static class: java.lang.Class<android.support.v4.media.session.MediaSessionCompat.Callback.StubApi23>;
 								public onPlayFromUri(uri: android.net.Uri, extras: android.os.Bundle): void;
-								public onPlayFromUri(param0: android.net.Uri, param1: android.os.Bundle): void;
 								public onCommand(param0: string, param1: android.os.Bundle, param2: android.os.ResultReceiver): void;
 								public onMediaButtonEvent(param0: android.content.Intent): boolean;
 								public onPlay(): void;
@@ -2007,7 +1886,6 @@ declare namespace android {
 								public onSeekTo(param0: number): void;
 								public onSetRating(ratingObj: any, extras: android.os.Bundle): void;
 								public onSetRating(param0: any): void;
-								public onSetRating(param0: any, param1: android.os.Bundle): void;
 								public onCustomAction(param0: string, param1: android.os.Bundle): void;
 							}
 							export class StubApi24 extends android.support.v4.media.session.MediaSessionCompat.Callback.StubApi23 implements android.support.v4.media.session.MediaSessionCompatApi24.Callback {
@@ -2016,9 +1894,6 @@ declare namespace android {
 								public onPrepareFromMediaId(mediaId: string, extras: android.os.Bundle): void;
 								public onPrepareFromSearch(query: string, extras: android.os.Bundle): void;
 								public onPrepareFromUri(uri: android.net.Uri, extras: android.os.Bundle): void;
-								public onPrepareFromMediaId(param0: string, param1: android.os.Bundle): void;
-								public onPrepareFromSearch(param0: string, param1: android.os.Bundle): void;
-								public onPrepareFromUri(param0: android.net.Uri, param1: android.os.Bundle): void;
 								public onPlayFromUri(param0: android.net.Uri, param1: android.os.Bundle): void;
 								public onCommand(param0: string, param1: android.os.Bundle, param2: android.os.ResultReceiver): void;
 								public onMediaButtonEvent(param0: android.content.Intent): boolean;
@@ -2035,7 +1910,6 @@ declare namespace android {
 								public onSeekTo(param0: number): void;
 								public onSetRating(ratingObj: any, extras: android.os.Bundle): void;
 								public onSetRating(param0: any): void;
-								public onSetRating(param0: any, param1: android.os.Bundle): void;
 								public onCustomAction(param0: string, param1: android.os.Bundle): void;
 							}
 						}
@@ -2103,7 +1977,6 @@ declare namespace android {
 						export class MediaSessionImplApi18 extends android.support.v4.media.session.MediaSessionCompat.MediaSessionImplBase {
 							public static class: java.lang.Class<android.support.v4.media.session.MediaSessionCompat.MediaSessionImplApi18>;
 							public setCallback(callback: android.support.v4.media.session.MediaSessionCompat.Callback, handler: android.os.Handler): void;
-							public setCallback(param0: android.support.v4.media.session.MediaSessionCompat.Callback, param1: android.os.Handler): void;
 							public setFlags(param0: number): void;
 							public setPlaybackToLocal(param0: number): void;
 							public setPlaybackToRemote(param0: androidx.media.VolumeProviderCompat): void;
@@ -2133,7 +2006,6 @@ declare namespace android {
 						export class MediaSessionImplApi19 extends android.support.v4.media.session.MediaSessionCompat.MediaSessionImplApi18 {
 							public static class: java.lang.Class<android.support.v4.media.session.MediaSessionCompat.MediaSessionImplApi19>;
 							public setCallback(callback: android.support.v4.media.session.MediaSessionCompat.Callback, handler: android.os.Handler): void;
-							public setCallback(param0: android.support.v4.media.session.MediaSessionCompat.Callback, param1: android.os.Handler): void;
 							public setFlags(param0: number): void;
 							public setPlaybackToLocal(param0: number): void;
 							public setPlaybackToRemote(param0: androidx.media.VolumeProviderCompat): void;
@@ -2188,24 +2060,6 @@ declare namespace android {
 							public setCurrentControllerInfo(remoteUserInfo: androidx.media.MediaSessionManager.RemoteUserInfo): void;
 							public getCallingPackage(): string;
 							public getCurrentControllerInfo(): androidx.media.MediaSessionManager.RemoteUserInfo;
-							public setCallback(param0: android.support.v4.media.session.MediaSessionCompat.Callback, param1: android.os.Handler): void;
-							public setFlags(param0: number): void;
-							public setPlaybackToLocal(param0: number): void;
-							public setPlaybackToRemote(param0: androidx.media.VolumeProviderCompat): void;
-							public setActive(param0: boolean): void;
-							public sendSessionEvent(param0: string, param1: android.os.Bundle): void;
-							public setPlaybackState(param0: android.support.v4.media.session.PlaybackStateCompat): void;
-							public setMetadata(param0: android.support.v4.media.MediaMetadataCompat): void;
-							public setSessionActivity(param0: android.app.PendingIntent): void;
-							public setMediaButtonReceiver(param0: android.app.PendingIntent): void;
-							public setQueue(param0: java.util.List<android.support.v4.media.session.MediaSessionCompat.QueueItem>): void;
-							public setQueueTitle(param0: string): void;
-							public setRatingType(param0: number): void;
-							public setCaptioningEnabled(param0: boolean): void;
-							public setRepeatMode(param0: number): void;
-							public setShuffleMode(param0: number): void;
-							public setExtras(param0: android.os.Bundle): void;
-							public setCurrentControllerInfo(param0: androidx.media.MediaSessionManager.RemoteUserInfo): void;
 						}
 						export namespace MediaSessionImplApi21 {
 							export class ExtraSession extends android.support.v4.media.session.IMediaSession.Stub {
@@ -2259,31 +2113,6 @@ declare namespace android {
 								public isShuffleModeEnabledRemoved(): boolean;
 								public getShuffleMode(): number;
 								public isTransportControlEnabled(): boolean;
-								public sendCommand(param0: string, param1: android.os.Bundle, param2: android.support.v4.media.session.MediaSessionCompat.ResultReceiverWrapper): void;
-								public sendMediaButton(param0: android.view.KeyEvent): boolean;
-								public registerCallbackListener(param0: android.support.v4.media.session.IMediaControllerCallback): void;
-								public unregisterCallbackListener(param0: android.support.v4.media.session.IMediaControllerCallback): void;
-								public adjustVolume(param0: number, param1: number, param2: string): void;
-								public setVolumeTo(param0: number, param1: number, param2: string): void;
-								public addQueueItem(param0: android.support.v4.media.MediaDescriptionCompat): void;
-								public addQueueItemAt(param0: android.support.v4.media.MediaDescriptionCompat, param1: number): void;
-								public removeQueueItem(param0: android.support.v4.media.MediaDescriptionCompat): void;
-								public removeQueueItemAt(param0: number): void;
-								public prepareFromMediaId(param0: string, param1: android.os.Bundle): void;
-								public prepareFromSearch(param0: string, param1: android.os.Bundle): void;
-								public prepareFromUri(param0: android.net.Uri, param1: android.os.Bundle): void;
-								public playFromMediaId(param0: string, param1: android.os.Bundle): void;
-								public playFromSearch(param0: string, param1: android.os.Bundle): void;
-								public playFromUri(param0: android.net.Uri, param1: android.os.Bundle): void;
-								public skipToQueueItem(param0: number): void;
-								public seekTo(param0: number): void;
-								public rate(param0: android.support.v4.media.RatingCompat): void;
-								public rateWithExtras(param0: android.support.v4.media.RatingCompat, param1: android.os.Bundle): void;
-								public setCaptioningEnabled(param0: boolean): void;
-								public setRepeatMode(param0: number): void;
-								public setShuffleModeEnabledRemoved(param0: boolean): void;
-								public setShuffleMode(param0: number): void;
-								public sendCustomAction(param0: string, param1: android.os.Bundle): void;
 							}
 						}
 						export class MediaSessionImplApi28 extends android.support.v4.media.session.MediaSessionCompat.MediaSessionImplApi21 {
@@ -2314,7 +2143,6 @@ declare namespace android {
 							public getMediaSession(): any;
 							public getRemoteControlClient(): any;
 							public getCallingPackage(): string;
-							public setCurrentControllerInfo(param0: androidx.media.MediaSessionManager.RemoteUserInfo): void;
 						}
 						export class MediaSessionImplBase extends android.support.v4.media.session.MediaSessionCompat.MediaSessionImpl {
 							public static class: java.lang.Class<android.support.v4.media.session.MediaSessionCompat.MediaSessionImplBase>;
@@ -2345,24 +2173,6 @@ declare namespace android {
 							public setExtras(extras: android.os.Bundle): void;
 							public getCurrentControllerInfo(): androidx.media.MediaSessionManager.RemoteUserInfo;
 							public setCurrentControllerInfo(remoteUserInfo: androidx.media.MediaSessionManager.RemoteUserInfo): void;
-							public setCallback(param0: android.support.v4.media.session.MediaSessionCompat.Callback, param1: android.os.Handler): void;
-							public setFlags(param0: number): void;
-							public setPlaybackToLocal(param0: number): void;
-							public setPlaybackToRemote(param0: androidx.media.VolumeProviderCompat): void;
-							public setActive(param0: boolean): void;
-							public sendSessionEvent(param0: string, param1: android.os.Bundle): void;
-							public setPlaybackState(param0: android.support.v4.media.session.PlaybackStateCompat): void;
-							public setMetadata(param0: android.support.v4.media.MediaMetadataCompat): void;
-							public setSessionActivity(param0: android.app.PendingIntent): void;
-							public setMediaButtonReceiver(param0: android.app.PendingIntent): void;
-							public setQueue(param0: java.util.List<android.support.v4.media.session.MediaSessionCompat.QueueItem>): void;
-							public setQueueTitle(param0: string): void;
-							public setRatingType(param0: number): void;
-							public setCaptioningEnabled(param0: boolean): void;
-							public setRepeatMode(param0: number): void;
-							public setShuffleMode(param0: number): void;
-							public setExtras(param0: android.os.Bundle): void;
-							public setCurrentControllerInfo(param0: androidx.media.MediaSessionManager.RemoteUserInfo): void;
 						}
 						export namespace MediaSessionImplBase {
 							export class Command {
@@ -2423,31 +2233,6 @@ declare namespace android {
 								public isShuffleModeEnabledRemoved(): boolean;
 								public getShuffleMode(): number;
 								public isTransportControlEnabled(): boolean;
-								public sendCommand(param0: string, param1: android.os.Bundle, param2: android.support.v4.media.session.MediaSessionCompat.ResultReceiverWrapper): void;
-								public sendMediaButton(param0: android.view.KeyEvent): boolean;
-								public registerCallbackListener(param0: android.support.v4.media.session.IMediaControllerCallback): void;
-								public unregisterCallbackListener(param0: android.support.v4.media.session.IMediaControllerCallback): void;
-								public adjustVolume(param0: number, param1: number, param2: string): void;
-								public setVolumeTo(param0: number, param1: number, param2: string): void;
-								public addQueueItem(param0: android.support.v4.media.MediaDescriptionCompat): void;
-								public addQueueItemAt(param0: android.support.v4.media.MediaDescriptionCompat, param1: number): void;
-								public removeQueueItem(param0: android.support.v4.media.MediaDescriptionCompat): void;
-								public removeQueueItemAt(param0: number): void;
-								public prepareFromMediaId(param0: string, param1: android.os.Bundle): void;
-								public prepareFromSearch(param0: string, param1: android.os.Bundle): void;
-								public prepareFromUri(param0: android.net.Uri, param1: android.os.Bundle): void;
-								public playFromMediaId(param0: string, param1: android.os.Bundle): void;
-								public playFromSearch(param0: string, param1: android.os.Bundle): void;
-								public playFromUri(param0: android.net.Uri, param1: android.os.Bundle): void;
-								public skipToQueueItem(param0: number): void;
-								public seekTo(param0: number): void;
-								public rate(param0: android.support.v4.media.RatingCompat): void;
-								public rateWithExtras(param0: android.support.v4.media.RatingCompat, param1: android.os.Bundle): void;
-								public setCaptioningEnabled(param0: boolean): void;
-								public setRepeatMode(param0: number): void;
-								public setShuffleModeEnabledRemoved(param0: boolean): void;
-								public setShuffleMode(param0: number): void;
-								public sendCustomAction(param0: string, param1: android.os.Bundle): void;
 							}
 							export class MessageHandler {
 								public static class: java.lang.Class<android.support.v4.media.session.MediaSessionCompat.MediaSessionImplBase.MessageHandler>;
@@ -3068,7 +2853,6 @@ declare namespace android {
 							public asBinder(): android.os.IBinder;
 							public getInterfaceDescriptor(): string;
 							public send(resultCode: number, resultData: android.os.Bundle): void;
-							public send(param0: number, param1: android.os.Bundle): void;
 						}
 					}
 				}
@@ -3094,7 +2878,6 @@ declare namespace android {
 					export class MyResultReceiver extends android.support.v4.os.IResultReceiver.Stub {
 						public static class: java.lang.Class<android.support.v4.os.ResultReceiver.MyResultReceiver>;
 						public send(resultCode: number, resultData: android.os.Bundle): void;
-						public send(param0: number, param1: android.os.Bundle): void;
 					}
 					export class MyRunnable {
 						public static class: java.lang.Class<android.support.v4.os.ResultReceiver.MyRunnable>;
@@ -3132,7 +2915,6 @@ declare namespace androidx {
 				public handleOnBackPressed(): boolean;
 				public onStateChanged(source: androidx.lifecycle.LifecycleOwner, event: androidx.lifecycle.Lifecycle.Event): void;
 				public onRemoved(): void;
-				public onStateChanged(param0: androidx.lifecycle.LifecycleOwner, param1: androidx.lifecycle.Lifecycle.Event): void;
 			}
 			export class NonConfigurationInstances {
 				public static class: java.lang.Class<androidx.activity.ComponentActivity.NonConfigurationInstances>;
@@ -4194,10 +3976,6 @@ declare namespace androidx {
 				public onDrawerStateChanged(newState: number): void;
 				public getToolbarNavigationClickListener(): globalThis.android.view.View.OnClickListener;
 				public setToolbarNavigationClickListener(onToolbarNavigationClickListener: globalThis.android.view.View.OnClickListener): void;
-				public onDrawerSlide(param0: globalThis.android.view.View, param1: number): void;
-				public onDrawerOpened(param0: globalThis.android.view.View): void;
-				public onDrawerClosed(param0: globalThis.android.view.View): void;
-				public onDrawerStateChanged(param0: number): void;
 			}
 			export namespace ActionBarDrawerToggle {
 				export class Delegate {
@@ -4237,8 +4015,6 @@ declare namespace androidx {
 					public isNavigationVisible(): boolean;
 					public setActionBarUpIndicator(themeImage: globalThis.android.graphics.drawable.Drawable, contentDescRes: number): void;
 					public setActionBarDescription(contentDescRes: number): void;
-					public setActionBarUpIndicator(param0: globalThis.android.graphics.drawable.Drawable, param1: number): void;
-					public setActionBarDescription(param0: number): void;
 				}
 				export class ToolbarCompatDelegate extends androidx.appcompat.app.ActionBarDrawerToggle.Delegate {
 					public static class: java.lang.Class<androidx.appcompat.app.ActionBarDrawerToggle.ToolbarCompatDelegate>;
@@ -4247,8 +4023,6 @@ declare namespace androidx {
 					public getThemeUpIndicator(): globalThis.android.graphics.drawable.Drawable;
 					public getActionBarThemedContext(): globalThis.android.content.Context;
 					public isNavigationVisible(): boolean;
-					public setActionBarUpIndicator(param0: globalThis.android.graphics.drawable.Drawable, param1: number): void;
-					public setActionBarDescription(param0: number): void;
 				}
 			}
 		}
@@ -4388,7 +4162,6 @@ declare namespace androidx {
 		export namespace app {
 			export class AlertDialog extends androidx.appcompat.app.AppCompatDialog {
 				public static class: java.lang.Class<androidx.appcompat.app.AlertDialog>;
-				public constructor(context: globalThis.android.content.Context, theme: number);
 				public constructor(context: globalThis.android.content.Context, cancelable: boolean, cancelListener: globalThis.android.content.DialogInterface.OnCancelListener);
 				public constructor(context: globalThis.android.content.Context);
 				public constructor(context: globalThis.android.content.Context, themeResId: number);
@@ -4526,9 +4299,6 @@ declare namespace androidx {
 				public onKeyDown(keyCode: number, event: globalThis.android.view.KeyEvent): boolean;
 				public openOptionsMenu(): void;
 				public closeOptionsMenu(): void;
-				public onSupportActionModeStarted(param0: androidx.appcompat.view.ActionMode): void;
-				public onSupportActionModeFinished(param0: androidx.appcompat.view.ActionMode): void;
-				public onWindowStartingSupportActionMode(param0: androidx.appcompat.view.ActionMode.Callback): androidx.appcompat.view.ActionMode | null;
 				public superDispatchKeyEvent(param0: globalThis.android.view.KeyEvent): boolean;
 				public onRequestPermissionsResult(param0: number, param1: androidNative.Array<string>, param2: androidNative.Array<number>): void;
 				public getLifecycle(): androidx.lifecycle.Lifecycle;
@@ -4641,8 +4411,6 @@ declare namespace androidx {
 				public onStart(): void;
 				public onStop(): void;
 				public onPostResume(): void;
-				public setContentView(param0: number): void;
-				public setContentView(param0: globalThis.android.view.View, param1: globalThis.android.view.ViewGroup.LayoutParams): void;
 				public setContentView(v: globalThis.android.view.View): void;
 				public setContentView(resId: number): void;
 				public setContentView(v: globalThis.android.view.View, lp: globalThis.android.view.ViewGroup.LayoutParams): void;
@@ -4670,8 +4438,6 @@ declare namespace androidx {
 				public setLocalNightMode(mode: number): void;
 				public getDrawerToggleDelegate(): androidx.appcompat.app.ActionBarDrawerToggle.Delegate;
 				public getDrawerToggleDelegate(): androidx.appcompat.app.ActionBarDrawerToggle.Delegate | null;
-				public onMenuItemSelected(param0: androidx.appcompat.view.menu.MenuBuilder, param1: globalThis.android.view.MenuItem): boolean;
-				public onMenuModeChange(param0: androidx.appcompat.view.menu.MenuBuilder): void;
 			}
 			export namespace AppCompatDelegateImpl {
 				export class ActionBarDrawableToggleImpl extends androidx.appcompat.app.ActionBarDrawerToggle.Delegate {
@@ -4681,15 +4447,11 @@ declare namespace androidx {
 					public isNavigationVisible(): boolean;
 					public setActionBarUpIndicator(upDrawable: globalThis.android.graphics.drawable.Drawable, contentDescRes: number): void;
 					public setActionBarDescription(contentDescRes: number): void;
-					public setActionBarUpIndicator(param0: globalThis.android.graphics.drawable.Drawable, param1: number): void;
-					public setActionBarDescription(param0: number): void;
 				}
 				export class ActionMenuPresenterCallback extends androidx.appcompat.view.menu.MenuPresenter.Callback {
 					public static class: java.lang.Class<androidx.appcompat.app.AppCompatDelegateImpl.ActionMenuPresenterCallback>;
 					public onOpenSubMenu(subMenu: androidx.appcompat.view.menu.MenuBuilder): boolean;
 					public onCloseMenu(menu: androidx.appcompat.view.menu.MenuBuilder, allMenusAreClosing: boolean): void;
-					public onCloseMenu(param0: androidx.appcompat.view.menu.MenuBuilder, param1: boolean): void;
-					public onOpenSubMenu(param0: androidx.appcompat.view.menu.MenuBuilder): boolean;
 				}
 				export class ActionModeCallbackWrapperV9 extends androidx.appcompat.view.ActionMode.Callback {
 					public static class: java.lang.Class<androidx.appcompat.app.AppCompatDelegateImpl.ActionModeCallbackWrapperV9>;
@@ -4698,10 +4460,6 @@ declare namespace androidx {
 					public onPrepareActionMode(mode: androidx.appcompat.view.ActionMode, menu: globalThis.android.view.Menu): boolean;
 					public onActionItemClicked(mode: androidx.appcompat.view.ActionMode, item: globalThis.android.view.MenuItem): boolean;
 					public onDestroyActionMode(mode: androidx.appcompat.view.ActionMode): void;
-					public onCreateActionMode(param0: androidx.appcompat.view.ActionMode, param1: globalThis.android.view.Menu): boolean;
-					public onPrepareActionMode(param0: androidx.appcompat.view.ActionMode, param1: globalThis.android.view.Menu): boolean;
-					public onActionItemClicked(param0: androidx.appcompat.view.ActionMode, param1: globalThis.android.view.MenuItem): boolean;
-					public onDestroyActionMode(param0: androidx.appcompat.view.ActionMode): void;
 				}
 				export class AppCompatWindowCallback extends androidx.appcompat.view.WindowCallbackWrapper {
 					public static class: java.lang.Class<androidx.appcompat.app.AppCompatDelegateImpl.AppCompatWindowCallback>;
@@ -4747,8 +4505,6 @@ declare namespace androidx {
 					public static class: java.lang.Class<androidx.appcompat.app.AppCompatDelegateImpl.PanelMenuPresenterCallback>;
 					public onCloseMenu(menu: androidx.appcompat.view.menu.MenuBuilder, allMenusAreClosing: boolean): void;
 					public onOpenSubMenu(subMenu: androidx.appcompat.view.menu.MenuBuilder): boolean;
-					public onCloseMenu(param0: androidx.appcompat.view.menu.MenuBuilder, param1: boolean): void;
-					public onOpenSubMenu(param0: androidx.appcompat.view.menu.MenuBuilder): boolean;
 				}
 			}
 		}
@@ -4780,9 +4536,6 @@ declare namespace androidx {
 				public onSupportActionModeFinished(mode: androidx.appcompat.view.ActionMode): void;
 				public onWindowStartingSupportActionMode(callback: androidx.appcompat.view.ActionMode.Callback): androidx.appcompat.view.ActionMode | null;
 				public dispatchKeyEvent(event: globalThis.android.view.KeyEvent): boolean;
-				public onSupportActionModeStarted(param0: androidx.appcompat.view.ActionMode): void;
-				public onSupportActionModeFinished(param0: androidx.appcompat.view.ActionMode): void;
-				public onWindowStartingSupportActionMode(param0: androidx.appcompat.view.ActionMode.Callback): androidx.appcompat.view.ActionMode | null;
 			}
 		}
 	}
@@ -4865,15 +4618,11 @@ declare namespace androidx {
 			export class ToolbarActionBar extends androidx.appcompat.app.ActionBar {
 				public static class: java.lang.Class<androidx.appcompat.app.ToolbarActionBar>;
 				public getWrappedWindowCallback(): globalThis.android.view.Window.Callback;
-				public setCustomView(param0: globalThis.android.view.View, param1: androidx.appcompat.app.ActionBar.LayoutParams): void;
-				public setCustomView(param0: number): void;
 				public setCustomView(view: globalThis.android.view.View): void;
 				public setCustomView(view: globalThis.android.view.View, layoutParams: androidx.appcompat.app.ActionBar.LayoutParams): void;
 				public setCustomView(resId: number): void;
-				public setIcon(param0: globalThis.android.graphics.drawable.Drawable): void;
 				public setIcon(resId: number): void;
 				public setIcon(icon: globalThis.android.graphics.drawable.Drawable): void;
-				public setLogo(param0: globalThis.android.graphics.drawable.Drawable): void;
 				public setLogo(resId: number): void;
 				public setLogo(logo: globalThis.android.graphics.drawable.Drawable): void;
 				public setStackedBackgroundDrawable(d: globalThis.android.graphics.drawable.Drawable): void;
@@ -4896,15 +4645,12 @@ declare namespace androidx {
 				public setSelectedNavigationItem(position: number): void;
 				public getSelectedNavigationIndex(): number;
 				public getNavigationItemCount(): number;
-				public setTitle(param0: number): void;
 				public setTitle(title: string): void;
 				public setTitle(resId: number): void;
 				public setWindowTitle(title: string): void;
 				public requestFocus(): boolean;
-				public setSubtitle(param0: number): void;
 				public setSubtitle(subtitle: string): void;
 				public setSubtitle(resId: number): void;
-				public setDisplayOptions(param0: number, param1: number): void;
 				public setDisplayOptions(options: number): void;
 				public setDisplayOptions(options: number, mask: number): void;
 				public setDisplayUseLogoEnabled(useLogo: boolean): void;
@@ -4922,12 +4668,6 @@ declare namespace androidx {
 				public setNavigationMode(mode: number): void;
 				public getDisplayOptions(): number;
 				public newTab(): androidx.appcompat.app.ActionBar.Tab;
-				/** @deprecated */
-				public addTab(param0: androidx.appcompat.app.ActionBar.Tab, param1: boolean): void;
-				/** @deprecated */
-				public addTab(param0: androidx.appcompat.app.ActionBar.Tab, param1: number): void;
-				/** @deprecated */
-				public addTab(param0: androidx.appcompat.app.ActionBar.Tab, param1: number, param2: boolean): void;
 				public addTab(tab: androidx.appcompat.app.ActionBar.Tab): void;
 				public addTab(tab: androidx.appcompat.app.ActionBar.Tab, setSelected: boolean): void;
 				public addTab(tab: androidx.appcompat.app.ActionBar.Tab, position: number): void;
@@ -4960,15 +4700,11 @@ declare namespace androidx {
 					public static class: java.lang.Class<androidx.appcompat.app.ToolbarActionBar.ActionMenuPresenterCallback>;
 					public onOpenSubMenu(subMenu: androidx.appcompat.view.menu.MenuBuilder): boolean;
 					public onCloseMenu(menu: androidx.appcompat.view.menu.MenuBuilder, allMenusAreClosing: boolean): void;
-					public onCloseMenu(param0: androidx.appcompat.view.menu.MenuBuilder, param1: boolean): void;
-					public onOpenSubMenu(param0: androidx.appcompat.view.menu.MenuBuilder): boolean;
 				}
 				export class MenuBuilderCallback extends androidx.appcompat.view.menu.MenuBuilder.Callback {
 					public static class: java.lang.Class<androidx.appcompat.app.ToolbarActionBar.MenuBuilderCallback>;
 					public onMenuItemSelected(menu: androidx.appcompat.view.menu.MenuBuilder, item: globalThis.android.view.MenuItem): boolean;
 					public onMenuModeChange(menu: androidx.appcompat.view.menu.MenuBuilder): void;
-					public onMenuItemSelected(param0: androidx.appcompat.view.menu.MenuBuilder, param1: globalThis.android.view.MenuItem): boolean;
-					public onMenuModeChange(param0: androidx.appcompat.view.menu.MenuBuilder): void;
 				}
 				export class ToolbarCallbackWrapper extends androidx.appcompat.view.WindowCallbackWrapper {
 					public static class: java.lang.Class<androidx.appcompat.app.ToolbarActionBar.ToolbarCallbackWrapper>;
@@ -5030,8 +4766,6 @@ declare namespace androidx {
 				public addOnMenuVisibilityListener(listener: androidx.appcompat.app.ActionBar.OnMenuVisibilityListener): void;
 				public removeOnMenuVisibilityListener(listener: androidx.appcompat.app.ActionBar.OnMenuVisibilityListener): void;
 				public dispatchMenuVisibilityChanged(isVisible: boolean): void;
-				public setCustomView(param0: globalThis.android.view.View): void;
-				public setCustomView(param0: globalThis.android.view.View, param1: androidx.appcompat.app.ActionBar.LayoutParams): void;
 				public setCustomView(resId: number): void;
 				public setDisplayUseLogoEnabled(useLogo: boolean): void;
 				public setDisplayShowHomeEnabled(showHome: boolean): void;
@@ -5039,9 +4773,7 @@ declare namespace androidx {
 				public setDisplayShowTitleEnabled(showTitle: boolean): void;
 				public setDisplayShowCustomEnabled(showCustom: boolean): void;
 				public setHomeButtonEnabled(enable: boolean): void;
-				public setTitle(param0: string): void;
 				public setTitle(resId: number): void;
-				public setSubtitle(param0: string): void;
 				public setSubtitle(resId: number): void;
 				public setSelectedNavigationItem(position: number): void;
 				public removeAllTabs(): void;
@@ -5049,7 +4781,6 @@ declare namespace androidx {
 				public setWindowTitle(title: string): void;
 				public requestFocus(): boolean;
 				public setSubtitle(subtitle: string): void;
-				public setDisplayOptions(param0: number, param1: number): void;
 				public setDisplayOptions(options: number): void;
 				public setDisplayOptions(options: number, mask: number): void;
 				public setBackgroundDrawable(d: globalThis.android.graphics.drawable.Drawable): void;
@@ -5064,12 +4795,6 @@ declare namespace androidx {
 				public getNavigationMode(): number;
 				public getDisplayOptions(): number;
 				public startActionMode(callback: androidx.appcompat.view.ActionMode.Callback): androidx.appcompat.view.ActionMode;
-				/** @deprecated */
-				public addTab(param0: androidx.appcompat.app.ActionBar.Tab, param1: boolean): void;
-				/** @deprecated */
-				public addTab(param0: androidx.appcompat.app.ActionBar.Tab, param1: number): void;
-				/** @deprecated */
-				public addTab(param0: androidx.appcompat.app.ActionBar.Tab, param1: number, param2: boolean): void;
 				public addTab(tab: androidx.appcompat.app.ActionBar.Tab): void;
 				public addTab(tab: androidx.appcompat.app.ActionBar.Tab, position: number): void;
 				public addTab(tab: androidx.appcompat.app.ActionBar.Tab, setSelected: boolean): void;
@@ -5114,18 +4839,14 @@ declare namespace androidx {
 				public getTabCount(): number;
 				public setNavigationMode(mode: number): void;
 				public getTabAt(index: number): androidx.appcompat.app.ActionBar.Tab;
-				public setIcon(param0: globalThis.android.graphics.drawable.Drawable): void;
 				public setIcon(resId: number): void;
 				public setIcon(icon: globalThis.android.graphics.drawable.Drawable): void;
 				public hasIcon(): boolean;
-				public setLogo(param0: globalThis.android.graphics.drawable.Drawable): void;
 				public setLogo(resId: number): void;
 				public setLogo(logo: globalThis.android.graphics.drawable.Drawable): void;
 				public hasLogo(): boolean;
 				public setDefaultDisplayHomeAsUpEnabled(enable: boolean): void;
 				public onKeyShortcut(keyCode: number, event: globalThis.android.view.KeyEvent): boolean;
-				public onWindowVisibilityChanged(param0: number): void;
-				public enableContentAnimations(param0: boolean): void;
 			}
 			export namespace WindowDecorActionBar {
 				export class ActionModeImpl extends androidx.appcompat.view.ActionMode implements androidx.appcompat.view.menu.MenuBuilder.Callback {
@@ -5138,9 +4859,7 @@ declare namespace androidx {
 					public invalidate(): void;
 					public dispatchOnCreate(): boolean;
 					public setCustomView(view: globalThis.android.view.View): void;
-					public setSubtitle(param0: number): void;
 					public setSubtitle(subtitle: string): void;
-					public setTitle(param0: number): void;
 					public setTitle(title: string): void;
 					public setTitle(resId: number): void;
 					public setSubtitle(resId: number): void;
@@ -5154,8 +4873,6 @@ declare namespace androidx {
 					public onSubMenuSelected(subMenu: androidx.appcompat.view.menu.SubMenuBuilder): boolean;
 					public onCloseSubMenu(menu: androidx.appcompat.view.menu.SubMenuBuilder): void;
 					public onMenuModeChange(menu: androidx.appcompat.view.menu.MenuBuilder): void;
-					public onMenuItemSelected(param0: androidx.appcompat.view.menu.MenuBuilder, param1: globalThis.android.view.MenuItem): boolean;
-					public onMenuModeChange(param0: androidx.appcompat.view.menu.MenuBuilder): void;
 				}
 				export class TabImpl extends androidx.appcompat.app.ActionBar.Tab {
 					public static class: java.lang.Class<androidx.appcompat.app.WindowDecorActionBar.TabImpl>;
@@ -5166,21 +4883,17 @@ declare namespace androidx {
 					public getCallback(): androidx.appcompat.app.ActionBar.TabListener;
 					public setTabListener(callback: androidx.appcompat.app.ActionBar.TabListener): androidx.appcompat.app.ActionBar.Tab;
 					public getCustomView(): globalThis.android.view.View;
-					public setCustomView(param0: number): androidx.appcompat.app.ActionBar.Tab;
 					public setCustomView(view: globalThis.android.view.View): androidx.appcompat.app.ActionBar.Tab;
 					public setCustomView(layoutResId: number): androidx.appcompat.app.ActionBar.Tab;
 					public getIcon(): globalThis.android.graphics.drawable.Drawable;
 					public getPosition(): number;
 					public setPosition(position: number): void;
 					public getText(): string;
-					public setIcon(param0: number): androidx.appcompat.app.ActionBar.Tab;
 					public setIcon(icon: globalThis.android.graphics.drawable.Drawable): androidx.appcompat.app.ActionBar.Tab;
 					public setIcon(resId: number): androidx.appcompat.app.ActionBar.Tab;
-					public setText(param0: number): androidx.appcompat.app.ActionBar.Tab;
 					public setText(text: string): androidx.appcompat.app.ActionBar.Tab;
 					public setText(resId: number): androidx.appcompat.app.ActionBar.Tab;
 					public select(): void;
-					public setContentDescription(param0: string): androidx.appcompat.app.ActionBar.Tab;
 					public setContentDescription(resId: number): androidx.appcompat.app.ActionBar.Tab;
 					public setContentDescription(contentDesc: string): androidx.appcompat.app.ActionBar.Tab;
 					public getContentDescription(): string;
@@ -5610,9 +5323,7 @@ declare namespace androidx {
 				public static class: java.lang.Class<androidx.appcompat.view.StandaloneActionMode>;
 				public constructor();
 				public constructor(context: globalThis.android.content.Context, view: androidx.appcompat.widget.ActionBarContextView, callback: androidx.appcompat.view.ActionMode.Callback, isFocusable: boolean);
-				public setTitle(param0: number): void;
 				public setTitle(title: string): void;
-				public setSubtitle(param0: number): void;
 				public setSubtitle(subtitle: string): void;
 				public setTitle(resId: number): void;
 				public setSubtitle(resId: number): void;
@@ -5632,8 +5343,6 @@ declare namespace androidx {
 				public onCloseSubMenu(menu: androidx.appcompat.view.menu.SubMenuBuilder): void;
 				public onMenuModeChange(menu: androidx.appcompat.view.menu.MenuBuilder): void;
 				public isUiFocusable(): boolean;
-				public onMenuItemSelected(param0: androidx.appcompat.view.menu.MenuBuilder, param1: globalThis.android.view.MenuItem): boolean;
-				public onMenuModeChange(param0: androidx.appcompat.view.menu.MenuBuilder): void;
 			}
 		}
 	}
@@ -5672,10 +5381,6 @@ declare namespace androidx {
 					public onActionItemClicked(mode: androidx.appcompat.view.ActionMode, item: globalThis.android.view.MenuItem): boolean;
 					public onDestroyActionMode(mode: androidx.appcompat.view.ActionMode): void;
 					public getActionModeWrapper(mode: androidx.appcompat.view.ActionMode): globalThis.android.view.ActionMode;
-					public onCreateActionMode(param0: androidx.appcompat.view.ActionMode, param1: globalThis.android.view.Menu): boolean;
-					public onPrepareActionMode(param0: androidx.appcompat.view.ActionMode, param1: globalThis.android.view.Menu): boolean;
-					public onActionItemClicked(param0: androidx.appcompat.view.ActionMode, param1: globalThis.android.view.MenuItem): boolean;
-					public onDestroyActionMode(param0: androidx.appcompat.view.ActionMode): void;
 				}
 			}
 		}
@@ -5832,18 +5537,10 @@ declare namespace androidx {
 					public getIconTintList(): globalThis.android.content.res.ColorStateList;
 					public setIconTintMode(iconTintMode: globalThis.android.graphics.PorterDuff.Mode): globalThis.android.view.MenuItem;
 					public getIconTintMode(): globalThis.android.graphics.PorterDuff.Mode;
-					public setShowAsAction(param0: number): void;
 					public setShowAsActionFlags(param0: number): globalThis.android.view.MenuItem;
 					public setActionView(param0: globalThis.android.view.View): globalThis.android.view.MenuItem;
 					public setActionView(param0: number): globalThis.android.view.MenuItem;
-					public setSupportActionProvider(param0: androidx.core.view.ActionProvider): androidx.core.internal.view.SupportMenuItem;
-					public setContentDescription(param0: string): androidx.core.internal.view.SupportMenuItem;
-					public setTooltipText(param0: string): androidx.core.internal.view.SupportMenuItem;
-					public setShortcut(param0: string, param1: string, param2: number, param3: number): globalThis.android.view.MenuItem;
-					public setNumericShortcut(param0: string, param1: number): globalThis.android.view.MenuItem;
-					public setAlphabeticShortcut(param0: string, param1: number): globalThis.android.view.MenuItem;
 					public setIconTintList(param0: globalThis.android.content.res.ColorStateList): globalThis.android.view.MenuItem;
-					public setIconTintMode(param0: globalThis.android.graphics.PorterDuff.Mode): globalThis.android.view.MenuItem;
 				}
 			}
 		}
@@ -5857,7 +5554,6 @@ declare namespace androidx {
 				export class ActionMenuItemView extends androidx.appcompat.widget.AppCompatTextView implements androidx.appcompat.view.menu.MenuView.ItemView, androidx.appcompat.widget.ActionMenuView.ActionMenuChildView {
 					public static class: java.lang.Class<androidx.appcompat.view.menu.ActionMenuItemView>;
 					public constructor(context: globalThis.android.content.Context, attrs: globalThis.android.util.AttributeSet);
-					public constructor(context: globalThis.android.content.Context, attrs: globalThis.android.util.AttributeSet, defStyleAttr: number);
 					public constructor(context: globalThis.android.content.Context);
 					public constructor(context: globalThis.android.content.Context, attrs: globalThis.android.util.AttributeSet, defStyle: number);
 					public onConfigurationChanged(newConfig: globalThis.android.content.res.Configuration): void;
@@ -5881,13 +5577,7 @@ declare namespace androidx {
 					public needsDividerAfter(): boolean;
 					public onMeasure(widthMeasureSpec: number, heightMeasureSpec: number): void;
 					public onRestoreInstanceState(state: globalThis.android.os.Parcelable): void;
-					public initialize(param0: androidx.appcompat.view.menu.MenuItemImpl, param1: number): void;
-					public setTitle(param0: string): void;
 					public setEnabled(param0: boolean): void;
-					public setCheckable(param0: boolean): void;
-					public setChecked(param0: boolean): void;
-					public setShortcut(param0: boolean, param1: string): void;
-					public setIcon(param0: globalThis.android.graphics.drawable.Drawable): void;
 					public setSupportBackgroundTintList(param0: globalThis.android.content.res.ColorStateList | null): void;
 					public getSupportBackgroundTintList(): globalThis.android.content.res.ColorStateList | null;
 					public setSupportBackgroundTintMode(param0: globalThis.android.graphics.PorterDuff.Mode | null): void;
@@ -5951,14 +5641,6 @@ declare namespace androidx {
 					public collapseItemActionView(menu: androidx.appcompat.view.menu.MenuBuilder, item: androidx.appcompat.view.menu.MenuItemImpl): boolean;
 					public getId(): number;
 					public setId(id: number): void;
-					public initForMenu(param0: globalThis.android.content.Context, param1: androidx.appcompat.view.menu.MenuBuilder): void;
-					public getMenuView(param0: globalThis.android.view.ViewGroup): androidx.appcompat.view.menu.MenuView;
-					public updateMenuView(param0: boolean): void;
-					public setCallback(param0: androidx.appcompat.view.menu.MenuPresenter.Callback): void;
-					public onSubMenuSelected(param0: androidx.appcompat.view.menu.SubMenuBuilder): boolean;
-					public onCloseMenu(param0: androidx.appcompat.view.menu.MenuBuilder, param1: boolean): void;
-					public expandItemActionView(param0: androidx.appcompat.view.menu.MenuBuilder, param1: androidx.appcompat.view.menu.MenuItemImpl): boolean;
-					public collapseItemActionView(param0: androidx.appcompat.view.menu.MenuBuilder, param1: androidx.appcompat.view.menu.MenuItemImpl): boolean;
 					public onSaveInstanceState(): globalThis.android.os.Parcelable;
 					public onRestoreInstanceState(param0: globalThis.android.os.Parcelable): void;
 				}
@@ -6011,14 +5693,9 @@ declare namespace androidx {
 					public initForMenu(param0: globalThis.android.content.Context, param1: androidx.appcompat.view.menu.MenuBuilder): void;
 					public initForMenu(context: globalThis.android.content.Context, menu: androidx.appcompat.view.menu.MenuBuilder | null): void;
 					public getMenuView(param0: globalThis.android.view.ViewGroup): androidx.appcompat.view.menu.MenuView;
-					public updateMenuView(param0: boolean): void;
-					public setCallback(param0: androidx.appcompat.view.menu.MenuPresenter.Callback): void;
-					public onSubMenuSelected(param0: androidx.appcompat.view.menu.SubMenuBuilder): boolean;
-					public onCloseMenu(param0: androidx.appcompat.view.menu.MenuBuilder, param1: boolean): void;
 					public expandItemActionView(param0: androidx.appcompat.view.menu.MenuBuilder, param1: androidx.appcompat.view.menu.MenuItemImpl): boolean;
 					public collapseItemActionView(param0: androidx.appcompat.view.menu.MenuBuilder, param1: androidx.appcompat.view.menu.MenuItemImpl): boolean;
 					public getId(): number;
-					public onRestoreInstanceState(param0: globalThis.android.os.Parcelable): void;
 				}
 				export namespace CascadingMenuPopup {
 					export class CascadingMenuInfo {
@@ -6057,8 +5734,6 @@ declare namespace androidx {
 					public invokeItem(item: androidx.appcompat.view.menu.MenuItemImpl): boolean;
 					public onItemClick(parent: globalThis.android.widget.AdapterView<any>, v: globalThis.android.view.View, position: number, id: number): void;
 					public getWindowAnimations(): number;
-					public invokeItem(param0: androidx.appcompat.view.menu.MenuItemImpl): boolean;
-					public initialize(param0: androidx.appcompat.view.menu.MenuBuilder): void;
 				}
 			}
 		}
@@ -6087,13 +5762,7 @@ declare namespace androidx {
 					public showsIcon(): boolean;
 					public setGroupDividerEnabled(groupDividerEnabled: boolean): void;
 					public adjustListItemSelectionBounds(rect: globalThis.android.graphics.Rect): void;
-					public initialize(param0: androidx.appcompat.view.menu.MenuItemImpl, param1: number): void;
-					public setTitle(param0: string): void;
 					public setEnabled(param0: boolean): void;
-					public setCheckable(param0: boolean): void;
-					public setChecked(param0: boolean): void;
-					public setShortcut(param0: boolean, param1: string): void;
-					public setIcon(param0: globalThis.android.graphics.drawable.Drawable): void;
 				}
 			}
 		}
@@ -6127,15 +5796,6 @@ declare namespace androidx {
 					public getId(): number;
 					public onSaveInstanceState(): globalThis.android.os.Parcelable;
 					public onRestoreInstanceState(state: globalThis.android.os.Parcelable): void;
-					public initForMenu(param0: globalThis.android.content.Context, param1: androidx.appcompat.view.menu.MenuBuilder): void;
-					public getMenuView(param0: globalThis.android.view.ViewGroup): androidx.appcompat.view.menu.MenuView;
-					public updateMenuView(param0: boolean): void;
-					public setCallback(param0: androidx.appcompat.view.menu.MenuPresenter.Callback): void;
-					public onSubMenuSelected(param0: androidx.appcompat.view.menu.SubMenuBuilder): boolean;
-					public onCloseMenu(param0: androidx.appcompat.view.menu.MenuBuilder, param1: boolean): void;
-					public expandItemActionView(param0: androidx.appcompat.view.menu.MenuBuilder, param1: androidx.appcompat.view.menu.MenuItemImpl): boolean;
-					public collapseItemActionView(param0: androidx.appcompat.view.menu.MenuBuilder, param1: androidx.appcompat.view.menu.MenuItemImpl): boolean;
-					public onRestoreInstanceState(param0: globalThis.android.os.Parcelable): void;
 				}
 				export namespace ListMenuPresenter {
 					export class MenuAdapter {
@@ -6253,7 +5913,6 @@ declare namespace androidx {
 					public collapseItemActionView(item: androidx.appcompat.view.menu.MenuItemImpl): boolean;
 					public getExpandedItem(): androidx.appcompat.view.menu.MenuItemImpl;
 					public setOverrideVisibleItems(override: boolean): void;
-					public setGroupDividerEnabled(param0: boolean): void;
 				}
 				export namespace MenuBuilder {
 					export class Callback {
@@ -6301,8 +5960,6 @@ declare namespace androidx {
 					public onCloseMenu(menu: androidx.appcompat.view.menu.MenuBuilder, allMenusAreClosing: boolean): void;
 					public onOpenSubMenu(subMenu: androidx.appcompat.view.menu.MenuBuilder): boolean;
 					public onClick(dialog: globalThis.android.content.DialogInterface, which: number): void;
-					public onCloseMenu(param0: androidx.appcompat.view.menu.MenuBuilder, param1: boolean): void;
-					public onOpenSubMenu(param0: androidx.appcompat.view.menu.MenuBuilder): boolean;
 				}
 			}
 		}
@@ -6410,18 +6067,10 @@ declare namespace androidx {
 					public getContentDescription(): string;
 					public setTooltipText(tooltipText: string): androidx.core.internal.view.SupportMenuItem;
 					public getTooltipText(): string;
-					public setShowAsAction(param0: number): void;
 					public setShowAsActionFlags(param0: number): globalThis.android.view.MenuItem;
 					public setActionView(param0: globalThis.android.view.View): globalThis.android.view.MenuItem;
 					public setActionView(param0: number): globalThis.android.view.MenuItem;
-					public setSupportActionProvider(param0: androidx.core.view.ActionProvider): androidx.core.internal.view.SupportMenuItem;
-					public setContentDescription(param0: string): androidx.core.internal.view.SupportMenuItem;
-					public setTooltipText(param0: string): androidx.core.internal.view.SupportMenuItem;
-					public setShortcut(param0: string, param1: string, param2: number, param3: number): globalThis.android.view.MenuItem;
-					public setNumericShortcut(param0: string, param1: number): globalThis.android.view.MenuItem;
-					public setAlphabeticShortcut(param0: string, param1: number): globalThis.android.view.MenuItem;
 					public setIconTintList(param0: globalThis.android.content.res.ColorStateList): globalThis.android.view.MenuItem;
-					public setIconTintMode(param0: globalThis.android.graphics.PorterDuff.Mode): globalThis.android.view.MenuItem;
 				}
 			}
 		}
@@ -6561,14 +6210,11 @@ declare namespace androidx {
 					public isShowing(): boolean;
 					public getListView(): globalThis.android.widget.ListView;
 					public initForMenu(param0: globalThis.android.content.Context, param1: androidx.appcompat.view.menu.MenuBuilder): void;
-					public getMenuView(param0: globalThis.android.view.ViewGroup): androidx.appcompat.view.menu.MenuView;
 					public updateMenuView(param0: boolean): void;
 					public setCallback(param0: androidx.appcompat.view.menu.MenuPresenter.Callback): void;
 					public onSubMenuSelected(param0: androidx.appcompat.view.menu.SubMenuBuilder): boolean;
 					public onCloseMenu(param0: androidx.appcompat.view.menu.MenuBuilder, param1: boolean): void;
 					public flagActionItems(): boolean;
-					public expandItemActionView(param0: androidx.appcompat.view.menu.MenuBuilder, param1: androidx.appcompat.view.menu.MenuItemImpl): boolean;
-					public collapseItemActionView(param0: androidx.appcompat.view.menu.MenuBuilder, param1: androidx.appcompat.view.menu.MenuItemImpl): boolean;
 					public onSaveInstanceState(): globalThis.android.os.Parcelable;
 					public onRestoreInstanceState(param0: globalThis.android.os.Parcelable): void;
 				}
@@ -6813,14 +6459,9 @@ declare namespace androidx {
 					public initForMenu(param0: globalThis.android.content.Context, param1: androidx.appcompat.view.menu.MenuBuilder): void;
 					public initForMenu(context: globalThis.android.content.Context, menu: androidx.appcompat.view.menu.MenuBuilder | null): void;
 					public getMenuView(param0: globalThis.android.view.ViewGroup): androidx.appcompat.view.menu.MenuView;
-					public updateMenuView(param0: boolean): void;
-					public setCallback(param0: androidx.appcompat.view.menu.MenuPresenter.Callback): void;
-					public onSubMenuSelected(param0: androidx.appcompat.view.menu.SubMenuBuilder): boolean;
-					public onCloseMenu(param0: androidx.appcompat.view.menu.MenuBuilder, param1: boolean): void;
 					public expandItemActionView(param0: androidx.appcompat.view.menu.MenuBuilder, param1: androidx.appcompat.view.menu.MenuItemImpl): boolean;
 					public collapseItemActionView(param0: androidx.appcompat.view.menu.MenuBuilder, param1: androidx.appcompat.view.menu.MenuItemImpl): boolean;
 					public getId(): number;
-					public onRestoreInstanceState(param0: globalThis.android.os.Parcelable): void;
 				}
 			}
 		}
@@ -6856,7 +6497,6 @@ declare namespace androidx {
 					public getActionViewStatesKey(): string;
 					public setGroupDividerEnabled(groupDividerEnabled: boolean): void;
 					public isGroupDividerEnabled(): boolean;
-					public setGroupDividerEnabled(param0: boolean): void;
 				}
 			}
 		}
@@ -6925,9 +6565,6 @@ declare namespace androidx {
 					public onAnimationStart(view: globalThis.android.view.View): void;
 					public onAnimationEnd(view: globalThis.android.view.View): void;
 					public onAnimationCancel(view: globalThis.android.view.View): void;
-					public onAnimationStart(param0: globalThis.android.view.View): void;
-					public onAnimationEnd(param0: globalThis.android.view.View): void;
-					public onAnimationCancel(param0: globalThis.android.view.View): void;
 				}
 			}
 		}
@@ -7077,29 +6714,6 @@ declare namespace androidx {
 				public saveToolbarHierarchyState(toolbarStates: globalThis.android.util.SparseArray<globalThis.android.os.Parcelable>): void;
 				public restoreToolbarHierarchyState(toolbarStates: globalThis.android.util.SparseArray<globalThis.android.os.Parcelable>): void;
 				public dismissPopups(): void;
-				public setWindowCallback(param0: globalThis.android.view.Window.Callback): void;
-				public setWindowTitle(param0: string): void;
-				public initFeature(param0: number): void;
-				public setUiOptions(param0: number): void;
-				public setIcon(param0: number): void;
-				public setIcon(param0: globalThis.android.graphics.drawable.Drawable): void;
-				public setLogo(param0: number): void;
-				public setMenu(param0: globalThis.android.view.Menu, param1: androidx.appcompat.view.menu.MenuPresenter.Callback): void;
-				public saveToolbarHierarchyState(param0: globalThis.android.util.SparseArray<globalThis.android.os.Parcelable>): void;
-				public restoreToolbarHierarchyState(param0: globalThis.android.util.SparseArray<globalThis.android.os.Parcelable>): void;
-				public onStartNestedScroll(param0: globalThis.android.view.View, param1: globalThis.android.view.View, param2: number): boolean;
-				public onNestedScrollAccepted(param0: globalThis.android.view.View, param1: globalThis.android.view.View, param2: number): void;
-				public onStopNestedScroll(param0: globalThis.android.view.View): void;
-				public onNestedScroll(param0: globalThis.android.view.View, param1: number, param2: number, param3: number, param4: number): void;
-				public onNestedPreScroll(param0: globalThis.android.view.View, param1: number, param2: number, param3: androidNative.Array<number>): void;
-				public onNestedFling(param0: globalThis.android.view.View, param1: number, param2: number, param3: boolean): boolean;
-				public onNestedPreFling(param0: globalThis.android.view.View, param1: number, param2: number): boolean;
-				public onStartNestedScroll(param0: globalThis.android.view.View, param1: globalThis.android.view.View, param2: number, param3: number): boolean;
-				public onNestedScrollAccepted(param0: globalThis.android.view.View, param1: globalThis.android.view.View, param2: number, param3: number): void;
-				public onStopNestedScroll(param0: globalThis.android.view.View, param1: number): void;
-				public onNestedScroll(param0: globalThis.android.view.View, param1: number, param2: number, param3: number, param4: number, param5: number): void;
-				public onNestedPreScroll(param0: globalThis.android.view.View, param1: number, param2: number, param3: androidNative.Array<number>, param4: number): void;
-				public onNestedScroll(param0: globalThis.android.view.View, param1: number, param2: number, param3: number, param4: number, param5: number, param6: androidNative.Array<number>): void;
 			}
 			export namespace ActionBarOverlayLayout {
 				export class ActionBarVisibilityCallback {
@@ -7170,17 +6784,11 @@ declare namespace androidx {
 				public onRestoreInstanceState(state: globalThis.android.os.Parcelable): void;
 				public onSubUiVisibilityChanged(isVisible: boolean): void;
 				public setMenuView(menuView: androidx.appcompat.widget.ActionMenuView): void;
-				public onSubUiVisibilityChanged(param0: boolean): void;
 				public initForMenu(param0: globalThis.android.content.Context, param1: androidx.appcompat.view.menu.MenuBuilder): void;
-				public getMenuView(param0: globalThis.android.view.ViewGroup): androidx.appcompat.view.menu.MenuView;
-				public updateMenuView(param0: boolean): void;
 				public setCallback(param0: androidx.appcompat.view.menu.MenuPresenter.Callback): void;
-				public onSubMenuSelected(param0: androidx.appcompat.view.menu.SubMenuBuilder): boolean;
-				public onCloseMenu(param0: androidx.appcompat.view.menu.MenuBuilder, param1: boolean): void;
 				public expandItemActionView(param0: androidx.appcompat.view.menu.MenuBuilder, param1: androidx.appcompat.view.menu.MenuItemImpl): boolean;
 				public collapseItemActionView(param0: androidx.appcompat.view.menu.MenuBuilder, param1: androidx.appcompat.view.menu.MenuItemImpl): boolean;
 				public getId(): number;
-				public onRestoreInstanceState(param0: globalThis.android.os.Parcelable): void;
 			}
 			export namespace ActionMenuPresenter {
 				export class ActionButtonSubmenu extends androidx.appcompat.view.menu.MenuPopupHelper {
@@ -7239,8 +6847,6 @@ declare namespace androidx {
 					public static class: java.lang.Class<androidx.appcompat.widget.ActionMenuPresenter.PopupPresenterCallback>;
 					public onOpenSubMenu(subMenu: androidx.appcompat.view.menu.MenuBuilder): boolean;
 					public onCloseMenu(menu: androidx.appcompat.view.menu.MenuBuilder, allMenusAreClosing: boolean): void;
-					public onCloseMenu(param0: androidx.appcompat.view.menu.MenuBuilder, param1: boolean): void;
-					public onOpenSubMenu(param0: androidx.appcompat.view.menu.MenuBuilder): boolean;
 				}
 				export class SavedState {
 					public static class: java.lang.Class<androidx.appcompat.widget.ActionMenuPresenter.SavedState>;
@@ -7296,8 +6902,6 @@ declare namespace androidx {
 				public hasSupportDividerBeforeChildAt(childIndex: number): boolean;
 				public dispatchPopulateAccessibilityEvent(event: globalThis.android.view.accessibility.AccessibilityEvent): boolean;
 				public setExpandedActionViewsExclusive(exclusive: boolean): void;
-				public invokeItem(param0: androidx.appcompat.view.menu.MenuItemImpl): boolean;
-				public initialize(param0: androidx.appcompat.view.menu.MenuBuilder): void;
 			}
 			export namespace ActionMenuView {
 				export class ActionMenuChildView {
@@ -7317,8 +6921,6 @@ declare namespace androidx {
 					public static class: java.lang.Class<androidx.appcompat.widget.ActionMenuView.ActionMenuPresenterCallback>;
 					public onCloseMenu(menu: androidx.appcompat.view.menu.MenuBuilder, allMenusAreClosing: boolean): void;
 					public onOpenSubMenu(subMenu: androidx.appcompat.view.menu.MenuBuilder): boolean;
-					public onCloseMenu(param0: androidx.appcompat.view.menu.MenuBuilder, param1: boolean): void;
-					public onOpenSubMenu(param0: androidx.appcompat.view.menu.MenuBuilder): boolean;
 				}
 				export class LayoutParams extends androidx.appcompat.widget.LinearLayoutCompat.LayoutParams {
 					public static class: java.lang.Class<androidx.appcompat.widget.ActionMenuView.LayoutParams>;
@@ -7329,7 +6931,6 @@ declare namespace androidx {
 					public preventEdgeOffset: boolean;
 					public constructor(width: number, height: number);
 					public constructor(width: number, height: number, weight: number);
-					public constructor(p: globalThis.android.view.ViewGroup.LayoutParams);
 					public constructor(source: globalThis.android.view.ViewGroup.MarginLayoutParams);
 					public constructor(source: androidx.appcompat.widget.LinearLayoutCompat.LayoutParams);
 					public constructor(c: globalThis.android.content.Context, attrs: globalThis.android.util.AttributeSet);
@@ -7340,8 +6941,6 @@ declare namespace androidx {
 					public static class: java.lang.Class<androidx.appcompat.widget.ActionMenuView.MenuBuilderCallback>;
 					public onMenuItemSelected(menu: androidx.appcompat.view.menu.MenuBuilder, item: globalThis.android.view.MenuItem): boolean;
 					public onMenuModeChange(menu: androidx.appcompat.view.menu.MenuBuilder): void;
-					public onMenuItemSelected(param0: androidx.appcompat.view.menu.MenuBuilder, param1: globalThis.android.view.MenuItem): boolean;
-					public onMenuModeChange(param0: androidx.appcompat.view.menu.MenuBuilder): void;
 				}
 				export class OnMenuItemClickListener {
 					public static class: java.lang.Class<androidx.appcompat.widget.ActionMenuView.OnMenuItemClickListener>;
@@ -7417,7 +7016,6 @@ declare namespace androidx {
 				export class DefaultSorter extends androidx.appcompat.widget.ActivityChooserModel.ActivitySorter {
 					public static class: java.lang.Class<androidx.appcompat.widget.ActivityChooserModel.DefaultSorter>;
 					public sort(intent: globalThis.android.content.Intent, activities: java.util.List<androidx.appcompat.widget.ActivityChooserModel.ActivityResolveInfo>, historicalRecords: java.util.List<androidx.appcompat.widget.ActivityChooserModel.HistoricalRecord>): void;
-					public sort(param0: globalThis.android.content.Intent, param1: java.util.List<androidx.appcompat.widget.ActivityChooserModel.ActivityResolveInfo>, param2: java.util.List<androidx.appcompat.widget.ActivityChooserModel.HistoricalRecord>): void;
 				}
 				export class HistoricalRecord {
 					public static class: java.lang.Class<androidx.appcompat.widget.ActivityChooserModel.HistoricalRecord>;
@@ -7473,7 +7071,6 @@ declare namespace androidx {
 				public setOnDismissListener(listener: globalThis.android.widget.PopupWindow.OnDismissListener): void;
 				public setInitialActivityCount(itemCount: number): void;
 				public setDefaultActionButtonContentDescription(resourceId: number): void;
-				public setActivityChooserModel(param0: androidx.appcompat.widget.ActivityChooserModel): void;
 			}
 			export namespace ActivityChooserView {
 				export class ActivityChooserViewAdapter {
@@ -7548,8 +7145,6 @@ declare namespace androidx {
 				public setTextAppearance(context: globalThis.android.content.Context, resId: number): void;
 				public onCreateInputConnection(outAttrs: globalThis.android.view.inputmethod.EditorInfo): globalThis.android.view.inputmethod.InputConnection;
 				public setCustomSelectionActionModeCallback(actionModeCallback: globalThis.android.view.ActionMode.Callback): void;
-				public setSupportBackgroundTintList(param0: globalThis.android.content.res.ColorStateList | null): void;
-				public setSupportBackgroundTintMode(param0: globalThis.android.graphics.PorterDuff.Mode | null): void;
 			}
 		}
 	}
@@ -7596,11 +7191,6 @@ declare namespace androidx {
 				public getAutoSizeTextAvailableSizes(): androidNative.Array<number>;
 				public setSupportAllCaps(allCaps: boolean): void;
 				public setCustomSelectionActionModeCallback(actionModeCallback: globalThis.android.view.ActionMode.Callback): void;
-				public setSupportBackgroundTintList(param0: globalThis.android.content.res.ColorStateList | null): void;
-				public setSupportBackgroundTintMode(param0: globalThis.android.graphics.PorterDuff.Mode | null): void;
-				public setAutoSizeTextTypeWithDefaults(param0: number): void;
-				public setAutoSizeTextTypeUniformWithConfiguration(param0: number, param1: number, param2: number, param3: number): void;
-				public setAutoSizeTextTypeUniformWithPresetSizes(param0: androidNative.Array<number>, param1: number): void;
 			}
 		}
 	}
@@ -7621,8 +7211,6 @@ declare namespace androidx {
 				public getSupportButtonTintList(): globalThis.android.content.res.ColorStateList | null;
 				public setSupportButtonTintMode(tintMode: globalThis.android.graphics.PorterDuff.Mode | null): void;
 				public getSupportButtonTintMode(): globalThis.android.graphics.PorterDuff.Mode | null;
-				public setSupportButtonTintList(param0: globalThis.android.content.res.ColorStateList | null): void;
-				public setSupportButtonTintMode(param0: globalThis.android.graphics.PorterDuff.Mode | null): void;
 			}
 		}
 	}
@@ -7684,12 +7272,10 @@ declare namespace androidx {
 				export class AsldcInflateDelegate extends androidx.appcompat.widget.AppCompatDrawableManager.InflateDelegate {
 					public static class: java.lang.Class<androidx.appcompat.widget.AppCompatDrawableManager.AsldcInflateDelegate>;
 					public createFromXmlInner(context: globalThis.android.content.Context, parser: org.xmlpull.v1.XmlPullParser, attrs: globalThis.android.util.AttributeSet, theme: globalThis.android.content.res.Resources.Theme | null): globalThis.android.graphics.drawable.Drawable;
-					public createFromXmlInner(param0: globalThis.android.content.Context, param1: org.xmlpull.v1.XmlPullParser, param2: globalThis.android.util.AttributeSet, param3: globalThis.android.content.res.Resources.Theme | null): globalThis.android.graphics.drawable.Drawable;
 				}
 				export class AvdcInflateDelegate extends androidx.appcompat.widget.AppCompatDrawableManager.InflateDelegate {
 					public static class: java.lang.Class<androidx.appcompat.widget.AppCompatDrawableManager.AvdcInflateDelegate>;
 					public createFromXmlInner(context: globalThis.android.content.Context, parser: org.xmlpull.v1.XmlPullParser, attrs: globalThis.android.util.AttributeSet, theme: globalThis.android.content.res.Resources.Theme | null): globalThis.android.graphics.drawable.Drawable;
-					public createFromXmlInner(param0: globalThis.android.content.Context, param1: org.xmlpull.v1.XmlPullParser, param2: globalThis.android.util.AttributeSet, param3: globalThis.android.content.res.Resources.Theme | null): globalThis.android.graphics.drawable.Drawable;
 				}
 				export class ColorFilterLruCache extends androidx.collection.LruCache<java.lang.Integer,globalThis.android.graphics.PorterDuffColorFilter> {
 					public static class: java.lang.Class<androidx.appcompat.widget.AppCompatDrawableManager.ColorFilterLruCache>;
@@ -7709,7 +7295,6 @@ declare namespace androidx {
 				export class VdcInflateDelegate extends androidx.appcompat.widget.AppCompatDrawableManager.InflateDelegate {
 					public static class: java.lang.Class<androidx.appcompat.widget.AppCompatDrawableManager.VdcInflateDelegate>;
 					public createFromXmlInner(context: globalThis.android.content.Context, parser: org.xmlpull.v1.XmlPullParser, attrs: globalThis.android.util.AttributeSet, theme: globalThis.android.content.res.Resources.Theme | null): globalThis.android.graphics.drawable.Drawable;
-					public createFromXmlInner(param0: globalThis.android.content.Context, param1: org.xmlpull.v1.XmlPullParser, param2: globalThis.android.util.AttributeSet, param3: globalThis.android.content.res.Resources.Theme | null): globalThis.android.graphics.drawable.Drawable;
 				}
 			}
 		}
@@ -7737,8 +7322,6 @@ declare namespace androidx {
 				public setCustomSelectionActionModeCallback(actionModeCallback: globalThis.android.view.ActionMode.Callback): void;
 				public setTextClassifier(textClassifier: any): void;
 				public getTextClassifier(): any;
-				public setSupportBackgroundTintList(param0: globalThis.android.content.res.ColorStateList | null): void;
-				public setSupportBackgroundTintMode(param0: globalThis.android.graphics.PorterDuff.Mode | null): void;
 			}
 		}
 	}
@@ -7778,10 +7361,6 @@ declare namespace androidx {
 				public getSupportImageTintMode(): globalThis.android.graphics.PorterDuff.Mode | null;
 				public drawableStateChanged(): void;
 				public hasOverlappingRendering(): boolean;
-				public setSupportBackgroundTintList(param0: globalThis.android.content.res.ColorStateList | null): void;
-				public setSupportBackgroundTintMode(param0: globalThis.android.graphics.PorterDuff.Mode | null): void;
-				public setSupportImageTintList(param0: globalThis.android.content.res.ColorStateList | null): void;
-				public setSupportImageTintMode(param0: globalThis.android.graphics.PorterDuff.Mode | null): void;
 			}
 		}
 	}
@@ -7824,10 +7403,6 @@ declare namespace androidx {
 				public getSupportImageTintMode(): globalThis.android.graphics.PorterDuff.Mode | null;
 				public drawableStateChanged(): void;
 				public hasOverlappingRendering(): boolean;
-				public setSupportBackgroundTintList(param0: globalThis.android.content.res.ColorStateList | null): void;
-				public setSupportBackgroundTintMode(param0: globalThis.android.graphics.PorterDuff.Mode | null): void;
-				public setSupportImageTintList(param0: globalThis.android.content.res.ColorStateList | null): void;
-				public setSupportImageTintMode(param0: globalThis.android.graphics.PorterDuff.Mode | null): void;
 			}
 		}
 	}
@@ -7851,8 +7426,6 @@ declare namespace androidx {
 				public drawableStateChanged(): void;
 				public setTextAppearance(context: globalThis.android.content.Context, resId: number): void;
 				public onCreateInputConnection(outAttrs: globalThis.android.view.inputmethod.EditorInfo): globalThis.android.view.inputmethod.InputConnection;
-				public setSupportBackgroundTintList(param0: globalThis.android.content.res.ColorStateList | null): void;
-				public setSupportBackgroundTintMode(param0: globalThis.android.graphics.PorterDuff.Mode | null): void;
 			}
 		}
 	}
@@ -7898,8 +7471,6 @@ declare namespace androidx {
 				public getSupportButtonTintList(): globalThis.android.content.res.ColorStateList | null;
 				public setSupportButtonTintMode(tintMode: globalThis.android.graphics.PorterDuff.Mode | null): void;
 				public getSupportButtonTintMode(): globalThis.android.graphics.PorterDuff.Mode | null;
-				public setSupportButtonTintList(param0: globalThis.android.content.res.ColorStateList | null): void;
-				public setSupportButtonTintMode(param0: globalThis.android.graphics.PorterDuff.Mode | null): void;
 			}
 		}
 	}
@@ -7980,8 +7551,6 @@ declare namespace androidx {
 				public setSupportBackgroundTintMode(tintMode: globalThis.android.graphics.PorterDuff.Mode | null): void;
 				public getSupportBackgroundTintMode(): globalThis.android.graphics.PorterDuff.Mode | null;
 				public drawableStateChanged(): void;
-				public setSupportBackgroundTintList(param0: globalThis.android.content.res.ColorStateList | null): void;
-				public setSupportBackgroundTintMode(param0: globalThis.android.graphics.PorterDuff.Mode | null): void;
 			}
 			export namespace AppCompatSpinner {
 				export class DropDownAdapter {
@@ -8089,11 +7658,6 @@ declare namespace androidx {
 				public onMeasure(widthMeasureSpec: number, heightMeasureSpec: number): void;
 				public setCompoundDrawablesWithIntrinsicBounds(left: number, top: number, right: number, bottom: number): void;
 				public setCompoundDrawablesRelativeWithIntrinsicBounds(start: number, top: number, end: number, bottom: number): void;
-				public setSupportBackgroundTintList(param0: globalThis.android.content.res.ColorStateList | null): void;
-				public setSupportBackgroundTintMode(param0: globalThis.android.graphics.PorterDuff.Mode | null): void;
-				public setAutoSizeTextTypeWithDefaults(param0: number): void;
-				public setAutoSizeTextTypeUniformWithConfiguration(param0: number, param1: number, param2: number, param3: number): void;
-				public setAutoSizeTextTypeUniformWithPresetSizes(param0: androidNative.Array<number>, param1: number): void;
 			}
 		}
 	}
@@ -8452,7 +8016,6 @@ declare namespace androidx {
 				public constructor(context: globalThis.android.content.Context, attrs: globalThis.android.util.AttributeSet);
 				public setOnFitSystemWindowsListener(listener: androidx.appcompat.widget.FitWindowsViewGroup.OnFitSystemWindowsListener): void;
 				public fitSystemWindows(insets: globalThis.android.graphics.Rect): boolean;
-				public setOnFitSystemWindowsListener(param0: androidx.appcompat.widget.FitWindowsViewGroup.OnFitSystemWindowsListener): void;
 			}
 		}
 	}
@@ -8467,7 +8030,6 @@ declare namespace androidx {
 				public constructor(context: globalThis.android.content.Context, attrs: globalThis.android.util.AttributeSet);
 				public setOnFitSystemWindowsListener(listener: androidx.appcompat.widget.FitWindowsViewGroup.OnFitSystemWindowsListener): void;
 				public fitSystemWindows(insets: globalThis.android.graphics.Rect): boolean;
-				public setOnFitSystemWindowsListener(param0: androidx.appcompat.widget.FitWindowsViewGroup.OnFitSystemWindowsListener): void;
 			}
 		}
 	}
@@ -8748,8 +8310,6 @@ declare namespace androidx {
 				public setTouchModal(touchModal: boolean): void;
 				public onItemHoverEnter(menu: androidx.appcompat.view.menu.MenuBuilder, item: globalThis.android.view.MenuItem): void;
 				public onItemHoverExit(menu: androidx.appcompat.view.menu.MenuBuilder, item: globalThis.android.view.MenuItem): void;
-				public onItemHoverExit(param0: androidx.appcompat.view.menu.MenuBuilder, param1: globalThis.android.view.MenuItem): void;
-				public onItemHoverEnter(param0: androidx.appcompat.view.menu.MenuBuilder, param1: globalThis.android.view.MenuItem): void;
 				public show(): void;
 				public dismiss(): void;
 				public isShowing(): boolean;
@@ -9050,7 +8610,6 @@ declare namespace androidx {
 				export class SearchAutoComplete extends androidx.appcompat.widget.AppCompatAutoCompleteTextView {
 					public static class: java.lang.Class<androidx.appcompat.widget.SearchView.SearchAutoComplete>;
 					public constructor(context: globalThis.android.content.Context, attrs: globalThis.android.util.AttributeSet);
-					public constructor(context: globalThis.android.content.Context, attrs: globalThis.android.util.AttributeSet, defStyleAttr: number);
 					public constructor(context: globalThis.android.content.Context);
 					public constructor(context: globalThis.android.content.Context, attrs: globalThis.android.util.AttributeSet, defStyle: number);
 					public onFinishInflate(): void;
@@ -9108,7 +8667,6 @@ declare namespace androidx {
 				export class ShareActivityChooserModelPolicy extends androidx.appcompat.widget.ActivityChooserModel.OnChooseActivityListener {
 					public static class: java.lang.Class<androidx.appcompat.widget.ShareActionProvider.ShareActivityChooserModelPolicy>;
 					public onChooseActivity(host: androidx.appcompat.widget.ActivityChooserModel, intent: globalThis.android.content.Intent): boolean;
-					public onChooseActivity(param0: androidx.appcompat.widget.ActivityChooserModel, param1: globalThis.android.content.Intent): boolean;
 				}
 				export class ShareMenuItemOnMenuItemClickListener {
 					public static class: java.lang.Class<androidx.appcompat.widget.ShareActionProvider.ShareMenuItemOnMenuItemClickListener>;
@@ -9149,10 +8707,7 @@ declare namespace androidx {
 				public getView(position: number, convertView: globalThis.android.view.View, parent: globalThis.android.view.ViewGroup): globalThis.android.view.View;
 				public getDropDownView(position: number, convertView: globalThis.android.view.View, parent: globalThis.android.view.ViewGroup): globalThis.android.view.View;
 				public static getColumnString(cursor: globalThis.android.database.Cursor, columnName: string): string;
-				public convertToString(param0: globalThis.android.database.Cursor): string;
-				public runQueryOnBackgroundThread(param0: string): globalThis.android.database.Cursor;
 				public getCursor(): globalThis.android.database.Cursor;
-				public changeCursor(param0: globalThis.android.database.Cursor): void;
 			}
 			export namespace SuggestionsAdapter {
 				export class ChildViewCache {
@@ -9469,15 +9024,6 @@ declare namespace androidx {
 					public getId(): number;
 					public onSaveInstanceState(): globalThis.android.os.Parcelable;
 					public onRestoreInstanceState(state: globalThis.android.os.Parcelable): void;
-					public initForMenu(param0: globalThis.android.content.Context, param1: androidx.appcompat.view.menu.MenuBuilder): void;
-					public getMenuView(param0: globalThis.android.view.ViewGroup): androidx.appcompat.view.menu.MenuView;
-					public updateMenuView(param0: boolean): void;
-					public setCallback(param0: androidx.appcompat.view.menu.MenuPresenter.Callback): void;
-					public onSubMenuSelected(param0: androidx.appcompat.view.menu.SubMenuBuilder): boolean;
-					public onCloseMenu(param0: androidx.appcompat.view.menu.MenuBuilder, param1: boolean): void;
-					public expandItemActionView(param0: androidx.appcompat.view.menu.MenuBuilder, param1: androidx.appcompat.view.menu.MenuItemImpl): boolean;
-					public collapseItemActionView(param0: androidx.appcompat.view.menu.MenuBuilder, param1: androidx.appcompat.view.menu.MenuItemImpl): boolean;
-					public onRestoreInstanceState(param0: globalThis.android.os.Parcelable): void;
 				}
 				export class LayoutParams extends androidx.appcompat.app.ActionBar.LayoutParams {
 					public static class: java.lang.Class<androidx.appcompat.widget.Toolbar.LayoutParams>;
@@ -9579,36 +9125,6 @@ declare namespace androidx {
 				public getVisibility(): number;
 				public setMenuCallbacks(actionMenuPresenterCallback: androidx.appcompat.view.menu.MenuPresenter.Callback, menuBuilderCallback: androidx.appcompat.view.menu.MenuBuilder.Callback): void;
 				public getMenu(): globalThis.android.view.Menu;
-				public setWindowCallback(param0: globalThis.android.view.Window.Callback): void;
-				public setWindowTitle(param0: string): void;
-				public setTitle(param0: string): void;
-				public setSubtitle(param0: string): void;
-				public setIcon(param0: number): void;
-				public setIcon(param0: globalThis.android.graphics.drawable.Drawable): void;
-				public setLogo(param0: number): void;
-				public setLogo(param0: globalThis.android.graphics.drawable.Drawable): void;
-				public setMenu(param0: globalThis.android.view.Menu, param1: androidx.appcompat.view.menu.MenuPresenter.Callback): void;
-				public setDisplayOptions(param0: number): void;
-				public setEmbeddedTabView(param0: androidx.appcompat.widget.ScrollingTabContainerView): void;
-				public setCollapsible(param0: boolean): void;
-				public setHomeButtonEnabled(param0: boolean): void;
-				public setNavigationMode(param0: number): void;
-				public setDropdownParams(param0: globalThis.android.widget.SpinnerAdapter, param1: globalThis.android.widget.AdapterView.OnItemSelectedListener): void;
-				public setDropdownSelectedPosition(param0: number): void;
-				public setCustomView(param0: globalThis.android.view.View): void;
-				public animateToVisibility(param0: number): void;
-				public setupAnimatorToVisibility(param0: number, param1: number): androidx.core.view.ViewPropertyAnimatorCompat;
-				public setNavigationIcon(param0: globalThis.android.graphics.drawable.Drawable): void;
-				public setNavigationIcon(param0: number): void;
-				public setNavigationContentDescription(param0: string): void;
-				public setNavigationContentDescription(param0: number): void;
-				public setDefaultNavigationContentDescription(param0: number): void;
-				public setDefaultNavigationIcon(param0: globalThis.android.graphics.drawable.Drawable): void;
-				public saveHierarchyState(param0: globalThis.android.util.SparseArray<globalThis.android.os.Parcelable>): void;
-				public restoreHierarchyState(param0: globalThis.android.util.SparseArray<globalThis.android.os.Parcelable>): void;
-				public setBackgroundDrawable(param0: globalThis.android.graphics.drawable.Drawable): void;
-				public setVisibility(param0: number): void;
-				public setMenuCallbacks(param0: androidx.appcompat.view.menu.MenuPresenter.Callback, param1: androidx.appcompat.view.menu.MenuBuilder.Callback): void;
 			}
 		}
 	}
@@ -9848,14 +9364,12 @@ declare namespace androidx {
 						public supportRemove(entry: androidx.arch.core.internal.SafeIterableMap.Entry<any,any>): void;
 						public hasNext(): boolean;
 						public next(): java.util.Map.Entry<any,any>;
-						public supportRemove(param0: androidx.arch.core.internal.SafeIterableMap.Entry<any,any>): void;
 					}
 					export abstract class ListIterator<K, V>  extends java.lang.Object {
 						public static class: java.lang.Class<androidx.arch.core.internal.SafeIterableMap.ListIterator<any,any>>;
 						public hasNext(): boolean;
 						public supportRemove(entry: androidx.arch.core.internal.SafeIterableMap.Entry<K,V>): void;
 						public next(): java.util.Map.Entry<K,V>;
-						public supportRemove(param0: androidx.arch.core.internal.SafeIterableMap.Entry<K,V>): void;
 					}
 					export class SupportRemove<K, V>  extends java.lang.Object {
 						public static class: java.lang.Class<androidx.arch.core.internal.SafeIterableMap.SupportRemove<any,any>>;
@@ -10017,20 +9531,6 @@ declare namespace androidx {
 				public onPreventCornerOverlapChanged(cardView: androidx.cardview.widget.CardViewDelegate): void;
 				public setBackgroundColor(cardView: androidx.cardview.widget.CardViewDelegate, color: globalThis.android.content.res.ColorStateList | null): void;
 				public getBackgroundColor(cardView: androidx.cardview.widget.CardViewDelegate): globalThis.android.content.res.ColorStateList;
-				public initialize(param0: androidx.cardview.widget.CardViewDelegate, param1: globalThis.android.content.Context, param2: globalThis.android.content.res.ColorStateList, param3: number, param4: number, param5: number): void;
-				public setRadius(param0: androidx.cardview.widget.CardViewDelegate, param1: number): void;
-				public getRadius(param0: androidx.cardview.widget.CardViewDelegate): number;
-				public setElevation(param0: androidx.cardview.widget.CardViewDelegate, param1: number): void;
-				public getElevation(param0: androidx.cardview.widget.CardViewDelegate): number;
-				public setMaxElevation(param0: androidx.cardview.widget.CardViewDelegate, param1: number): void;
-				public getMaxElevation(param0: androidx.cardview.widget.CardViewDelegate): number;
-				public getMinWidth(param0: androidx.cardview.widget.CardViewDelegate): number;
-				public getMinHeight(param0: androidx.cardview.widget.CardViewDelegate): number;
-				public updatePadding(param0: androidx.cardview.widget.CardViewDelegate): void;
-				public onCompatPaddingChanged(param0: androidx.cardview.widget.CardViewDelegate): void;
-				public onPreventCornerOverlapChanged(param0: androidx.cardview.widget.CardViewDelegate): void;
-				public setBackgroundColor(param0: androidx.cardview.widget.CardViewDelegate, param1: globalThis.android.content.res.ColorStateList | null): void;
-				public getBackgroundColor(param0: androidx.cardview.widget.CardViewDelegate): globalThis.android.content.res.ColorStateList;
 			}
 		}
 	}
@@ -10056,20 +9556,6 @@ declare namespace androidx {
 				public getMaxElevation(cardView: androidx.cardview.widget.CardViewDelegate): number;
 				public getMinWidth(cardView: androidx.cardview.widget.CardViewDelegate): number;
 				public getMinHeight(cardView: androidx.cardview.widget.CardViewDelegate): number;
-				public initialize(param0: androidx.cardview.widget.CardViewDelegate, param1: globalThis.android.content.Context, param2: globalThis.android.content.res.ColorStateList, param3: number, param4: number, param5: number): void;
-				public setRadius(param0: androidx.cardview.widget.CardViewDelegate, param1: number): void;
-				public getRadius(param0: androidx.cardview.widget.CardViewDelegate): number;
-				public setElevation(param0: androidx.cardview.widget.CardViewDelegate, param1: number): void;
-				public getElevation(param0: androidx.cardview.widget.CardViewDelegate): number;
-				public setMaxElevation(param0: androidx.cardview.widget.CardViewDelegate, param1: number): void;
-				public getMaxElevation(param0: androidx.cardview.widget.CardViewDelegate): number;
-				public getMinWidth(param0: androidx.cardview.widget.CardViewDelegate): number;
-				public getMinHeight(param0: androidx.cardview.widget.CardViewDelegate): number;
-				public updatePadding(param0: androidx.cardview.widget.CardViewDelegate): void;
-				public onCompatPaddingChanged(param0: androidx.cardview.widget.CardViewDelegate): void;
-				public onPreventCornerOverlapChanged(param0: androidx.cardview.widget.CardViewDelegate): void;
-				public setBackgroundColor(param0: androidx.cardview.widget.CardViewDelegate, param1: globalThis.android.content.res.ColorStateList | null): void;
-				public getBackgroundColor(param0: androidx.cardview.widget.CardViewDelegate): globalThis.android.content.res.ColorStateList;
 			}
 		}
 	}
@@ -10600,18 +10086,6 @@ declare namespace androidx {
 				public onRestoreInstanceState(state: globalThis.android.os.Parcelable): void;
 				public onSaveInstanceState(): globalThis.android.os.Parcelable;
 				public requestChildRectangleOnScreen(child: globalThis.android.view.View, rectangle: globalThis.android.graphics.Rect, immediate: boolean): boolean;
-				public onStartNestedScroll(param0: globalThis.android.view.View, param1: globalThis.android.view.View, param2: number, param3: number): boolean;
-				public onNestedScrollAccepted(param0: globalThis.android.view.View, param1: globalThis.android.view.View, param2: number, param3: number): void;
-				public onStopNestedScroll(param0: globalThis.android.view.View, param1: number): void;
-				public onNestedScroll(param0: globalThis.android.view.View, param1: number, param2: number, param3: number, param4: number, param5: number): void;
-				public onNestedPreScroll(param0: globalThis.android.view.View, param1: number, param2: number, param3: androidNative.Array<number>, param4: number): void;
-				public onStartNestedScroll(param0: globalThis.android.view.View, param1: globalThis.android.view.View, param2: number): boolean;
-				public onNestedScrollAccepted(param0: globalThis.android.view.View, param1: globalThis.android.view.View, param2: number): void;
-				public onStopNestedScroll(param0: globalThis.android.view.View): void;
-				public onNestedScroll(param0: globalThis.android.view.View, param1: number, param2: number, param3: number, param4: number): void;
-				public onNestedPreScroll(param0: globalThis.android.view.View, param1: number, param2: number, param3: androidNative.Array<number>): void;
-				public onNestedFling(param0: globalThis.android.view.View, param1: number, param2: number, param3: boolean): boolean;
-				public onNestedPreFling(param0: globalThis.android.view.View, param1: number, param2: number): boolean;
 			}
 			export namespace CoordinatorLayout {
 				export class AttachedBehavior {
@@ -11006,7 +10480,6 @@ declare namespace androidx {
 				public superDispatchKeyEvent(event: globalThis.android.view.KeyEvent): boolean;
 				public dispatchKeyShortcutEvent(event: globalThis.android.view.KeyEvent): boolean;
 				public dispatchKeyEvent(event: globalThis.android.view.KeyEvent): boolean;
-				public superDispatchKeyEvent(param0: globalThis.android.view.KeyEvent): boolean;
 			}
 			export namespace ComponentActivity {
 				export class ExtraData {
@@ -11431,7 +10904,6 @@ declare namespace androidx {
 						public getHintLaunchesActivity(): boolean;
 						public setHintDisplayActionInline(hintDisplayInline: boolean): androidx.core.app.NotificationCompat.Action.WearableExtender;
 						public getHintDisplayActionInline(): boolean;
-						public extend(param0: androidx.core.app.NotificationCompat.Action.Builder): androidx.core.app.NotificationCompat.Action.Builder;
 					}
 				}
 				export class BadgeIconType {
@@ -11547,7 +11019,6 @@ declare namespace androidx {
 					public getLargeIcon(): globalThis.android.graphics.Bitmap;
 					public setUnreadConversation(unreadConversation: androidx.core.app.NotificationCompat.CarExtender.UnreadConversation): androidx.core.app.NotificationCompat.CarExtender;
 					public getUnreadConversation(): androidx.core.app.NotificationCompat.CarExtender.UnreadConversation;
-					public extend(param0: androidx.core.app.NotificationCompat.Builder): androidx.core.app.NotificationCompat.Builder;
 				}
 				export namespace CarExtender {
 					export class UnreadConversation {
@@ -11771,7 +11242,6 @@ declare namespace androidx {
 					public getDismissalId(): string;
 					public setBridgeTag(bridgeTag: string): androidx.core.app.NotificationCompat.WearableExtender;
 					public getBridgeTag(): string;
-					public extend(param0: androidx.core.app.NotificationCompat.Builder): androidx.core.app.NotificationCompat.Builder;
 				}
 			}
 		}
@@ -11841,9 +11311,6 @@ declare namespace androidx {
 					public notify(packageName: string, id: number, tag: string, notification: globalThis.android.app.Notification): void;
 					public cancel(packageName: string, id: number, tag: string): void;
 					public cancelAll(packageName: string): void;
-					public notify(param0: string, param1: number, param2: string, param3: globalThis.android.app.Notification): void;
-					public cancel(param0: string, param1: number, param2: string): void;
-					public cancelAll(param0: string): void;
 				}
 			}
 		}
@@ -11879,13 +11346,11 @@ declare namespace androidx {
 					public static class: java.lang.Class<androidx.core.app.NotificationManagerCompat.CancelTask>;
 					public send(service: globalThis.android.support.v4.app.INotificationSideChannel): void;
 					public toString(): string;
-					public send(param0: globalThis.android.support.v4.app.INotificationSideChannel): void;
 				}
 				export class NotifyTask extends androidx.core.app.NotificationManagerCompat.Task {
 					public static class: java.lang.Class<androidx.core.app.NotificationManagerCompat.NotifyTask>;
 					public send(service: globalThis.android.support.v4.app.INotificationSideChannel): void;
 					public toString(): string;
-					public send(param0: globalThis.android.support.v4.app.INotificationSideChannel): void;
 				}
 				export class ServiceConnectedEvent {
 					public static class: java.lang.Class<androidx.core.app.NotificationManagerCompat.ServiceConnectedEvent>;
@@ -12273,8 +11738,6 @@ declare namespace androidx {
 					public static class: java.lang.Class<androidx.core.content.FileProvider.SimplePathStrategy>;
 					public getUriForFile(file: java.io.File): globalThis.android.net.Uri;
 					public getFileForUri(uri: globalThis.android.net.Uri): java.io.File;
-					public getUriForFile(param0: java.io.File): globalThis.android.net.Uri;
-					public getFileForUri(param0: globalThis.android.net.Uri): java.io.File;
 				}
 			}
 		}
@@ -13229,10 +12692,6 @@ declare namespace androidx {
 					public getWrappedDrawable(): globalThis.android.graphics.drawable.Drawable;
 					public setWrappedDrawable(dr: globalThis.android.graphics.drawable.Drawable): void;
 					public isCompatTintEnabled(): boolean;
-					public setWrappedDrawable(param0: globalThis.android.graphics.drawable.Drawable): void;
-					public setTint(param0: number): void;
-					public setTintList(param0: globalThis.android.content.res.ColorStateList): void;
-					public setTintMode(param0: globalThis.android.graphics.PorterDuff.Mode): void;
 				}
 			}
 		}
@@ -13255,9 +12714,6 @@ declare namespace androidx {
 					public setState(stateSet: androidNative.Array<number>): boolean;
 					public isCompatTintEnabled(): boolean;
 					public isProjected(): boolean;
-					public setTint(param0: number): void;
-					public setTintList(param0: globalThis.android.content.res.ColorStateList): void;
-					public setTintMode(param0: globalThis.android.graphics.PorterDuff.Mode): void;
 					public getWrappedDrawable(): globalThis.android.graphics.drawable.Drawable;
 					public setWrappedDrawable(param0: globalThis.android.graphics.drawable.Drawable): void;
 				}
@@ -13683,8 +13139,6 @@ declare namespace androidx {
 				public toString(): string;
 				public toLanguageTags(): string;
 				public getFirstMatch(supportedLocales: androidNative.Array<string>): java.util.Locale;
-				public get(param0: number): java.util.Locale;
-				public indexOf(param0: java.util.Locale): number;
 				public getFirstMatch(param0: androidNative.Array<string>): java.util.Locale | null;
 			}
 		}
@@ -13736,9 +13190,6 @@ declare namespace androidx {
 				public toString(): string;
 				public toLanguageTags(): string;
 				public getFirstMatch(supportedLocales: androidNative.Array<string>): java.util.Locale | null;
-				public get(param0: number): java.util.Locale;
-				public indexOf(param0: java.util.Locale): number;
-				public getFirstMatch(param0: androidNative.Array<string>): java.util.Locale | null;
 			}
 		}
 	}
@@ -14148,12 +13599,10 @@ declare namespace androidx {
 				export class AnyStrong extends androidx.core.text.TextDirectionHeuristicsCompat.TextDirectionAlgorithm {
 					public static class: java.lang.Class<androidx.core.text.TextDirectionHeuristicsCompat.AnyStrong>;
 					public checkRtl(cs: string, start: number, count: number): number;
-					public checkRtl(param0: string, param1: number, param2: number): number;
 				}
 				export class FirstStrong extends androidx.core.text.TextDirectionHeuristicsCompat.TextDirectionAlgorithm {
 					public static class: java.lang.Class<androidx.core.text.TextDirectionHeuristicsCompat.FirstStrong>;
 					public checkRtl(cs: string, start: number, count: number): number;
-					public checkRtl(param0: string, param1: number, param2: number): number;
 				}
 				export class TextDirectionAlgorithm {
 					public static class: java.lang.Class<androidx.core.text.TextDirectionHeuristicsCompat.TextDirectionAlgorithm>;
@@ -14171,22 +13620,18 @@ declare namespace androidx {
 					public defaultIsRtl(): boolean;
 					public isRtl(array: androidNative.Array<string>, start: number, count: number): boolean;
 					public isRtl(cs: string, start: number, count: number): boolean;
-					public isRtl(param0: androidNative.Array<string>, param1: number, param2: number): boolean;
-					public isRtl(param0: string, param1: number, param2: number): boolean;
 				}
 				export class TextDirectionHeuristicInternal extends androidx.core.text.TextDirectionHeuristicsCompat.TextDirectionHeuristicImpl {
 					public static class: java.lang.Class<androidx.core.text.TextDirectionHeuristicsCompat.TextDirectionHeuristicInternal>;
 					public defaultIsRtl(): boolean;
 					public isRtl(cs: string, start: number, count: number): boolean;
 					public isRtl(param0: androidNative.Array<string>, param1: number, param2: number): boolean;
-					public isRtl(param0: string, param1: number, param2: number): boolean;
 				}
 				export class TextDirectionHeuristicLocale extends androidx.core.text.TextDirectionHeuristicsCompat.TextDirectionHeuristicImpl {
 					public static class: java.lang.Class<androidx.core.text.TextDirectionHeuristicsCompat.TextDirectionHeuristicLocale>;
 					public defaultIsRtl(): boolean;
 					public isRtl(cs: string, start: number, count: number): boolean;
 					public isRtl(param0: androidNative.Array<string>, param1: number, param2: number): boolean;
-					public isRtl(param0: string, param1: number, param2: number): boolean;
 				}
 			}
 		}
@@ -14393,14 +13838,12 @@ declare namespace androidx {
 					public constructor(maxPoolSize: number);
 					public acquire(): any;
 					public release(instance: any): boolean;
-					public release(param0: any): boolean;
 				}
 				export class SynchronizedPool<T>  extends androidx.core.util.Pools.SimplePool<any> {
 					public static class: java.lang.Class<androidx.core.util.Pools.SynchronizedPool<any>>;
 					public constructor(maxPoolSize: number);
 					public acquire(): any;
 					public release(element: any): boolean;
-					public release(param0: any): boolean;
 				}
 			}
 		}
@@ -14638,9 +14081,6 @@ declare namespace androidx {
 					public setIsLongpressEnabled(isLongpressEnabled: boolean): void;
 					public isLongpressEnabled(): boolean;
 					public onTouchEvent(ev: globalThis.android.view.MotionEvent): boolean;
-					public onTouchEvent(param0: globalThis.android.view.MotionEvent): boolean;
-					public setIsLongpressEnabled(param0: boolean): void;
-					public setOnDoubleTapListener(param0: globalThis.android.view.GestureDetector.OnDoubleTapListener): void;
 				}
 				export namespace GestureDetectorCompatImplBase {
 					export class GestureHandler {
@@ -14654,9 +14094,6 @@ declare namespace androidx {
 					public onTouchEvent(ev: globalThis.android.view.MotionEvent): boolean;
 					public setIsLongpressEnabled(enabled: boolean): void;
 					public setOnDoubleTapListener(listener: globalThis.android.view.GestureDetector.OnDoubleTapListener): void;
-					public onTouchEvent(param0: globalThis.android.view.MotionEvent): boolean;
-					public setIsLongpressEnabled(param0: boolean): void;
-					public setOnDoubleTapListener(param0: globalThis.android.view.GestureDetector.OnDoubleTapListener): void;
 				}
 			}
 		}
@@ -15834,9 +15271,6 @@ declare namespace androidx {
 					public onAnimationStart(view: globalThis.android.view.View): void;
 					public onAnimationEnd(view: globalThis.android.view.View): void;
 					public onAnimationCancel(view: globalThis.android.view.View): void;
-					public onAnimationStart(param0: globalThis.android.view.View): void;
-					public onAnimationEnd(param0: globalThis.android.view.View): void;
-					public onAnimationCancel(param0: globalThis.android.view.View): void;
 				}
 			}
 		}
@@ -15874,9 +15308,6 @@ declare namespace androidx {
 				public onAnimationStart(view: globalThis.android.view.View): void;
 				public onAnimationEnd(view: globalThis.android.view.View): void;
 				public onAnimationCancel(view: globalThis.android.view.View): void;
-				public onAnimationStart(param0: globalThis.android.view.View): void;
-				public onAnimationEnd(param0: globalThis.android.view.View): void;
-				public onAnimationCancel(param0: globalThis.android.view.View): void;
 			}
 		}
 	}
@@ -16964,31 +16395,10 @@ declare namespace androidx {
 				public draw(canvas: globalThis.android.graphics.Canvas): void;
 				public onRestoreInstanceState(state: globalThis.android.os.Parcelable): void;
 				public onSaveInstanceState(): globalThis.android.os.Parcelable;
-				public onNestedScroll(param0: globalThis.android.view.View, param1: number, param2: number, param3: number, param4: number, param5: number, param6: androidNative.Array<number>): void;
-				public dispatchNestedScroll(param0: number, param1: number, param2: number, param3: number, param4: androidNative.Array<number> | null, param5: number, param6: androidNative.Array<number>): void;
-				public onStartNestedScroll(param0: globalThis.android.view.View, param1: globalThis.android.view.View, param2: number, param3: number): boolean;
-				public onNestedScrollAccepted(param0: globalThis.android.view.View, param1: globalThis.android.view.View, param2: number, param3: number): void;
-				public onStopNestedScroll(param0: globalThis.android.view.View, param1: number): void;
-				public onNestedScroll(param0: globalThis.android.view.View, param1: number, param2: number, param3: number, param4: number, param5: number): void;
-				public onNestedPreScroll(param0: globalThis.android.view.View, param1: number, param2: number, param3: androidNative.Array<number>, param4: number): void;
-				public startNestedScroll(param0: number, param1: number): boolean;
-				public stopNestedScroll(param0: number): void;
-				public hasNestedScrollingParent(param0: number): boolean;
 				public dispatchNestedScroll(param0: number, param1: number, param2: number, param3: number, param4: androidNative.Array<number> | null, param5: number): boolean;
 				public dispatchNestedPreScroll(param0: number, param1: number, param2: androidNative.Array<number> | null, param3: androidNative.Array<number> | null, param4: number): boolean;
-				public onStartNestedScroll(param0: globalThis.android.view.View, param1: globalThis.android.view.View, param2: number): boolean;
-				public onNestedScrollAccepted(param0: globalThis.android.view.View, param1: globalThis.android.view.View, param2: number): void;
-				public onStopNestedScroll(param0: globalThis.android.view.View): void;
-				public onNestedScroll(param0: globalThis.android.view.View, param1: number, param2: number, param3: number, param4: number): void;
-				public onNestedPreScroll(param0: globalThis.android.view.View, param1: number, param2: number, param3: androidNative.Array<number>): void;
-				public onNestedFling(param0: globalThis.android.view.View, param1: number, param2: number, param3: boolean): boolean;
-				public onNestedPreFling(param0: globalThis.android.view.View, param1: number, param2: number): boolean;
-				public setNestedScrollingEnabled(param0: boolean): void;
-				public startNestedScroll(param0: number): boolean;
 				public dispatchNestedScroll(param0: number, param1: number, param2: number, param3: number, param4: androidNative.Array<number> | null): boolean;
 				public dispatchNestedPreScroll(param0: number, param1: number, param2: androidNative.Array<number> | null, param3: androidNative.Array<number> | null): boolean;
-				public dispatchNestedFling(param0: number, param1: number, param2: boolean): boolean;
-				public dispatchNestedPreFling(param0: number, param1: number): boolean;
 			}
 			export namespace NestedScrollView {
 				export class androidxcorewidgetNestedScrollViewAccessibilityDelegate extends androidx.core.view.AccessibilityDelegateCompat {
@@ -17236,9 +16646,6 @@ declare namespace androidx {
 				public getFilterQueryProvider(): globalThis.android.widget.FilterQueryProvider;
 				public setFilterQueryProvider(filterQueryProvider: globalThis.android.widget.FilterQueryProvider): void;
 				public onContentChanged(): void;
-				public convertToString(param0: globalThis.android.database.Cursor): string;
-				public runQueryOnBackgroundThread(param0: string): globalThis.android.database.Cursor;
-				public changeCursor(param0: globalThis.android.database.Cursor): void;
 			}
 			export namespace CursorAdapter {
 				export class ChangeObserver {
@@ -17346,7 +16753,6 @@ declare namespace androidx {
 				public convertToString(cursor: globalThis.android.database.Cursor): string;
 				public swapCursor(c: globalThis.android.database.Cursor): globalThis.android.database.Cursor;
 				public changeCursorAndColumns(c: globalThis.android.database.Cursor, from: androidNative.Array<string>, to: androidNative.Array<number>): void;
-				public convertToString(param0: globalThis.android.database.Cursor): string;
 				public runQueryOnBackgroundThread(param0: string): globalThis.android.database.Cursor;
 				public getCursor(): globalThis.android.database.Cursor;
 				public changeCursor(param0: globalThis.android.database.Cursor): void;
@@ -17819,10 +17225,6 @@ declare namespace androidx {
 					public onDrawerOpened(drawerView: globalThis.android.view.View): void;
 					public onDrawerClosed(drawerView: globalThis.android.view.View): void;
 					public onDrawerStateChanged(newState: number): void;
-					public onDrawerSlide(param0: globalThis.android.view.View, param1: number): void;
-					public onDrawerOpened(param0: globalThis.android.view.View): void;
-					public onDrawerClosed(param0: globalThis.android.view.View): void;
-					public onDrawerStateChanged(param0: number): void;
 				}
 				export class ViewDragCallback extends androidx.customview.widget.ViewDragHelper.Callback {
 					public static class: java.lang.Class<androidx.drawerlayout.widget.DrawerLayout.ViewDragCallback>;
@@ -17860,12 +17262,9 @@ declare namespace androidx {
 				public getBreadCrumbShortTitleRes(): number;
 				public getBreadCrumbTitle(): string | null;
 				public getBreadCrumbShortTitle(): string | null;
-				public add(param0: number, param1: androidx.fragment.app.Fragment): androidx.fragment.app.FragmentTransaction;
-				public add(param0: number, param1: androidx.fragment.app.Fragment, param2: string | null): androidx.fragment.app.FragmentTransaction;
 				public add(fragment: androidx.fragment.app.Fragment, tag: string | null): androidx.fragment.app.FragmentTransaction;
 				public add(containerViewId: number, fragment: androidx.fragment.app.Fragment): androidx.fragment.app.FragmentTransaction;
 				public add(containerViewId: number, fragment: androidx.fragment.app.Fragment, tag: string | null): androidx.fragment.app.FragmentTransaction;
-				public replace(param0: number, param1: androidx.fragment.app.Fragment, param2: string | null): androidx.fragment.app.FragmentTransaction;
 				public replace(containerViewId: number, fragment: androidx.fragment.app.Fragment): androidx.fragment.app.FragmentTransaction;
 				public replace(containerViewId: number, fragment: androidx.fragment.app.Fragment, tag: string | null): androidx.fragment.app.FragmentTransaction;
 				public remove(fragment: androidx.fragment.app.Fragment): androidx.fragment.app.FragmentTransaction;
@@ -17874,7 +17273,6 @@ declare namespace androidx {
 				public detach(fragment: androidx.fragment.app.Fragment): androidx.fragment.app.FragmentTransaction;
 				public attach(fragment: androidx.fragment.app.Fragment): androidx.fragment.app.FragmentTransaction;
 				public setPrimaryNavigationFragment(fragment: androidx.fragment.app.Fragment | null): androidx.fragment.app.FragmentTransaction;
-				public setCustomAnimations(param0: number, param1: number, param2: number, param3: number): androidx.fragment.app.FragmentTransaction;
 				public setCustomAnimations(enter: number, exit: number): androidx.fragment.app.FragmentTransaction;
 				public setCustomAnimations(enter: number, exit: number, popEnter: number, popExit: number): androidx.fragment.app.FragmentTransaction;
 				public setTransition(transition: number): androidx.fragment.app.FragmentTransaction;
@@ -17883,10 +17281,8 @@ declare namespace androidx {
 				public addToBackStack(name: string | null): androidx.fragment.app.FragmentTransaction;
 				public isAddToBackStackAllowed(): boolean;
 				public disallowAddToBackStack(): androidx.fragment.app.FragmentTransaction;
-				public setBreadCrumbTitle(param0: string | null): androidx.fragment.app.FragmentTransaction;
 				public setBreadCrumbTitle(res: number): androidx.fragment.app.FragmentTransaction;
 				public setBreadCrumbTitle(text: string | null): androidx.fragment.app.FragmentTransaction;
-				public setBreadCrumbShortTitle(param0: string | null): androidx.fragment.app.FragmentTransaction;
 				public setBreadCrumbShortTitle(res: number): androidx.fragment.app.FragmentTransaction;
 				public setBreadCrumbShortTitle(text: string | null): androidx.fragment.app.FragmentTransaction;
 				public runOnCommit(runnable: java.lang.Runnable): androidx.fragment.app.FragmentTransaction;
@@ -17900,7 +17296,6 @@ declare namespace androidx {
 				public generateOps(records: java.util.ArrayList<androidx.fragment.app.BackStackRecord>, isRecordPop: java.util.ArrayList<java.lang.Boolean>): boolean;
 				public getName(): string | null;
 				public isEmpty(): boolean;
-				public generateOps(param0: java.util.ArrayList<androidx.fragment.app.BackStackRecord>, param1: java.util.ArrayList<java.lang.Boolean>): boolean;
 			}
 			export namespace BackStackRecord {
 				export class Op {
@@ -18185,8 +17580,6 @@ declare namespace androidx {
 				public startActivityFromFragment(fragment: androidx.fragment.app.Fragment, intent: globalThis.android.content.Intent, requestCode: number): void;
 				public startActivityFromFragment(fragment: androidx.fragment.app.Fragment, intent: globalThis.android.content.Intent, requestCode: number, options: globalThis.android.os.Bundle | null): void;
 				public startIntentSenderFromFragment(fragment: androidx.fragment.app.Fragment, intent: globalThis.android.content.IntentSender, requestCode: number, fillInIntent: globalThis.android.content.Intent | null, flagsMask: number, flagsValues: number, extraFlags: number, options: globalThis.android.os.Bundle | null): void;
-				public onRequestPermissionsResult(param0: number, param1: androidNative.Array<string>, param2: androidNative.Array<number>): void;
-				public validateRequestPermissionsRequestCode(param0: number): void;
 				public superDispatchKeyEvent(param0: globalThis.android.view.KeyEvent): boolean;
 				public getLifecycle(): androidx.lifecycle.Lifecycle;
 				public getViewModelStore(): androidx.lifecycle.ViewModelStore;
@@ -18447,11 +17840,7 @@ declare namespace androidx {
 				public static readonly ANIM_STYLE_FADE_EXIT = 6;
 				public beginTransaction(): androidx.fragment.app.FragmentTransaction;
 				public executePendingTransactions(): boolean;
-				public popBackStack(param0: string | null, param1: number): void;
-				public popBackStack(param0: number, param1: number): void;
 				public popBackStack(): void;
-				public popBackStackImmediate(param0: string | null, param1: number): boolean;
-				public popBackStackImmediate(param0: number, param1: number): boolean;
 				public popBackStackImmediate(): boolean;
 				public popBackStack(name: string | null, flags: number): void;
 				public popBackStackImmediate(name: string | null, flags: number): boolean;
@@ -18566,7 +17955,6 @@ declare namespace androidx {
 				export class PopBackStackState extends androidx.fragment.app.FragmentManagerImpl.OpGenerator {
 					public static class: java.lang.Class<androidx.fragment.app.FragmentManagerImpl.PopBackStackState>;
 					public generateOps(records: java.util.ArrayList<androidx.fragment.app.BackStackRecord>, isRecordPop: java.util.ArrayList<java.lang.Boolean>): boolean;
-					public generateOps(param0: java.util.ArrayList<androidx.fragment.app.BackStackRecord>, param1: java.util.ArrayList<java.lang.Boolean>): boolean;
 				}
 				export class StartEnterTransitionListener extends androidx.fragment.app.Fragment.OnStartEnterTransitionListener {
 					public static class: java.lang.Class<androidx.fragment.app.FragmentManagerImpl.StartEnterTransitionListener>;
@@ -18818,7 +18206,6 @@ declare namespace androidx {
 				public cloneTransition(transition: any): any;
 				public wrapTransitionInSet(transition: any): any;
 				public setSharedElementTargets(transitionObj: any, nonExistentView: globalThis.android.view.View, sharedViews: java.util.ArrayList<globalThis.android.view.View>): void;
-				public setEpicenter(param0: any, param1: globalThis.android.graphics.Rect): void;
 				public setEpicenter(transitionObj: any, view: globalThis.android.view.View): void;
 				public addTargets(transitionObj: any, views: java.util.ArrayList<globalThis.android.view.View>): void;
 				public mergeTransitionsTogether(transition1: any, transition2: any, transition3: any): any;
@@ -18978,10 +18365,6 @@ declare namespace androidx {
 				public onDrawerOpened(drawerView: globalThis.android.view.View): void;
 				public onDrawerClosed(drawerView: globalThis.android.view.View): void;
 				public onDrawerStateChanged(newState: number): void;
-				public onDrawerSlide(param0: globalThis.android.view.View, param1: number): void;
-				public onDrawerOpened(param0: globalThis.android.view.View): void;
-				public onDrawerClosed(param0: globalThis.android.view.View): void;
-				public onDrawerStateChanged(param0: number): void;
 			}
 			export namespace ActionBarDrawerToggle {
 				export class Delegate {
@@ -19092,7 +18475,6 @@ declare namespace androidx {
 		export class CompositeGeneratedAdaptersObserver extends androidx.lifecycle.GenericLifecycleObserver {
 			public static class: java.lang.Class<androidx.lifecycle.CompositeGeneratedAdaptersObserver>;
 			public onStateChanged(source: androidx.lifecycle.LifecycleOwner, event: androidx.lifecycle.Lifecycle.Event): void;
-			public onStateChanged(param0: androidx.lifecycle.LifecycleOwner, param1: androidx.lifecycle.Lifecycle.Event): void;
 		}
 	}
 }
@@ -19141,7 +18523,6 @@ declare namespace androidx {
 		export class FullLifecycleObserverAdapter extends androidx.lifecycle.GenericLifecycleObserver {
 			public static class: java.lang.Class<androidx.lifecycle.FullLifecycleObserverAdapter>;
 			public onStateChanged(source: androidx.lifecycle.LifecycleOwner, event: androidx.lifecycle.Lifecycle.Event): void;
-			public onStateChanged(param0: androidx.lifecycle.LifecycleOwner, param1: androidx.lifecycle.Lifecycle.Event): void;
 		}
 	}
 }
@@ -19317,7 +18698,6 @@ declare namespace androidx {
 			export class LifecycleBoundObserver extends androidx.lifecycle.LiveData.ObserverWrapper implements androidx.lifecycle.GenericLifecycleObserver {
 				public static class: java.lang.Class<androidx.lifecycle.LiveData.LifecycleBoundObserver>;
 				public onStateChanged(source: androidx.lifecycle.LifecycleOwner, event: androidx.lifecycle.Lifecycle.Event): void;
-				public onStateChanged(param0: androidx.lifecycle.LifecycleOwner, param1: androidx.lifecycle.Lifecycle.Event): void;
 			}
 			export abstract class ObserverWrapper {
 				public static class: java.lang.Class<androidx.lifecycle.LiveData.ObserverWrapper>;
@@ -19340,7 +18720,6 @@ declare namespace androidx {
 			export class Source<V>  extends androidx.lifecycle.Observer<any> {
 				public static class: java.lang.Class<androidx.lifecycle.MediatorLiveData.Source<any>>;
 				public onChanged(v: any): void;
-				public onChanged(param0: any): void;
 			}
 		}
 	}
@@ -19404,7 +18783,6 @@ declare namespace androidx {
 		export class ReflectiveGenericLifecycleObserver extends androidx.lifecycle.GenericLifecycleObserver {
 			public static class: java.lang.Class<androidx.lifecycle.ReflectiveGenericLifecycleObserver>;
 			public onStateChanged(source: androidx.lifecycle.LifecycleOwner, event: androidx.lifecycle.Lifecycle.Event): void;
-			public onStateChanged(param0: androidx.lifecycle.LifecycleOwner, param1: androidx.lifecycle.Lifecycle.Event): void;
 		}
 	}
 }
@@ -19447,7 +18825,6 @@ declare namespace androidx {
 		export class SingleGeneratedAdapterObserver extends androidx.lifecycle.GenericLifecycleObserver {
 			public static class: java.lang.Class<androidx.lifecycle.SingleGeneratedAdapterObserver>;
 			public onStateChanged(source: androidx.lifecycle.LifecycleOwner, event: androidx.lifecycle.Lifecycle.Event): void;
-			public onStateChanged(param0: androidx.lifecycle.LifecycleOwner, param1: androidx.lifecycle.Lifecycle.Event): void;
 		}
 	}
 }
@@ -19488,7 +18865,6 @@ declare namespace androidx {
 				public constructor();
 				public constructor(application: globalThis.android.app.Application);
 				public create(modelClass: java.lang.Class<any>): androidx.lifecycle.ViewModel;
-				public create(param0: java.lang.Class<any>): androidx.lifecycle.ViewModel;
 			}
 			export class Factory {
 				public static class: java.lang.Class<androidx.lifecycle.ViewModelProvider.Factory>;
@@ -19505,7 +18881,6 @@ declare namespace androidx {
 				public static class: java.lang.Class<androidx.lifecycle.ViewModelProvider.NewInstanceFactory>;
 				public constructor();
 				public create(modelClass: java.lang.Class<any>): androidx.lifecycle.ViewModel;
-				public create(param0: java.lang.Class<any>): androidx.lifecycle.ViewModel;
 			}
 		}
 	}
@@ -19600,14 +18975,12 @@ declare namespace androidx {
 					public setValue(value: any): void;
 					public toString(): string;
 					public dump(prefix: string, fd: java.io.FileDescriptor, writer: java.io.PrintWriter, args: androidNative.Array<string>): void;
-					public onLoadComplete(param0: androidx.loader.content.Loader<any>, param1: any): void;
 				}
 				export class LoaderObserver<D>  extends androidx.lifecycle.Observer<any> {
 					public static class: java.lang.Class<androidx.loader.app.LoaderManagerImpl.LoaderObserver<any>>;
 					public onChanged(data: any): void;
 					public toString(): string;
 					public dump(prefix: string, writer: java.io.PrintWriter): void;
-					public onChanged(param0: any): void;
 				}
 				export class LoaderViewModel extends androidx.lifecycle.ViewModel {
 					public static class: java.lang.Class<androidx.loader.app.LoaderManagerImpl.LoaderViewModel>;
@@ -20156,25 +19529,17 @@ declare namespace androidx {
 				public onLoadChildren(parentId: string, resultWrapper: androidx.media.MediaBrowserServiceCompatApi21.ResultWrapper<java.util.List<globalThis.android.os.Parcel>>): void;
 				public getBrowserRootHints(): globalThis.android.os.Bundle;
 				public getCurrentBrowserInfo(): androidx.media.MediaSessionManager.RemoteUserInfo;
-				public onBind(param0: globalThis.android.content.Intent): globalThis.android.os.IBinder;
-				public setSessionToken(param0: globalThis.android.support.v4.media.session.MediaSessionCompat.Token): void;
-				public notifyChildrenChanged(param0: string, param1: globalThis.android.os.Bundle): void;
-				public notifyChildrenChanged(param0: androidx.media.MediaSessionManager.RemoteUserInfo, param1: string, param2: globalThis.android.os.Bundle): void;
-				public onGetRoot(param0: string, param1: number, param2: globalThis.android.os.Bundle): androidx.media.MediaBrowserServiceCompatApi21.BrowserRoot;
-				public onLoadChildren(param0: string, param1: androidx.media.MediaBrowserServiceCompatApi21.ResultWrapper<java.util.List<globalThis.android.os.Parcel>>): void;
 			}
 			export class MediaBrowserServiceImplApi23 extends androidx.media.MediaBrowserServiceCompat.MediaBrowserServiceImplApi21 implements androidx.media.MediaBrowserServiceCompatApi23.ServiceCompatProxy {
 				public static class: java.lang.Class<androidx.media.MediaBrowserServiceCompat.MediaBrowserServiceImplApi23>;
 				public onCreate(): void;
 				public onLoadItem(itemId: string, resultWrapper: androidx.media.MediaBrowserServiceCompatApi21.ResultWrapper<globalThis.android.os.Parcel>): void;
-				public onLoadItem(param0: string, param1: androidx.media.MediaBrowserServiceCompatApi21.ResultWrapper<globalThis.android.os.Parcel>): void;
 				public onGetRoot(param0: string, param1: number, param2: globalThis.android.os.Bundle): androidx.media.MediaBrowserServiceCompatApi21.BrowserRoot;
 				public onLoadChildren(param0: string, param1: androidx.media.MediaBrowserServiceCompatApi21.ResultWrapper<java.util.List<globalThis.android.os.Parcel>>): void;
 				public onBind(param0: globalThis.android.content.Intent): globalThis.android.os.IBinder;
 				public setSessionToken(param0: globalThis.android.support.v4.media.session.MediaSessionCompat.Token): void;
 				public notifyChildrenChanged(remoteUserInfo: androidx.media.MediaSessionManager.RemoteUserInfo, parentId: string, options: globalThis.android.os.Bundle): void;
 				public notifyChildrenChanged(param0: string, param1: globalThis.android.os.Bundle): void;
-				public notifyChildrenChanged(param0: androidx.media.MediaSessionManager.RemoteUserInfo, param1: string, param2: globalThis.android.os.Bundle): void;
 				public getBrowserRootHints(): globalThis.android.os.Bundle;
 				public getCurrentBrowserInfo(): androidx.media.MediaSessionManager.RemoteUserInfo;
 			}
@@ -20184,15 +19549,12 @@ declare namespace androidx {
 				public onLoadChildren(parentId: string, resultWrapper: androidx.media.MediaBrowserServiceCompatApi21.ResultWrapper<java.util.List<globalThis.android.os.Parcel>>): void;
 				public onLoadChildren(parentId: string, resultWrapper: androidx.media.MediaBrowserServiceCompatApi26.ResultWrapper, options: globalThis.android.os.Bundle): void;
 				public getBrowserRootHints(): globalThis.android.os.Bundle;
-				public onLoadChildren(param0: string, param1: androidx.media.MediaBrowserServiceCompatApi26.ResultWrapper, param2: globalThis.android.os.Bundle): void;
 				public onLoadItem(param0: string, param1: androidx.media.MediaBrowserServiceCompatApi21.ResultWrapper<globalThis.android.os.Parcel>): void;
 				public onGetRoot(param0: string, param1: number, param2: globalThis.android.os.Bundle): androidx.media.MediaBrowserServiceCompatApi21.BrowserRoot;
-				public onLoadChildren(param0: string, param1: androidx.media.MediaBrowserServiceCompatApi21.ResultWrapper<java.util.List<globalThis.android.os.Parcel>>): void;
 				public onBind(param0: globalThis.android.content.Intent): globalThis.android.os.IBinder;
 				public setSessionToken(param0: globalThis.android.support.v4.media.session.MediaSessionCompat.Token): void;
 				public notifyChildrenChanged(remoteUserInfo: androidx.media.MediaSessionManager.RemoteUserInfo, parentId: string, options: globalThis.android.os.Bundle): void;
 				public notifyChildrenChanged(param0: string, param1: globalThis.android.os.Bundle): void;
-				public notifyChildrenChanged(param0: androidx.media.MediaSessionManager.RemoteUserInfo, param1: string, param2: globalThis.android.os.Bundle): void;
 				public getCurrentBrowserInfo(): androidx.media.MediaSessionManager.RemoteUserInfo;
 			}
 			export class MediaBrowserServiceImplApi28 extends androidx.media.MediaBrowserServiceCompat.MediaBrowserServiceImplApi26 {
@@ -20202,13 +19564,11 @@ declare namespace androidx {
 				public onLoadChildren(parentId: string, resultWrapper: androidx.media.MediaBrowserServiceCompatApi21.ResultWrapper<java.util.List<globalThis.android.os.Parcel>>): void;
 				public onLoadChildren(param0: string, param1: androidx.media.MediaBrowserServiceCompatApi26.ResultWrapper, param2: globalThis.android.os.Bundle): void;
 				public onGetRoot(param0: string, param1: number, param2: globalThis.android.os.Bundle): androidx.media.MediaBrowserServiceCompatApi21.BrowserRoot;
-				public onLoadChildren(param0: string, param1: androidx.media.MediaBrowserServiceCompatApi21.ResultWrapper<java.util.List<globalThis.android.os.Parcel>>): void;
 				public onCreate(): void;
 				public onBind(param0: globalThis.android.content.Intent): globalThis.android.os.IBinder;
 				public setSessionToken(param0: globalThis.android.support.v4.media.session.MediaSessionCompat.Token): void;
 				public notifyChildrenChanged(remoteUserInfo: androidx.media.MediaSessionManager.RemoteUserInfo, parentId: string, options: globalThis.android.os.Bundle): void;
 				public notifyChildrenChanged(param0: string, param1: globalThis.android.os.Bundle): void;
-				public notifyChildrenChanged(param0: androidx.media.MediaSessionManager.RemoteUserInfo, param1: string, param2: globalThis.android.os.Bundle): void;
 				public getBrowserRootHints(): globalThis.android.os.Bundle;
 			}
 			export class MediaBrowserServiceImplBase extends androidx.media.MediaBrowserServiceCompat.MediaBrowserServiceImpl {
@@ -20220,10 +19580,6 @@ declare namespace androidx {
 				public notifyChildrenChanged(remoteUserInfo: androidx.media.MediaSessionManager.RemoteUserInfo, parentId: string, options: globalThis.android.os.Bundle): void;
 				public getBrowserRootHints(): globalThis.android.os.Bundle;
 				public getCurrentBrowserInfo(): androidx.media.MediaSessionManager.RemoteUserInfo;
-				public onBind(param0: globalThis.android.content.Intent): globalThis.android.os.IBinder;
-				public setSessionToken(param0: globalThis.android.support.v4.media.session.MediaSessionCompat.Token): void;
-				public notifyChildrenChanged(param0: string, param1: globalThis.android.os.Bundle): void;
-				public notifyChildrenChanged(param0: androidx.media.MediaSessionManager.RemoteUserInfo, param1: string, param2: globalThis.android.os.Bundle): void;
 			}
 			export class Result<T>  extends java.lang.Object {
 				public static class: java.lang.Class<androidx.media.MediaBrowserServiceCompat.Result<any>>;
@@ -20267,8 +19623,6 @@ declare namespace androidx {
 				public onConnect(root: string, session: globalThis.android.support.v4.media.session.MediaSessionCompat.Token, extras: globalThis.android.os.Bundle): void;
 				public onConnectFailed(): void;
 				public onLoadChildren(mediaId: string, list: java.util.List<globalThis.android.support.v4.media.MediaBrowserCompat.MediaItem>, options: globalThis.android.os.Bundle, notifyChildrenChangedOptions: globalThis.android.os.Bundle): void;
-				public onConnect(param0: string, param1: globalThis.android.support.v4.media.session.MediaSessionCompat.Token, param2: globalThis.android.os.Bundle): void;
-				public onLoadChildren(param0: string, param1: java.util.List<globalThis.android.support.v4.media.MediaBrowserCompat.MediaItem>, param2: globalThis.android.os.Bundle, param3: globalThis.android.os.Bundle): void;
 			}
 			export class ServiceHandler {
 				public static class: java.lang.Class<androidx.media.MediaBrowserServiceCompat.ServiceHandler>;
@@ -20448,7 +19802,6 @@ declare namespace androidx {
 			public static class: java.lang.Class<androidx.media.MediaSessionManagerImplApi21>;
 			public isTrustedForMediaControl(userInfo: androidx.media.MediaSessionManager.RemoteUserInfoImpl): boolean;
 			public getContext(): globalThis.android.content.Context;
-			public isTrustedForMediaControl(param0: androidx.media.MediaSessionManager.RemoteUserInfoImpl): boolean;
 		}
 	}
 }
@@ -20459,7 +19812,6 @@ declare namespace androidx {
 			public static class: java.lang.Class<androidx.media.MediaSessionManagerImplApi28>;
 			public isTrustedForMediaControl(userInfo: androidx.media.MediaSessionManager.RemoteUserInfoImpl): boolean;
 			public getContext(): globalThis.android.content.Context;
-			public isTrustedForMediaControl(param0: androidx.media.MediaSessionManager.RemoteUserInfoImpl): boolean;
 		}
 		export namespace MediaSessionManagerImplApi28 {
 			export class RemoteUserInfoImplApi28 extends androidx.media.MediaSessionManager.RemoteUserInfoImpl {
@@ -20480,7 +19832,6 @@ declare namespace androidx {
 			public static class: java.lang.Class<androidx.media.MediaSessionManagerImplBase>;
 			public getContext(): globalThis.android.content.Context;
 			public isTrustedForMediaControl(userInfo: androidx.media.MediaSessionManager.RemoteUserInfoImpl): boolean;
-			public isTrustedForMediaControl(param0: androidx.media.MediaSessionManager.RemoteUserInfoImpl): boolean;
 		}
 		export namespace MediaSessionManagerImplBase {
 			export class RemoteUserInfoImplBase extends androidx.media.MediaSessionManager.RemoteUserInfoImpl {
@@ -20673,8 +20024,6 @@ declare namespace androidx {
 				public applyPendingUpdatesToPosition(position: number): number;
 				public obtainUpdateOp(cmd: number, positionStart: number, itemCount: number, payload: any): androidx.recyclerview.widget.AdapterHelper.UpdateOp;
 				public recycleUpdateOp(op: androidx.recyclerview.widget.AdapterHelper.UpdateOp): void;
-				public obtainUpdateOp(param0: number, param1: number, param2: number, param3: any): androidx.recyclerview.widget.AdapterHelper.UpdateOp;
-				public recycleUpdateOp(param0: androidx.recyclerview.widget.AdapterHelper.UpdateOp): void;
 			}
 			export namespace AdapterHelper {
 				export class Callback {
@@ -20723,10 +20072,6 @@ declare namespace androidx {
 				public onRemoved(position: number, count: number): void;
 				public onMoved(fromPosition: number, toPosition: number): void;
 				public onChanged(position: number, count: number, payload: any): void;
-				public onInserted(param0: number, param1: number): void;
-				public onRemoved(param0: number, param1: number): void;
-				public onMoved(param0: number, param1: number): void;
-				public onChanged(param0: number, param1: number, param2: any): void;
 			}
 		}
 	}
@@ -20821,10 +20166,6 @@ declare namespace androidx {
 				public onRemoved(position: number, count: number): void;
 				public onMoved(fromPosition: number, toPosition: number): void;
 				public onChanged(position: number, count: number, payload: any): void;
-				public onInserted(param0: number, param1: number): void;
-				public onRemoved(param0: number, param1: number): void;
-				public onMoved(param0: number, param1: number): void;
-				public onChanged(param0: number, param1: number, param2: any): void;
 			}
 		}
 	}
@@ -21008,9 +20349,6 @@ declare namespace androidx {
 				public onInterceptTouchEvent(recyclerView: androidx.recyclerview.widget.RecyclerView, ev: globalThis.android.view.MotionEvent): boolean;
 				public onTouchEvent(recyclerView: androidx.recyclerview.widget.RecyclerView, me: globalThis.android.view.MotionEvent): void;
 				public onRequestDisallowInterceptTouchEvent(disallowIntercept: boolean): void;
-				public onInterceptTouchEvent(param0: androidx.recyclerview.widget.RecyclerView, param1: globalThis.android.view.MotionEvent): boolean;
-				public onTouchEvent(param0: androidx.recyclerview.widget.RecyclerView, param1: globalThis.android.view.MotionEvent): void;
-				public onRequestDisallowInterceptTouchEvent(param0: boolean): void;
 			}
 			export namespace FastScroller {
 				export class AnimatorListener {
@@ -21040,7 +20378,6 @@ declare namespace androidx {
 				export class LayoutPrefetchRegistryImpl extends androidx.recyclerview.widget.RecyclerView.LayoutManager.LayoutPrefetchRegistry {
 					public static class: java.lang.Class<androidx.recyclerview.widget.GapWorker.LayoutPrefetchRegistryImpl>;
 					public addPosition(layoutPosition: number, pixelDistance: number): void;
-					public addPosition(param0: number, param1: number): void;
 				}
 				export class Task {
 					public static class: java.lang.Class<androidx.recyclerview.widget.GapWorker.Task>;
@@ -21165,8 +20502,6 @@ declare namespace androidx {
 				public getItemOffsets(outRect: globalThis.android.graphics.Rect, view: globalThis.android.view.View, parent: androidx.recyclerview.widget.RecyclerView, state: androidx.recyclerview.widget.RecyclerView.State): void;
 				public startDrag(viewHolder: androidx.recyclerview.widget.RecyclerView.ViewHolder): void;
 				public startSwipe(viewHolder: androidx.recyclerview.widget.RecyclerView.ViewHolder): void;
-				public onChildViewAttachedToWindow(param0: globalThis.android.view.View): void;
-				public onChildViewDetachedFromWindow(param0: globalThis.android.view.View): void;
 			}
 			export namespace ItemTouchHelper {
 				export abstract class Callback {
@@ -21275,10 +20610,6 @@ declare namespace androidx {
 				public onDrawOver(c: globalThis.android.graphics.Canvas, recyclerView: androidx.recyclerview.widget.RecyclerView, view: globalThis.android.view.View, dX: number, dY: number, actionState: number, isCurrentlyActive: boolean): void;
 				public clearView(view: globalThis.android.view.View): void;
 				public onSelected(view: globalThis.android.view.View): void;
-				public onDraw(param0: globalThis.android.graphics.Canvas, param1: androidx.recyclerview.widget.RecyclerView, param2: globalThis.android.view.View, param3: number, param4: number, param5: number, param6: boolean): void;
-				public onDrawOver(param0: globalThis.android.graphics.Canvas, param1: androidx.recyclerview.widget.RecyclerView, param2: globalThis.android.view.View, param3: number, param4: number, param5: number, param6: boolean): void;
-				public clearView(param0: globalThis.android.view.View): void;
-				public onSelected(param0: globalThis.android.view.View): void;
 			}
 		}
 	}
@@ -21360,7 +20691,6 @@ declare namespace androidx {
 				public onFocusSearchFailed(focused: globalThis.android.view.View, direction: number, recycler: androidx.recyclerview.widget.RecyclerView.Recycler, state: androidx.recyclerview.widget.RecyclerView.State): globalThis.android.view.View | null;
 				public supportsPredictiveItemAnimations(): boolean;
 				public prepareForDrop(view: globalThis.android.view.View, target: globalThis.android.view.View, x: number, y: number): void;
-				public prepareForDrop(param0: globalThis.android.view.View, param1: globalThis.android.view.View, param2: number, param3: number): void;
 				public computeScrollVectorForPosition(param0: number): globalThis.android.graphics.PointF | null;
 			}
 			export namespace LinearLayoutManager {
@@ -21493,8 +20823,6 @@ declare namespace androidx {
 				public static class: java.lang.Class<androidx.recyclerview.widget.MessageThreadUtil<any>>;
 				public getMainThreadProxy(callback: androidx.recyclerview.widget.ThreadUtil.MainThreadCallback<any>): androidx.recyclerview.widget.ThreadUtil.MainThreadCallback<any>;
 				public getBackgroundProxy(callback: androidx.recyclerview.widget.ThreadUtil.BackgroundCallback<any>): androidx.recyclerview.widget.ThreadUtil.BackgroundCallback<any>;
-				public getMainThreadProxy(param0: androidx.recyclerview.widget.ThreadUtil.MainThreadCallback<any>): androidx.recyclerview.widget.ThreadUtil.MainThreadCallback<any>;
-				public getBackgroundProxy(param0: androidx.recyclerview.widget.ThreadUtil.BackgroundCallback<any>): androidx.recyclerview.widget.ThreadUtil.BackgroundCallback<any>;
 			}
 			export namespace MessageThreadUtil {
 				export class MessageQueue {
@@ -21740,17 +21068,10 @@ declare namespace androidx {
 				public dispatchNestedFling(velocityX: number, velocityY: number, consumed: boolean): boolean;
 				public dispatchNestedPreFling(velocityX: number, velocityY: number): boolean;
 				public getChildDrawingOrder(childCount: number, i: number): number;
-				public startNestedScroll(param0: number, param1: number): boolean;
-				public stopNestedScroll(param0: number): void;
-				public hasNestedScrollingParent(param0: number): boolean;
 				public dispatchNestedScroll(param0: number, param1: number, param2: number, param3: number, param4: androidNative.Array<number> | null, param5: number): boolean;
 				public dispatchNestedPreScroll(param0: number, param1: number, param2: androidNative.Array<number> | null, param3: androidNative.Array<number> | null, param4: number): boolean;
-				public setNestedScrollingEnabled(param0: boolean): void;
-				public startNestedScroll(param0: number): boolean;
 				public dispatchNestedScroll(param0: number, param1: number, param2: number, param3: number, param4: androidNative.Array<number> | null): boolean;
 				public dispatchNestedPreScroll(param0: number, param1: number, param2: androidNative.Array<number> | null, param3: androidNative.Array<number> | null): boolean;
-				public dispatchNestedFling(param0: number, param1: number, param2: boolean): boolean;
-				public dispatchNestedPreFling(param0: number, param1: number): boolean;
 			}
 			export namespace RecyclerView {
 				export abstract class Adapter<VH>  extends java.lang.Object {
@@ -21920,7 +21241,6 @@ declare namespace androidx {
 				export class ItemAnimatorRestoreListener extends androidx.recyclerview.widget.RecyclerView.ItemAnimator.ItemAnimatorListener {
 					public static class: java.lang.Class<androidx.recyclerview.widget.RecyclerView.ItemAnimatorRestoreListener>;
 					public onAnimationFinished(item: androidx.recyclerview.widget.RecyclerView.ViewHolder): void;
-					public onAnimationFinished(param0: androidx.recyclerview.widget.RecyclerView.ViewHolder): void;
 				}
 				export abstract class ItemDecoration {
 					public static class: java.lang.Class<androidx.recyclerview.widget.RecyclerView.ItemDecoration>;
@@ -22225,9 +21545,6 @@ declare namespace androidx {
 					public onInterceptTouchEvent(rv: androidx.recyclerview.widget.RecyclerView, e: globalThis.android.view.MotionEvent): boolean;
 					public onTouchEvent(rv: androidx.recyclerview.widget.RecyclerView, e: globalThis.android.view.MotionEvent): void;
 					public onRequestDisallowInterceptTouchEvent(disallowIntercept: boolean): void;
-					public onInterceptTouchEvent(param0: androidx.recyclerview.widget.RecyclerView, param1: globalThis.android.view.MotionEvent): boolean;
-					public onTouchEvent(param0: androidx.recyclerview.widget.RecyclerView, param1: globalThis.android.view.MotionEvent): void;
-					public onRequestDisallowInterceptTouchEvent(param0: boolean): void;
 				}
 				export abstract class SmoothScroller {
 					public static class: java.lang.Class<androidx.recyclerview.widget.RecyclerView.SmoothScroller>;
@@ -22472,10 +21789,6 @@ declare namespace androidx {
 					public areItemsTheSame(item1: any, item2: any): boolean;
 					public getChangePayload(item1: any, item2: any): any;
 					public dispatchLastEvent(): void;
-					public onInserted(param0: number, param1: number): void;
-					public onRemoved(param0: number, param1: number): void;
-					public onMoved(param0: number, param1: number): void;
-					public onChanged(param0: number, param1: number, param2: any): void;
 				}
 				export abstract class Callback<T2>  extends java.lang.Object {
 					public static class: java.lang.Class<androidx.recyclerview.widget.SortedList.Callback<any>>;
@@ -22489,7 +21802,6 @@ declare namespace androidx {
 					public onInserted(param0: number, param1: number): void;
 					public onRemoved(param0: number, param1: number): void;
 					public onMoved(param0: number, param1: number): void;
-					public onChanged(param0: number, param1: number, param2: any): void;
 				}
 			}
 		}
@@ -22508,10 +21820,6 @@ declare namespace androidx {
 				public onMoved(fromPosition: number, toPosition: number): void;
 				public onChanged(position: number, count: number, payload: any): void;
 				public onChanged(position: number, count: number): void;
-				public onInserted(param0: number, param1: number): void;
-				public onRemoved(param0: number, param1: number): void;
-				public onMoved(param0: number, param1: number): void;
-				public onChanged(param0: number, param1: number, param2: any): void;
 			}
 		}
 	}
@@ -22920,9 +22228,6 @@ declare namespace androidx {
 					public onPanelSlide(panel: globalThis.android.view.View, slideOffset: number): void;
 					public onPanelOpened(panel: globalThis.android.view.View): void;
 					public onPanelClosed(panel: globalThis.android.view.View): void;
-					public onPanelSlide(param0: globalThis.android.view.View, param1: number): void;
-					public onPanelOpened(param0: globalThis.android.view.View): void;
-					public onPanelClosed(param0: globalThis.android.view.View): void;
 				}
 			}
 		}
@@ -23068,19 +22373,8 @@ declare namespace androidx {
 				public dispatchNestedFling(velocityX: number, velocityY: number, consumed: boolean): boolean;
 				public dispatchNestedPreFling(velocityX: number, velocityY: number): boolean;
 				public onTouchEvent(ev: globalThis.android.view.MotionEvent): boolean;
-				public onStartNestedScroll(param0: globalThis.android.view.View, param1: globalThis.android.view.View, param2: number): boolean;
-				public onNestedScrollAccepted(param0: globalThis.android.view.View, param1: globalThis.android.view.View, param2: number): void;
-				public onStopNestedScroll(param0: globalThis.android.view.View): void;
-				public onNestedScroll(param0: globalThis.android.view.View, param1: number, param2: number, param3: number, param4: number): void;
-				public onNestedPreScroll(param0: globalThis.android.view.View, param1: number, param2: number, param3: androidNative.Array<number>): void;
-				public onNestedFling(param0: globalThis.android.view.View, param1: number, param2: number, param3: boolean): boolean;
-				public onNestedPreFling(param0: globalThis.android.view.View, param1: number, param2: number): boolean;
-				public setNestedScrollingEnabled(param0: boolean): void;
-				public startNestedScroll(param0: number): boolean;
 				public dispatchNestedScroll(param0: number, param1: number, param2: number, param3: number, param4: androidNative.Array<number> | null): boolean;
 				public dispatchNestedPreScroll(param0: number, param1: number, param2: androidNative.Array<number> | null, param3: androidNative.Array<number> | null): boolean;
-				public dispatchNestedFling(param0: number, param1: number, param2: boolean): boolean;
-				public dispatchNestedPreFling(param0: number, param1: number): boolean;
 			}
 			export namespace SwipeRefreshLayout {
 				export class OnChildScrollUpCallback {
@@ -23251,10 +22545,7 @@ declare namespace androidx {
 				public onTransitionPause(transition: androidx.transition.Transition): void;
 				public onTransitionResume(transition: androidx.transition.Transition): void;
 				public onTransitionStart(param0: androidx.transition.Transition): void;
-				public onTransitionEnd(param0: androidx.transition.Transition): void;
 				public onTransitionCancel(param0: androidx.transition.Transition): void;
-				public onTransitionPause(param0: androidx.transition.Transition): void;
-				public onTransitionResume(param0: androidx.transition.Transition): void;
 			}
 			export class PathAnimatorMatrix {
 				public static class: java.lang.Class<androidx.transition.ChangeTransform.PathAnimatorMatrix>;
@@ -23339,7 +22630,6 @@ declare namespace androidx {
 			public cloneTransition(transition: any): any;
 			public wrapTransitionInSet(transition: any): any;
 			public setSharedElementTargets(transitionObj: any, nonExistentView: globalThis.android.view.View, sharedViews: java.util.ArrayList<globalThis.android.view.View>): void;
-			public setEpicenter(param0: any, param1: globalThis.android.graphics.Rect): void;
 			public setEpicenter(transitionObj: any, view: globalThis.android.view.View): void;
 			public addTargets(transitionObj: any, views: java.util.ArrayList<globalThis.android.view.View>): void;
 			public mergeTransitionsTogether(transition1: any, transition2: any, transition3: any): any;
@@ -23365,8 +22655,6 @@ declare namespace androidx {
 			public onDraw(canvas: globalThis.android.graphics.Canvas): void;
 			public setVisibility(visibility: number): void;
 			public reserveEndViewTransition(viewGroup: globalThis.android.view.ViewGroup, view: globalThis.android.view.View): void;
-			public setVisibility(param0: number): void;
-			public reserveEndViewTransition(param0: globalThis.android.view.ViewGroup, param1: globalThis.android.view.View): void;
 		}
 	}
 }
@@ -23377,8 +22665,6 @@ declare namespace androidx {
 			public static class: java.lang.Class<androidx.transition.GhostViewApi21>;
 			public setVisibility(visibility: number): void;
 			public reserveEndViewTransition(viewGroup: globalThis.android.view.ViewGroup, view: globalThis.android.view.View): void;
-			public setVisibility(param0: number): void;
-			public reserveEndViewTransition(param0: globalThis.android.view.ViewGroup, param1: globalThis.android.view.View): void;
 		}
 	}
 }
@@ -23547,12 +22833,10 @@ declare namespace androidx {
 				public static class: java.lang.Class<androidx.transition.Slide.CalculateSlideHorizontal>;
 				public getGoneY(sceneRoot: globalThis.android.view.ViewGroup, view: globalThis.android.view.View): number;
 				public getGoneX(param0: globalThis.android.view.ViewGroup, param1: globalThis.android.view.View): number;
-				public getGoneY(param0: globalThis.android.view.ViewGroup, param1: globalThis.android.view.View): number;
 			}
 			export abstract class CalculateSlideVertical extends androidx.transition.Slide.CalculateSlide {
 				public static class: java.lang.Class<androidx.transition.Slide.CalculateSlideVertical>;
 				public getGoneX(sceneRoot: globalThis.android.view.ViewGroup, view: globalThis.android.view.View): number;
-				public getGoneX(param0: globalThis.android.view.ViewGroup, param1: globalThis.android.view.View): number;
 				public getGoneY(param0: globalThis.android.view.ViewGroup, param1: globalThis.android.view.View): number;
 			}
 			export class GravityFlag {
@@ -23829,11 +23113,6 @@ declare namespace androidx {
 			public onTransitionCancel(transition: androidx.transition.Transition): void;
 			public onTransitionPause(transition: androidx.transition.Transition): void;
 			public onTransitionResume(transition: androidx.transition.Transition): void;
-			public onTransitionStart(param0: androidx.transition.Transition): void;
-			public onTransitionEnd(param0: androidx.transition.Transition): void;
-			public onTransitionCancel(param0: androidx.transition.Transition): void;
-			public onTransitionPause(param0: androidx.transition.Transition): void;
-			public onTransitionResume(param0: androidx.transition.Transition): void;
 		}
 	}
 }
@@ -23939,8 +23218,6 @@ declare namespace androidx {
 				public static class: java.lang.Class<androidx.transition.TransitionSet.TransitionSetListener>;
 				public onTransitionStart(transition: androidx.transition.Transition): void;
 				public onTransitionEnd(transition: androidx.transition.Transition): void;
-				public onTransitionStart(param0: androidx.transition.Transition): void;
-				public onTransitionEnd(param0: androidx.transition.Transition): void;
 				public onTransitionCancel(param0: androidx.transition.Transition): void;
 				public onTransitionPause(param0: androidx.transition.Transition): void;
 				public onTransitionResume(param0: androidx.transition.Transition): void;
@@ -24010,11 +23287,7 @@ declare namespace androidx {
 			public add(view: globalThis.android.view.View): void;
 			public remove(drawable: globalThis.android.graphics.drawable.Drawable): void;
 			public remove(view: globalThis.android.view.View): void;
-			public add(param0: globalThis.android.view.View): void;
-			public remove(param0: globalThis.android.view.View): void;
-			public add(param0: globalThis.android.graphics.drawable.Drawable): void;
 			public clear(): void;
-			public remove(param0: globalThis.android.graphics.drawable.Drawable): void;
 		}
 	}
 }
@@ -24028,10 +23301,6 @@ declare namespace androidx {
 			public remove(drawable: globalThis.android.graphics.drawable.Drawable): void;
 			public add(view: globalThis.android.view.View): void;
 			public remove(view: globalThis.android.view.View): void;
-			public add(param0: globalThis.android.view.View): void;
-			public remove(param0: globalThis.android.view.View): void;
-			public add(param0: globalThis.android.graphics.drawable.Drawable): void;
-			public remove(param0: globalThis.android.graphics.drawable.Drawable): void;
 		}
 	}
 }
@@ -24092,8 +23361,6 @@ declare namespace androidx {
 			public add(drawable: globalThis.android.graphics.drawable.Drawable): void;
 			public clear(): void;
 			public remove(drawable: globalThis.android.graphics.drawable.Drawable): void;
-			public add(param0: globalThis.android.graphics.drawable.Drawable): void;
-			public remove(param0: globalThis.android.graphics.drawable.Drawable): void;
 		}
 		export namespace ViewOverlayApi14 {
 			export class OverlayViewGroup {
@@ -24128,8 +23395,6 @@ declare namespace androidx {
 			public add(drawable: globalThis.android.graphics.drawable.Drawable): void;
 			public clear(): void;
 			public remove(drawable: globalThis.android.graphics.drawable.Drawable): void;
-			public add(param0: globalThis.android.graphics.drawable.Drawable): void;
-			public remove(param0: globalThis.android.graphics.drawable.Drawable): void;
 		}
 	}
 }
@@ -24246,13 +23511,6 @@ declare namespace androidx {
 				public onTransitionCancel(transition: androidx.transition.Transition): void;
 				public onTransitionPause(transition: androidx.transition.Transition): void;
 				public onTransitionResume(transition: androidx.transition.Transition): void;
-				public onTransitionStart(param0: androidx.transition.Transition): void;
-				public onTransitionEnd(param0: androidx.transition.Transition): void;
-				public onTransitionCancel(param0: androidx.transition.Transition): void;
-				public onTransitionPause(param0: androidx.transition.Transition): void;
-				public onTransitionResume(param0: androidx.transition.Transition): void;
-				public onAnimationPause(param0: globalThis.android.animation.Animator): void;
-				public onAnimationResume(param0: globalThis.android.animation.Animator): void;
 			}
 			export class Mode {
 				public static class: java.lang.Class<androidx.transition.Visibility.Mode>;
@@ -24439,11 +23697,6 @@ declare namespace androidx {
 					public static registerAnimationCallback(dr: globalThis.android.graphics.drawable.Drawable, callback: androidx.vectordrawable.graphics.drawable.Animatable2Compat.AnimationCallback): void;
 					public static unregisterAnimationCallback(dr: globalThis.android.graphics.drawable.Drawable, callback: androidx.vectordrawable.graphics.drawable.Animatable2Compat.AnimationCallback): boolean;
 					public static clearAnimationCallbacks(dr: globalThis.android.graphics.drawable.Drawable): void;
-					public registerAnimationCallback(param0: androidx.vectordrawable.graphics.drawable.Animatable2Compat.AnimationCallback): void;
-					public unregisterAnimationCallback(param0: androidx.vectordrawable.graphics.drawable.Animatable2Compat.AnimationCallback): boolean;
-					public setTint(param0: number): void;
-					public setTintList(param0: globalThis.android.content.res.ColorStateList): void;
-					public setTintMode(param0: globalThis.android.graphics.PorterDuff.Mode): void;
 				}
 				export namespace AnimatedVectorDrawableCompat {
 					export class AnimatedVectorDrawableCompatState {
@@ -24603,9 +23856,6 @@ declare namespace androidx {
 					public scheduleSelf(what: java.lang.Runnable, when: number): void;
 					public setVisible(visible: boolean, restart: boolean): boolean;
 					public unscheduleSelf(what: java.lang.Runnable): void;
-					public setTint(param0: number): void;
-					public setTintList(param0: globalThis.android.content.res.ColorStateList): void;
-					public setTintMode(param0: globalThis.android.graphics.PorterDuff.Mode): void;
 				}
 				export namespace VectorDrawableCompat {
 					export class VClipPath extends androidx.vectordrawable.graphics.drawable.VectorDrawableCompat.VPath {
@@ -24919,7 +24169,6 @@ declare namespace androidx {
 			public setOutputField(fieldId: number): void;
 			public closeField(): void;
 			public createSubParcel(): androidx.versionedparcelable.VersionedParcel;
-			public writeByteArray(param0: androidNative.Array<number>, param1: number, param2: number): void;
 			public writeByteArray(b: androidNative.Array<number>, fieldId: number): void;
 			public writeByteArray(b: androidNative.Array<number>, offset: number, len: number, fieldId: number): void;
 			public writeByteArray(b: androidNative.Array<number>): void;
@@ -24984,7 +24233,6 @@ declare namespace androidx {
 			public createSubParcel(): androidx.versionedparcelable.VersionedParcel;
 			public readField(fieldId: number): boolean;
 			public setOutputField(fieldId: number): void;
-			public writeByteArray(param0: androidNative.Array<number>, param1: number, param2: number): void;
 			public writeByteArray(b: androidNative.Array<number>, fieldId: number): void;
 			public writeByteArray(b: androidNative.Array<number>, offset: number, len: number, fieldId: number): void;
 			public writeByteArray(b: androidNative.Array<number>): void;
@@ -25171,9 +24419,6 @@ declare namespace androidx {
 					public onPageScrollStateChanged(state: number): void;
 					public onAdapterChanged(viewPager: androidx.viewpager.widget.ViewPager, oldAdapter: androidx.viewpager.widget.PagerAdapter, newAdapter: androidx.viewpager.widget.PagerAdapter): void;
 					public onChanged(): void;
-					public onPageScrolled(param0: number, param1: number, param2: number): void;
-					public onPageSelected(param0: number): void;
-					public onPageScrollStateChanged(param0: number): void;
 					public onAdapterChanged(param0: androidx.viewpager.widget.ViewPager, param1: androidx.viewpager.widget.PagerAdapter | null, param2: androidx.viewpager.widget.PagerAdapter | null): void;
 				}
 				export class SingleLineAllCapsTransform {
@@ -25334,9 +24579,6 @@ declare namespace androidx {
 					public onPageScrolled(position: number, positionOffset: number, positionOffsetPixels: number): void;
 					public onPageSelected(position: number): void;
 					public onPageScrollStateChanged(state: number): void;
-					public onPageScrolled(param0: number, param1: number, param2: number): void;
-					public onPageSelected(param0: number): void;
-					public onPageScrollStateChanged(param0: number): void;
 				}
 				export class ViewPositionComparator extends java.util.Comparator<globalThis.android.view.View> {
 					public static class: java.lang.Class<androidx.viewpager.widget.ViewPager.ViewPositionComparator>;
@@ -25604,7 +24846,6 @@ declare namespace com {
 							public constructor();
 							/** @deprecated */
 							public onStartNestedScroll(coordinatorLayout: androidx.coordinatorlayout.widget.CoordinatorLayout, child: any, directTargetChild: globalThis.android.view.View, target: globalThis.android.view.View, axes: number): boolean;
-							public onStartNestedScroll(coordinatorLayout: androidx.coordinatorlayout.widget.CoordinatorLayout, child: any, directTargetChild: globalThis.android.view.View, target: globalThis.android.view.View, axes: number, type: number): boolean;
 							public onStartNestedScroll(parent: androidx.coordinatorlayout.widget.CoordinatorLayout, child: any, directTargetChild: globalThis.android.view.View, target: globalThis.android.view.View, nestedScrollAxes: number, type: number): boolean;
 							/** @deprecated */
 							public onNestedPreScroll(coordinatorLayout: androidx.coordinatorlayout.widget.CoordinatorLayout, child: any, target: globalThis.android.view.View, dx: number, dy: number, consumed: androidNative.Array<number>): void;
@@ -25614,15 +24855,12 @@ declare namespace com {
 							public onNestedScroll(coordinatorLayout: androidx.coordinatorlayout.widget.CoordinatorLayout, child: any, target: globalThis.android.view.View, dxConsumed: number, dyConsumed: number, dxUnconsumed: number, dyUnconsumed: number, type: number): void;
 							/** @deprecated */
 							public onStopNestedScroll(coordinatorLayout: androidx.coordinatorlayout.widget.CoordinatorLayout, child: any, target: globalThis.android.view.View): void;
-							public onStopNestedScroll(coordinatorLayout: androidx.coordinatorlayout.widget.CoordinatorLayout, child: any, target: globalThis.android.view.View, type: number): void;
 							public onStopNestedScroll(coordinatorLayout: androidx.coordinatorlayout.widget.CoordinatorLayout, abl: any, target: globalThis.android.view.View, type: number): void;
 							public setDragCallback(callback: com.google.android.material.appbar.AppBarLayout.BaseBehavior.BaseDragCallback<any> | null): void;
 							public onMeasureChild(parent: androidx.coordinatorlayout.widget.CoordinatorLayout, child: any, parentWidthMeasureSpec: number, widthUsed: number, parentHeightMeasureSpec: number, heightUsed: number): boolean;
-							public onLayoutChild(parent: androidx.coordinatorlayout.widget.CoordinatorLayout, child: any, layoutDirection: number): boolean;
 							public onLayoutChild(parent: androidx.coordinatorlayout.widget.CoordinatorLayout, abl: any, layoutDirection: number): boolean;
 							public onSaveInstanceState(parent: androidx.coordinatorlayout.widget.CoordinatorLayout, child: any): globalThis.android.os.Parcelable | null;
 							public onSaveInstanceState(parent: androidx.coordinatorlayout.widget.CoordinatorLayout, abl: any): globalThis.android.os.Parcelable;
-							public onRestoreInstanceState(parent: androidx.coordinatorlayout.widget.CoordinatorLayout, child: any, state: globalThis.android.os.Parcelable): void;
 							public onRestoreInstanceState(parent: androidx.coordinatorlayout.widget.CoordinatorLayout, appBarLayout: any, state: globalThis.android.os.Parcelable): void;
 						}
 						export namespace BaseBehavior {
@@ -25810,7 +25048,6 @@ declare namespace com {
 						export class OffsetUpdateListener extends com.google.android.material.appbar.AppBarLayout.OnOffsetChangedListener {
 							public static class: java.lang.Class<com.google.android.material.appbar.CollapsingToolbarLayout.OffsetUpdateListener>;
 							public onOffsetChanged(layout: com.google.android.material.appbar.AppBarLayout, verticalOffset: number): void;
-							public onOffsetChanged(param0: com.google.android.material.appbar.AppBarLayout, param1: number): void;
 							public onOffsetChanged(param0: any, param1: number): void;
 						}
 					}
@@ -26150,13 +25387,6 @@ declare namespace com {
 						public setTextColor(color: globalThis.android.content.res.ColorStateList | null): void;
 						public setItemBackground(background: number): void;
 						public setItemBackground(background: globalThis.android.graphics.drawable.Drawable | null): void;
-						public initialize(param0: androidx.appcompat.view.menu.MenuItemImpl, param1: number): void;
-						public setTitle(param0: string): void;
-						public setEnabled(param0: boolean): void;
-						public setCheckable(param0: boolean): void;
-						public setChecked(param0: boolean): void;
-						public setShortcut(param0: boolean, param1: string): void;
-						public setIcon(param0: globalThis.android.graphics.drawable.Drawable): void;
 					}
 				}
 			}
@@ -26223,7 +25453,6 @@ declare namespace com {
 						public buildMenuView(): void;
 						public updateMenuView(): void;
 						public getSelectedItemId(): number;
-						public initialize(param0: androidx.appcompat.view.menu.MenuBuilder): void;
 					}
 				}
 			}
@@ -26254,15 +25483,6 @@ declare namespace com {
 						public onSaveInstanceState(): globalThis.android.os.Parcelable;
 						public onRestoreInstanceState(state: globalThis.android.os.Parcelable): void;
 						public setUpdateSuspended(updateSuspended: boolean): void;
-						public initForMenu(param0: globalThis.android.content.Context, param1: androidx.appcompat.view.menu.MenuBuilder): void;
-						public getMenuView(param0: globalThis.android.view.ViewGroup): androidx.appcompat.view.menu.MenuView;
-						public updateMenuView(param0: boolean): void;
-						public setCallback(param0: androidx.appcompat.view.menu.MenuPresenter.Callback): void;
-						public onSubMenuSelected(param0: androidx.appcompat.view.menu.SubMenuBuilder): boolean;
-						public onCloseMenu(param0: androidx.appcompat.view.menu.MenuBuilder, param1: boolean): void;
-						public expandItemActionView(param0: androidx.appcompat.view.menu.MenuBuilder, param1: androidx.appcompat.view.menu.MenuItemImpl): boolean;
-						public collapseItemActionView(param0: androidx.appcompat.view.menu.MenuBuilder, param1: androidx.appcompat.view.menu.MenuItemImpl): boolean;
-						public onRestoreInstanceState(param0: globalThis.android.os.Parcelable): void;
 					}
 					export namespace BottomNavigationPresenter {
 						export class SavedState {
@@ -26563,8 +25783,6 @@ declare namespace com {
 						public getCornerRadius(): number;
 						public getIconGravity(): number;
 						public setIconGravity(iconGravity: number): void;
-						public setSupportBackgroundTintList(param0: globalThis.android.content.res.ColorStateList | null): void;
-						public setSupportBackgroundTintMode(param0: globalThis.android.graphics.PorterDuff.Mode | null): void;
 						public setAutoSizeTextTypeWithDefaults(param0: number): void;
 						public setAutoSizeTextTypeUniformWithConfiguration(param0: number, param1: number, param2: number, param3: number): void;
 						public setAutoSizeTextTypeUniformWithPresetSizes(param0: androidNative.Array<number>, param1: number): void;
@@ -27043,7 +26261,6 @@ declare namespace com {
 						public setMaxWidth(maxWidth: number): void;
 						public setTint(param0: number): void;
 						public setTintList(param0: globalThis.android.content.res.ColorStateList): void;
-						public setTintMode(param0: globalThis.android.graphics.PorterDuff.Mode): void;
 					}
 					export namespace ChipDrawable {
 						export class Delegate {
@@ -27183,11 +26400,6 @@ declare namespace com {
 						public actualDraw(canvas: globalThis.android.graphics.Canvas): void;
 						public isOpaque(): boolean;
 						public actualIsOpaque(): boolean;
-						public draw(param0: globalThis.android.graphics.Canvas): void;
-						public setRevealInfo(param0: com.google.android.material.circularreveal.CircularRevealWidget.RevealInfo | null): void;
-						public setCircularRevealScrimColor(param0: number): void;
-						public setCircularRevealOverlayDrawable(param0: globalThis.android.graphics.drawable.Drawable | null): void;
-						public actualDraw(param0: globalThis.android.graphics.Canvas): void;
 					}
 				}
 			}
@@ -27216,11 +26428,6 @@ declare namespace com {
 						public actualDraw(canvas: globalThis.android.graphics.Canvas): void;
 						public isOpaque(): boolean;
 						public actualIsOpaque(): boolean;
-						public draw(param0: globalThis.android.graphics.Canvas): void;
-						public setRevealInfo(param0: com.google.android.material.circularreveal.CircularRevealWidget.RevealInfo | null): void;
-						public setCircularRevealScrimColor(param0: number): void;
-						public setCircularRevealOverlayDrawable(param0: globalThis.android.graphics.drawable.Drawable | null): void;
-						public actualDraw(param0: globalThis.android.graphics.Canvas): void;
 					}
 				}
 			}
@@ -27302,11 +26509,6 @@ declare namespace com {
 						public actualDraw(canvas: globalThis.android.graphics.Canvas): void;
 						public isOpaque(): boolean;
 						public actualIsOpaque(): boolean;
-						public draw(param0: globalThis.android.graphics.Canvas): void;
-						public setRevealInfo(param0: com.google.android.material.circularreveal.CircularRevealWidget.RevealInfo | null): void;
-						public setCircularRevealScrimColor(param0: number): void;
-						public setCircularRevealOverlayDrawable(param0: globalThis.android.graphics.drawable.Drawable | null): void;
-						public actualDraw(param0: globalThis.android.graphics.Canvas): void;
 					}
 				}
 			}
@@ -27335,11 +26537,6 @@ declare namespace com {
 						public actualDraw(canvas: globalThis.android.graphics.Canvas): void;
 						public isOpaque(): boolean;
 						public actualIsOpaque(): boolean;
-						public draw(param0: globalThis.android.graphics.Canvas): void;
-						public setRevealInfo(param0: com.google.android.material.circularreveal.CircularRevealWidget.RevealInfo | null): void;
-						public setCircularRevealScrimColor(param0: number): void;
-						public setCircularRevealOverlayDrawable(param0: globalThis.android.graphics.drawable.Drawable | null): void;
-						public actualDraw(param0: globalThis.android.graphics.Canvas): void;
 					}
 				}
 			}
@@ -27447,11 +26644,6 @@ declare namespace com {
 							public actualDraw(canvas: globalThis.android.graphics.Canvas): void;
 							public isOpaque(): boolean;
 							public actualIsOpaque(): boolean;
-							public draw(param0: globalThis.android.graphics.Canvas): void;
-							public setRevealInfo(param0: com.google.android.material.circularreveal.CircularRevealWidget.RevealInfo | null): void;
-							public setCircularRevealScrimColor(param0: number): void;
-							public setCircularRevealOverlayDrawable(param0: globalThis.android.graphics.drawable.Drawable | null): void;
-							public actualDraw(param0: globalThis.android.graphics.Canvas): void;
 						}
 					}
 				}
@@ -27484,11 +26676,6 @@ declare namespace com {
 							public actualDraw(canvas: globalThis.android.graphics.Canvas): void;
 							public isOpaque(): boolean;
 							public actualIsOpaque(): boolean;
-							public draw(param0: globalThis.android.graphics.Canvas): void;
-							public setRevealInfo(param0: com.google.android.material.circularreveal.CircularRevealWidget.RevealInfo | null): void;
-							public setCircularRevealScrimColor(param0: number): void;
-							public setCircularRevealOverlayDrawable(param0: globalThis.android.graphics.drawable.Drawable | null): void;
-							public actualDraw(param0: globalThis.android.graphics.Canvas): void;
 							public onStartNestedScroll(child: globalThis.android.view.View, target: globalThis.android.view.View, nestedScrollAxes: number): boolean;
 							public onStartNestedScroll(param0: globalThis.android.view.View, param1: globalThis.android.view.View, param2: number, param3: number): boolean;
 							public onNestedScrollAccepted(child: globalThis.android.view.View, target: globalThis.android.view.View, nestedScrollAxes: number): void;
@@ -27712,12 +26899,6 @@ declare namespace com {
 						public setTranslationZ(translationZ: number): void;
 						public setScaleX(scaleX: number): void;
 						public setScaleY(scaleY: number): void;
-						public setSupportBackgroundTintList(param0: globalThis.android.content.res.ColorStateList | null): void;
-						public setSupportBackgroundTintMode(param0: globalThis.android.graphics.PorterDuff.Mode | null): void;
-						public setSupportImageTintList(param0: globalThis.android.content.res.ColorStateList | null): void;
-						public setSupportImageTintMode(param0: globalThis.android.graphics.PorterDuff.Mode | null): void;
-						public setExpandedComponentIdHint(param0: number): void;
-						public setExpanded(param0: boolean): boolean;
 					}
 					export namespace FloatingActionButton {
 						export class BaseBehavior<T>  extends androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior<any> {
@@ -27752,8 +26933,6 @@ declare namespace com {
 							public setShadowPadding(left: number, top: number, right: number, bottom: number): void;
 							public setBackgroundDrawable(background: globalThis.android.graphics.drawable.Drawable): void;
 							public isCompatPaddingEnabled(): boolean;
-							public setShadowPadding(param0: number, param1: number, param2: number, param3: number): void;
-							public setBackgroundDrawable(param0: globalThis.android.graphics.drawable.Drawable): void;
 						}
 						export class Size {
 							public static class: java.lang.Class<com.google.android.material.floatingactionbutton.FloatingActionButton.Size>;
@@ -28122,7 +27301,6 @@ declare namespace com {
 						public static class: java.lang.Class<com.google.android.material.internal.ForegroundLinearLayout>;
 						public mForegroundInPadding: boolean;
 						public constructor(context: globalThis.android.content.Context, attrs: globalThis.android.util.AttributeSet);
-						public constructor(context: globalThis.android.content.Context, attrs: globalThis.android.util.AttributeSet, defStyleAttr: number);
 						public constructor(context: globalThis.android.content.Context);
 						public constructor(context: globalThis.android.content.Context, attrs: globalThis.android.util.AttributeSet, defStyle: number);
 						public getForegroundGravity(): number;
@@ -28171,7 +27349,6 @@ declare namespace com {
 					export class NavigationMenuItemView extends com.google.android.material.internal.ForegroundLinearLayout implements androidx.appcompat.view.menu.MenuView.ItemView {
 						public static class: java.lang.Class<com.google.android.material.internal.NavigationMenuItemView>;
 						public constructor(context: globalThis.android.content.Context, attrs: globalThis.android.util.AttributeSet);
-						public constructor(context: globalThis.android.content.Context, attrs: globalThis.android.util.AttributeSet, defStyle: number);
 						public constructor(context: globalThis.android.content.Context);
 						public constructor(context: globalThis.android.content.Context, attrs: globalThis.android.util.AttributeSet, defStyleAttr: number);
 						public initialize(itemData: androidx.appcompat.view.menu.MenuItemImpl, menuType: number): void;
@@ -28191,13 +27368,7 @@ declare namespace com {
 						public setNeedsEmptyIcon(needsEmptyIcon: boolean): void;
 						public setHorizontalPadding(padding: number): void;
 						public setIconPadding(padding: number): void;
-						public initialize(param0: androidx.appcompat.view.menu.MenuItemImpl, param1: number): void;
-						public setTitle(param0: string): void;
 						public setEnabled(param0: boolean): void;
-						public setCheckable(param0: boolean): void;
-						public setChecked(param0: boolean): void;
-						public setShortcut(param0: boolean, param1: string): void;
-						public setIcon(param0: globalThis.android.graphics.drawable.Drawable): void;
 					}
 				}
 			}
@@ -28247,15 +27418,6 @@ declare namespace com {
 						public setItemIconSize(itemIconSize: number): void;
 						public setUpdateSuspended(updateSuspended: boolean): void;
 						public dispatchApplyWindowInsets(insets: androidx.core.view.WindowInsetsCompat): void;
-						public initForMenu(param0: globalThis.android.content.Context, param1: androidx.appcompat.view.menu.MenuBuilder): void;
-						public getMenuView(param0: globalThis.android.view.ViewGroup): androidx.appcompat.view.menu.MenuView;
-						public updateMenuView(param0: boolean): void;
-						public setCallback(param0: androidx.appcompat.view.menu.MenuPresenter.Callback): void;
-						public onSubMenuSelected(param0: androidx.appcompat.view.menu.SubMenuBuilder): boolean;
-						public onCloseMenu(param0: androidx.appcompat.view.menu.MenuBuilder, param1: boolean): void;
-						public expandItemActionView(param0: androidx.appcompat.view.menu.MenuBuilder, param1: androidx.appcompat.view.menu.MenuItemImpl): boolean;
-						public collapseItemActionView(param0: androidx.appcompat.view.menu.MenuBuilder, param1: androidx.appcompat.view.menu.MenuItemImpl): boolean;
-						public onRestoreInstanceState(param0: globalThis.android.os.Parcelable): void;
 					}
 					export namespace NavigationMenuPresenter {
 						export class HeaderViewHolder extends com.google.android.material.internal.NavigationMenuPresenter.ViewHolder {
@@ -28343,7 +27505,6 @@ declare namespace com {
 						public constructor(context: globalThis.android.content.Context, attrs: globalThis.android.util.AttributeSet, defStyleAttr: number);
 						public initialize(menu: androidx.appcompat.view.menu.MenuBuilder): void;
 						public getWindowAnimations(): number;
-						public initialize(param0: androidx.appcompat.view.menu.MenuBuilder): void;
 						public computeHorizontalScrollRange(): number;
 						public computeHorizontalScrollOffset(): number;
 						public computeHorizontalScrollExtent(): number;
@@ -29086,9 +28247,6 @@ declare namespace com {
 						public getOutline(outline: any): void;
 						public isStateful(): boolean;
 						public onStateChange(state: androidNative.Array<number>): boolean;
-						public setTint(param0: number): void;
-						public setTintList(param0: globalThis.android.content.res.ColorStateList): void;
-						public setTintMode(param0: globalThis.android.graphics.PorterDuff.Mode): void;
 					}
 					export namespace MaterialShapeDrawable {
 						export class CompatibilityShadowMode {
@@ -29543,8 +28701,6 @@ declare namespace com {
 						public onMeasure(widthMeasureSpec: number, heightMeasureSpec: number): void;
 						public animateContentIn(delay: number, duration: number): void;
 						public animateContentOut(delay: number, duration: number): void;
-						public animateContentIn(param0: number, param1: number): void;
-						public animateContentOut(param0: number, param1: number): void;
 					}
 				}
 			}
@@ -29738,7 +28894,6 @@ declare namespace com {
 						export class AdapterChangeListener extends androidx.viewpager.widget.ViewPager.OnAdapterChangeListener {
 							public static class: java.lang.Class<com.google.android.material.tabs.TabLayout.AdapterChangeListener>;
 							public onAdapterChanged(viewPager: androidx.viewpager.widget.ViewPager, oldAdapter: androidx.viewpager.widget.PagerAdapter | null, newAdapter: androidx.viewpager.widget.PagerAdapter | null): void;
-							public onAdapterChanged(param0: androidx.viewpager.widget.ViewPager, param1: androidx.viewpager.widget.PagerAdapter | null, param2: androidx.viewpager.widget.PagerAdapter | null): void;
 						}
 						export class BaseOnTabSelectedListener<T>  extends java.lang.Object {
 							public static class: java.lang.Class<com.google.android.material.tabs.TabLayout.BaseOnTabSelectedListener<any>>;
@@ -29849,9 +29004,6 @@ declare namespace com {
 							public onPageScrollStateChanged(state: number): void;
 							public onPageScrolled(position: number, positionOffset: number, positionOffsetPixels: number): void;
 							public onPageSelected(position: number): void;
-							public onPageScrolled(param0: number, param1: number, param2: number): void;
-							public onPageSelected(param0: number): void;
-							public onPageScrollStateChanged(param0: number): void;
 						}
 						export class TabView {
 							public static class: java.lang.Class<com.google.android.material.tabs.TabLayout.TabView>;
