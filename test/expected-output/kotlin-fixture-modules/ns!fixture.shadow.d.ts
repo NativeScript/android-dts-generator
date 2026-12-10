@@ -11,19 +11,32 @@ declare module "ns:native/android/fixture.shadow" {
 	export class Holder {
 		public static class: ns_java_lang.Class<ns_fixture_shadow.Holder>;
 		public constructor();
+		public constructor(options: androidNative.ClassOptions<ns_fixture_shadow.Holder.Initializers>);
 	}
 	export namespace Holder {
+		export type Initializers =
+			| [];
 		export class Upper {
 			public static class: ns_java_lang.Class<ns_fixture_shadow.Holder.Upper>;
 			public constructor();
+			public constructor(options: androidNative.ClassOptions<ns_fixture_shadow.Holder.Upper.Initializers>);
 			public widget(): ns_Upper_pkg.Widget;
+		}
+		export namespace Upper {
+			export type Initializers =
+				| [];
 		}
 	}
 	export class Sibling {
 		public static class: ns_java_lang.Class<ns_fixture_shadow.Sibling>;
 		public constructor();
+		public constructor(options: androidNative.ClassOptions<ns_fixture_shadow.Sibling.Initializers>);
 		public widget(): ns_Upper_pkg.Widget;
 		public outer(): ns_fixture.JavaOuter;
+	}
+	export namespace Sibling {
+		export type Initializers =
+			| [];
 	}
 }
 

@@ -11,19 +11,32 @@ declare module "ns:native/android/fixture.shadow.fixture" {
 	export class Echo extends ns_fixture.Copyable<ns_fixture_shadow_fixture.Echo> {
 		public static class: ns_java_lang.Class<ns_fixture_shadow_fixture.Echo>;
 		public constructor();
+		public constructor(options: androidNative.ClassOptions<ns_fixture_shadow_fixture.Echo.Initializers>);
 		public copyOf(): ns_fixture_shadow_fixture.Echo;
 		public widget(): ns_Upper_pkg.Widget;
 		public copyOf(): any;
+	}
+	export namespace Echo {
+		export type Initializers =
+			| [];
 	}
 	const Ellipse$base: Omit<typeof ns_fixture.Shape, "Builder"> & (abstract new (...args: any[]) => ns_fixture.Shape);
 	export class Ellipse extends Ellipse$base {
 		public static class: ns_java_lang.Class<ns_fixture_shadow_fixture.Ellipse>;
 		public constructor();
+		public constructor(options: androidNative.ClassOptions<ns_fixture_shadow_fixture.Ellipse.Initializers>);
 	}
 	export namespace Ellipse {
+		export type Initializers =
+			| [];
 		export class Builder {
 			public static class: ns_java_lang.Class<ns_fixture_shadow_fixture.Ellipse.Builder>;
 			public constructor();
+			public constructor(options: androidNative.ClassOptions<ns_fixture_shadow_fixture.Ellipse.Builder.Initializers>);
+		}
+		export namespace Builder {
+			export type Initializers =
+				| [];
 		}
 	}
 }

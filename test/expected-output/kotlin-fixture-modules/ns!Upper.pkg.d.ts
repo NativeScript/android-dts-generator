@@ -7,6 +7,11 @@ declare module "ns:native/android/Upper.pkg" {
 	export class Widget {
 		public static class: ns_java_lang.Class<ns_Upper_pkg.Widget>;
 		public constructor();
+		public constructor(options: androidNative.ClassOptions<ns_Upper_pkg.Widget.Initializers>);
+	}
+	export namespace Widget {
+		export type Initializers =
+			| [];
 	}
 }
 

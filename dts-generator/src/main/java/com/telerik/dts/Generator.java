@@ -141,11 +141,19 @@ public class Generator {
         // Every output writes its own copy, and a program can include several (the platform's and each
         // library's), so this has to merge with itself and with the `class` earlier generators wrote.
         // An index signature declared twice does not merge; one inherited from Record does.
-        String declaration = "declare namespace androidNative {\tinterface Array<T> extends Record<number, T> { length: number; } }\n";
+        String arrayDeclaration = "declare namespace androidNative {\tinterface Array<T> extends Record<number, T> { length: number; } }\n";
+        // The string key keeps the type weak, so an ordinary argument does not match it, and unlike
+        // a unique symbol it can be declared in every copy of this file.
+        String classOptionsDeclaration = "declare namespace androidNative {\n"
+                + "\t/** The options object a native subclass's constructor takes. The runtime's ns:interop typings add its keys. */\n"
+                + "\tinterface ClassOptions<A> { readonly \"androidNative.ClassOptions\"?: A }\n"
+                + "}\n";
 
-        String existingContent = this.fileHelper.readFileContent(this.declarationsFileName);
-        if (existingContent == null || !existingContent.contains(declaration)) {
-            this.fileHelper.writeToFile(declaration, this.declarationsFileName, true);
+        for (String declaration : new String[] { arrayDeclaration, classOptionsDeclaration }) {
+            String existingContent = this.fileHelper.readFileContent(this.declarationsFileName);
+            if (existingContent == null || !existingContent.contains(declaration)) {
+                this.fileHelper.writeToFile(declaration, this.declarationsFileName, true);
+            }
         }
     }
 

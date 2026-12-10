@@ -7,6 +7,11 @@ declare module "ns:native/android/fixture.aliases.a_.b" {
 	export class Left {
 		public static class: ns_java_lang.Class<ns_fixture_aliases_a$__b.Left>;
 		public constructor();
+		public constructor(options: androidNative.ClassOptions<ns_fixture_aliases_a$__b.Left.Initializers>);
+	}
+	export namespace Left {
+		export type Initializers =
+			| [];
 	}
 }
 

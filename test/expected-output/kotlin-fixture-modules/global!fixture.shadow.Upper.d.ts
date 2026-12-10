@@ -4,5 +4,8 @@
 declare namespace fixture.shadow.Upper {
 	const Badge: typeof import("ns:native/android/fixture.shadow.Upper").Badge;
 	type Badge = import("ns:native/android/fixture.shadow.Upper").Badge;
+	namespace Badge {
+		type Initializers = import("ns:native/android/fixture.shadow.Upper").Badge.Initializers;
+	}
 }
 

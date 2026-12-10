@@ -9,7 +9,12 @@ declare module "ns:native/android/fixture.shadow.Upper" {
 	export class Badge {
 		public static class: ns_java_lang.Class<ns_fixture_shadow_Upper.Badge>;
 		public constructor();
+		public constructor(options: androidNative.ClassOptions<ns_fixture_shadow_Upper.Badge.Initializers>);
 		public widget(): ns_Upper_pkg.Widget;
+	}
+	export namespace Badge {
+		export type Initializers =
+			| [];
 	}
 }
 

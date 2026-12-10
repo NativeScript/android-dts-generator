@@ -4,5 +4,8 @@
 declare namespace fixture.aliases.a._b {
 	const Right: typeof import("ns:native/android/fixture.aliases.a._b").Right;
 	type Right = import("ns:native/android/fixture.aliases.a._b").Right;
+	namespace Right {
+		type Initializers = import("ns:native/android/fixture.aliases.a._b").Right.Initializers;
+	}
 }
 

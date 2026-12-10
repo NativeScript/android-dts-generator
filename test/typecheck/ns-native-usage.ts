@@ -1,5 +1,5 @@
 // The module form and its global aliases, used side by side: both spellings name one type.
-import { Bounded, Cache, Circle, Greeting, Interceptor, Ranker, StrictRanker } from "ns:native/android/fixture";
+import { Badge, Bounded, Cache, Circle, Greeting, Interceptor, Ranker, StrictRanker } from "ns:native/android/fixture";
 import type { NativeModules } from "ns:native";
 
 const editor: Cache.Editor = new Cache.Editor(new Cache(), "key", null);
@@ -46,7 +46,25 @@ const formatter = new fixture.Formatter({ format: (value: string) => value });
 // @ts-expect-error format is abstract
 new fixture.Formatter({ prefix: () => "" });
 
+// A class takes its Java constructors' arguments or the options object a native subclass's
+// constructor receives, and nothing else.
+type Equals<A, B> = (<T>() => T extends A ? 1 : 2) extends (<T>() => T extends B ? 1 : 2) ? true : false;
+const badge = new Badge("new");
+const counted = new fixture.Badge("new", 3);
+// @ts-expect-error a number is neither a label nor an options object
+new Badge(5);
+// @ts-expect-error an unrelated object is not an options object
+new Badge({ foo: 1 });
+const badgeInitializers: Equals<fixture.Badge.Initializers, [label: string] | [label: string, count: number]> = true;
+const boundedInitializers: Equals<Bounded.Initializers<string>, [error: string]> = true;
+const rawBoundedInitializers: Equals<fixture.Bounded.Initializers, [error: any]> = true;
+class NativeBadge extends Badge {}
+const nativeBadge: abstract new (options: androidNative.ClassOptions<Badge.Initializers>) => Badge = NativeBadge;
+declare const options: androidNative.ClassOptions<any>;
+// @ts-expect-error an interface takes an implementation object, not an options object
+new Ranker<string>(options);
+
 // @ts-expect-error a nested class is not a member of its package
 import { Editor } from "ns:native/android/fixture";
 
-export { committed, back, error, interceptor, shape, circleBuilder, cacheClass, Editor, ranker, scored, strict, greeting, formatter };
+export { committed, back, error, interceptor, shape, circleBuilder, cacheClass, Editor, ranker, scored, strict, greeting, formatter, badge, counted, badgeInitializers, boundedInitializers, rawBoundedInitializers, nativeBadge };

@@ -337,12 +337,30 @@ public class DtsApi {
                     }
                 }
 
-                writeMethods(methods);
+                String declaredName = simpleClassName.equals("AccessibilityDelegate") ? getFullClassNameConcatenated(currClass) : simpleClassName;
+                String typeArguments = typeSuffix.trim();
+                boolean hasInitializers = !isInterface && !ClassRepo.nestedClassNames(currentFileClassname).contains("Initializers");
+                String optionsConstructor = null;
+                if (hasInitializers) {
+                    String className = currentFileClassname.replace('$', '.');
+                    String initializers = referenceTo(className.substring(0, className.lastIndexOf('.') + 1) + declaredName) + ".Initializers" + typeArguments;
+                    optionsConstructor = getTabs(this.indent + 1) + "public constructor(options: " + referenceTo("androidNative.ClassOptions") + "<" + initializers + ">);";
+                }
+
+                List<String> constructorParameters = writeMethods(methods, optionsConstructor);
 
                 sbContent.appendln(tabs + "}");
                 if (getSimpleClassname(currClass).equals("AccessibilityDelegate")) {
                     String innerClassAlias = "export type " + getSimpleClassname(currClass) + " = " + getFullClassNameConcatenated(currClass);
                     sbContent.appendln(tabs + innerClassAlias);
+                }
+                if (hasInitializers && !constructorParameters.isEmpty()) {
+                    if (nsNativeModules) {
+                        List<String> path = new ArrayList<>(openNamespaces);
+                        path.add(declaredName);
+                        packageDeclarations.get(currentPackage).add(new NsNativeModules.Declaration(path, "Initializers", typeArguments, false));
+                    }
+                    writeInitializers(tabs, declaredName, typeArguments, constructorParameters);
                 }
             }
             if (sbContent != null) {
@@ -1245,7 +1263,9 @@ public class DtsApi {
         return m.getReturnType();
     }
 
-    private void writeMethods(Map<String, ApiLevels.Tags> methods) {
+    // Writes the class's methods and, after its last constructor, optionsConstructor when it is not
+    // null. Returns the parameter list of each constructor written.
+    private List<String> writeMethods(Map<String, ApiLevels.Tags> methods, String optionsConstructor) {
         String tabs = getTabs(this.indent + 1);
         // Declared overloads that differ only in parameter names are one signature to TypeScript,
         // so each is written once, from the declaration that best names its parameters.
@@ -1281,6 +1301,7 @@ public class DtsApi {
 
         // A same-descriptor copy whose types match a declared overload adds nothing to assignability.
         Set<String> declaredTypes = new HashSet<>(keptByTypes.keySet());
+        List<String> written = new ArrayList<>();
         for (Map.Entry<String, ApiLevels.Tags> method : methods.entrySet()) {
             String content = method.getKey();
             ApiLevels.Tags tags = method.getValue();
@@ -1300,9 +1321,41 @@ public class DtsApi {
             commentLines.addAll(tags.render());
             String comment = apiLevelComment(tabs, commentLines);
             if (!comment.isEmpty()) {
-                sbContent.appendln(comment);
+                written.add(comment);
             }
-            sbContent.appendln(method.getKey());
+            written.add(content);
+        }
+
+        String constructorPrefix = tabs + "public constructor(";
+        List<String> constructorParameters = new ArrayList<>();
+        int afterLastConstructor = -1;
+        for (int i = 0; i < written.size(); i++) {
+            String line = written.get(i);
+            if (line.startsWith(constructorPrefix) && line.endsWith(");")) {
+                constructorParameters.add(line.substring(constructorPrefix.length(), line.length() - 2));
+                afterLastConstructor = i + 1;
+            }
+        }
+        if (optionsConstructor != null && afterLastConstructor >= 0) {
+            written.add(afterLastConstructor, optionsConstructor);
+        }
+        for (String line : written) {
+            sbContent.appendln(line);
+        }
+        return constructorParameters;
+    }
+
+    // The arguments each constructor takes, as a union of labeled tuples. A generic class's
+    // parameters default to any, as the generator writes a raw reference to it. The namespace is
+    // left open, so the class's nested classes are written into it.
+    private void writeInitializers(String tabs, String declaredName, String typeArguments, List<String> constructorParameters) {
+        String typeParameters = typeArguments.isEmpty() ? ""
+                : typeArguments.replaceAll("([\\w$]+)(?=[,>])", "$1 = any");
+        sbContent.appendln(tabs + "export namespace " + declaredName + " {");
+        openNamespaces.add(declaredName);
+        sbContent.appendln(tabs + "\texport type Initializers" + typeParameters + " =");
+        for (int i = 0; i < constructorParameters.size(); i++) {
+            sbContent.appendln(tabs + "\t\t| [" + constructorParameters.get(i) + "]" + (i == constructorParameters.size() - 1 ? ";" : ""));
         }
     }
 
