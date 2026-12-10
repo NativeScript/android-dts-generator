@@ -27520,9 +27520,11 @@ declare namespace com {
 						public dispatchNestedScroll(dxConsumed: number, dyConsumed: number, dxUnconsumed: number, dyUnconsumed: number, offsetInWindow: androidNative.Array<number>): boolean;
 						public dispatchNestedScroll(param0: number, param1: number, param2: number, param3: number, param4: androidNative.Array<number> | null, param5: number): boolean;
 						public dispatchNestedScroll(dxConsumed: number, dyConsumed: number, dxUnconsumed: number, dyUnconsumed: number, offsetInWindow: androidNative.Array<number>, type: number): boolean;
+						public dispatchNestedScroll(param0: number, param1: number, param2: number, param3: number, param4: androidNative.Array<number> | null): boolean;
 						public dispatchNestedPreScroll(dx: number, dy: number, consumed: androidNative.Array<number>, offsetInWindow: androidNative.Array<number>): boolean;
 						public dispatchNestedPreScroll(param0: number, param1: number, param2: androidNative.Array<number> | null, param3: androidNative.Array<number> | null, param4: number): boolean;
 						public dispatchNestedPreScroll(dx: number, dy: number, consumed: androidNative.Array<number>, offsetInWindow: androidNative.Array<number>, type: number): boolean;
+						public dispatchNestedPreScroll(param0: number, param1: number, param2: androidNative.Array<number> | null, param3: androidNative.Array<number> | null): boolean;
 					}
 				}
 			}

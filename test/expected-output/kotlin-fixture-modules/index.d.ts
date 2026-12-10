@@ -2,8 +2,12 @@
 /// <reference path="./ns!fixture.d.ts" />
 /// <reference path="./ns!fixture.aliases.a._b.d.ts" />
 /// <reference path="./ns!fixture.aliases.a_.b.d.ts" />
+/// <reference path="./ns!fixture.shadow.d.ts" />
+/// <reference path="./ns!fixture.shadow.Upper.d.ts" />
+/// <reference path="./ns!fixture.shadow.fixture.d.ts" />
 
 //Generics information:
 //fixture.Bounded:1
 //fixture.Copyable:1
+//fixture.Outcome:1
 

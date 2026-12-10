@@ -39,6 +39,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.IdentityHashMap;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.List;
@@ -82,10 +83,20 @@ public class DtsApi {
     private Set<String> ownMethodContents;
     // By identity, for the same reason as copiedBaseMethods.
     private Set<Method> ownMethods;
+    // The instance members the supertypes are written with, by name and kind. TypeScript rejects a
+    // member whose kind differs from a supertype's (TS2416, TS2425), so the class writes all its
+    // instance members of such a name as one `any` property.
+    private Set<String> supertypeFieldNames;
+    private Set<String> supertypeMethodNames;
+    private Set<String> clashingFieldNames;
+    // Keyed by the property's line.
+    private Map<String, AnyProperty> anyProperties;
+    private final Map<String, KotlinTypeInfo> kotlinInfoCache = new HashMap<>();
     private KotlinTypeInfo currentClassKotlin = KotlinTypeInfo.NOT_KOTLIN;
     private boolean mergeClassVersions;
     private boolean nullableUnknownTypes;
     private String[] namespaceParts;
+    private final Map<String, Boolean> shadowedRoots = new HashMap<>();
     private final List<String> openNamespaces = new ArrayList<>();
     private int indent = 0;
     private boolean allGenericImplements;
@@ -193,6 +204,7 @@ public class DtsApi {
                 // TODO: optimize
 
                 this.namespaceParts = currentFileClassname.split("\\.");
+                this.shadowedRoots.clear();
                 if (isIgnoredNamespace()) {
                     System.out.println(String.format("Found ignored namespace. %s", String.join(".", this.namespaceParts)));
                     continue;
@@ -265,6 +277,8 @@ public class DtsApi {
                         ownMethods.addAll(Arrays.asList(version.getMethods()));
                     }
                 }
+                anyProperties = new HashMap<>();
+                clashingFieldNames = new HashSet<>();
 
                 loadBaseMethods(currClass); //loaded in "baseMethodNames" and "baseMethods"
 
@@ -284,13 +298,19 @@ public class DtsApi {
                     }
 
                     for (Field f : allInterfaceFields) {
-                        processField(f, currClass, typeDefinition);
+                        processField(f, currClass, typeDefinition, methods);
                     }
                 } else {
                     List<FieldOrMethod> members = getMembers(currClass, getAllInterfaces(currClass));
+                    for (FieldOrMethod member : members) {
+                        if (member instanceof Field && !member.isStatic() && supertypeMethodNames.contains(member.getName())
+                                && isWrittenField((Field) member, currClass)) {
+                            clashingFieldNames.add(member.getName());
+                        }
+                    }
                     for (FieldOrMethod fieldOrMethod : members) {
                         if (fieldOrMethod instanceof Field) {
-                            processField((Field) fieldOrMethod, currClass, typeDefinition);
+                            processField((Field) fieldOrMethod, currClass, typeDefinition, methods);
                         } else if (fieldOrMethod instanceof Method) {
                             processMethod((Method) fieldOrMethod, currClass, typeDefinition, methods);
                         } else {
@@ -456,7 +476,7 @@ public class DtsApi {
         String override = this.extendsOverrides.get(currClass.getClassName());
         if (override != null) {
             System.out.println(String.format("Found extends override for class %s - %s", currClass.getClassName(), override));
-            return " extends " + override;
+            return " extends " + unshadowed(override);
         }
         if (typeDefinition != null) {
             StringBuilder result = new StringBuilder();
@@ -466,7 +486,7 @@ public class DtsApi {
             if (parent != null) {
                 String parentType = getTypeScriptTypeFromJavaType(parent, typeDefinition);
                 result.append(" extends ");
-                result.append(isAnyType(parentType) ? DtsApi.JavaLangObject : parentType);
+                result.append(isAnyType(parentType) ? referenceTo(DtsApi.JavaLangObject) : parentType);
             }
             if (interfaces.size() == 1 || (this.allGenericImplements && interfaces.size() > 0)) {
                 List<String> implemented = new ArrayList<>();
@@ -502,10 +522,7 @@ public class DtsApi {
                 if (isUnusableSupertype(clazz)) {
                     continue;
                 }
-                String implementedInterface = clazz.getClassName().replaceAll("\\$", "\\.");
-                if (!typeBelongsInCurrentTopLevelNamespace(implementedInterface)) {
-                    implementedInterface = getAliasedClassName(implementedInterface);
-                }
+                String implementedInterface = referenceTo(clazz.getClassName().replaceAll("\\$", "\\."));
 
                 implementsSegmentSb.append(implementedInterface + ", ");
             }
@@ -531,9 +548,8 @@ public class DtsApi {
 
             if (isAnyType(extendedClass)) {
                 extendedClass = DtsApi.JavaLangObject;
-            } else if (!typeBelongsInCurrentTopLevelNamespace(extendedClass)) {
-                extendedClass = getAliasedClassName(extendedClass);
             }
+            extendedClass = referenceTo(extendedClass);
 
             return " extends " + extendedClass + implementsSegment;
         } else {
@@ -621,6 +637,40 @@ public class DtsApi {
 
     private String getAliasedClassName(String className) {
         return mangleRootClassname(className);
+    }
+
+    // How the current class spells a reference to a dotted class name.
+    private String referenceTo(String className) {
+        if (!typeBelongsInCurrentTopLevelNamespace(className)) {
+            String aliased = getAliasedClassName(className);
+            if (!aliased.equals(className)) {
+                return aliased;
+            }
+        }
+        return unshadowed(className);
+    }
+
+    // TypeScript resolves the first segment of a qualified name in each enclosing namespace before
+    // the global scope, so a nested namespace or class named like a root package hides that root
+    // from everything written inside the namespace that contains it.
+    private String unshadowed(String className) {
+        int dot = className.indexOf('.');
+        if (dot < 0) {
+            return className;
+        }
+        String root = className.substring(0, dot);
+        boolean shadowed = shadowedRoots.computeIfAbsent(root, name -> {
+            String[] scopes = currentFileClassname.split("[.$]");
+            // A module body is not inside its package's namespaces, only in a scope of its classes.
+            int first = nsNativeModules ? currentPackage.split("\\.").length : 1;
+            for (int i = first; i < scopes.length; i++) {
+                if (ClassRepo.declares(String.join(".", Arrays.copyOfRange(scopes, 0, i)), name, nsNativeModules)) {
+                    return true;
+                }
+            }
+            return false;
+        });
+        return shadowed ? "globalThis." + className : className;
     }
 
     private boolean typeBelongsInCurrentTopLevelNamespace(String className) {
@@ -737,6 +787,11 @@ public class DtsApi {
 
     private List<JavaClass> getAllInterfaces(JavaClass classInterface) {
         ArrayList<JavaClass> interfaces = new ArrayList<>();
+        // A class's Signature can name Iterator, or an interface extending it, in its implements
+        // clause, which TypeScript accepts only if the class declares all of Iterator's members.
+        // An interface leaves them out, or its implementation object would have to provide
+        // Iterator's default methods.
+        boolean withIterator = !classInterface.isInterface();
 
         Queue<JavaClass> classQueue = new LinkedList<>();
         classQueue.add(classInterface);
@@ -746,7 +801,7 @@ public class DtsApi {
 
             interfaces.add(clazz);
 
-            classQueue.addAll(getInterfaces(clazz));
+            classQueue.addAll(getInterfaces(clazz, withIterator));
         }
 
         return interfaces;
@@ -778,6 +833,10 @@ public class DtsApi {
     }
 
     private List<JavaClass> getInterfaces(JavaClass classInterface) {
+        return getInterfaces(classInterface, false);
+    }
+
+    private List<JavaClass> getInterfaces(JavaClass classInterface, boolean withIterator) {
         List<JavaClass> interfaces = new ArrayList<>();
 
         String[] interfaceNames = classInterface.getInterfaceNames();
@@ -796,7 +855,7 @@ public class DtsApi {
             String className = clazz1.getClassName();
 
             // TODO: Pete: Hardcoded until we figure out how to go around the 'type incompatible with Object' issue
-            if (className.equals("java.util.Iterator") ||
+            if ((className.equals("java.util.Iterator") && !withIterator) ||
                     className.equals("android.animation.TypeEvaluator") ||
                     className.equals("java.lang.Comparable") ||
                     className.startsWith("java.util.function")) {
@@ -824,7 +883,15 @@ public class DtsApi {
         HashSet<Field> allInterfacesFields = new HashSet<>();
 
         for (JavaClass clazz : interfaces) {
-            allInterfacesFields.addAll(Arrays.asList(clazz.getFields()));
+            for (Field f : clazz.getFields()) {
+                // A companion object's field. A sub-interface would redeclare it as a static that
+                // conflicts with the companion class it inherits from the declaring interface.
+                if (f.isStatic() && f.getType() instanceof ObjectType
+                        && ((ObjectType) f.getType()).getClassName().equals(clazz.getClassName() + "$" + f.getName())) {
+                    continue;
+                }
+                allInterfacesFields.add(f);
+            }
         }
 
         return allInterfacesFields;
@@ -884,7 +951,15 @@ public class DtsApi {
         String jvmMethod = method.getName() + method.getSignature();
         boolean own = ownMethods.contains(method);
         ApiLevels.Tags tags = memberTags(clazz, jvmMethod, isDeprecated(method));
-        putMethod(methods, generateMethodContent(clazz, typeDefinition, tabs, method, method.isStatic()), tags, sameDescriptorCopy, jvmMethod, own);
+        String content = generateMethodContent(clazz, typeDefinition, tabs, method, method.isStatic());
+        String name = method.getName();
+        if (!method.isStatic() && !isConstructor(method) && (supertypeFieldNames.contains(name) || clashingFieldNames.contains(name))) {
+            String property = tabs + "public " + getMethodName(method) + ": any;";
+            anyProperties.computeIfAbsent(property, k -> new AnyProperty(name)).overloads.add(new Overload(content, sameDescriptorCopy, own));
+            putMethod(methods, property, tags, sameDescriptorCopy, jvmMethod, own);
+        } else {
+            putMethod(methods, content, tags, sameDescriptorCopy, jvmMethod, own);
+        }
 
         // The runtime resolves Outer.Companion to the static field holding the companion instance,
         // not to the nested class, so its methods are also called on the class value itself.
@@ -1000,6 +1075,8 @@ public class DtsApi {
 
         if (asStatic) {
             sbTemp.append("static ");
+            // A static member cannot reference the class's type parameters (TS2302).
+            typeDefinition = null;
         }
 
         sbTemp.append(getMethodName(method) + getMethodParamSignature(clazz, typeDefinition, method));
@@ -1151,7 +1228,13 @@ public class DtsApi {
             } else if (!declaredTypes.add(withoutParameterNames(content))) {
                 continue;
             }
-            String comment = apiLevelComment(tabs, tags.render());
+            List<String> commentLines = new ArrayList<>();
+            AnyProperty property = anyProperties.get(content);
+            if (property != null) {
+                commentLines.add(anyPropertyComment(property));
+            }
+            commentLines.addAll(tags.render());
+            String comment = apiLevelComment(tabs, commentLines);
             if (!comment.isEmpty()) {
                 sbContent.appendln(comment);
             }
@@ -1162,9 +1245,71 @@ public class DtsApi {
     // Lower is kept: the class's own declaration with names, any declaration with names, the
     // class's own, and otherwise the first.
     private int keptRank(String content) {
+        return keptRank(content, ownMethodContents.contains(content));
+    }
+
+    private static int keptRank(String content, boolean own) {
         boolean named = !placeholderParameterName.matcher(content).find();
-        boolean own = ownMethodContents.contains(content);
         return (named ? 0 : 2) + (own ? 0 : 1);
+    }
+
+    private static final class Overload {
+        final String content;
+        final boolean sameDescriptorCopy;
+        final boolean own;
+
+        Overload(String content, boolean sameDescriptorCopy, boolean own) {
+            this.content = content;
+            this.sameDescriptorCopy = sameDescriptorCopy;
+            this.own = own;
+        }
+    }
+
+    private static final class AnyProperty {
+        final String name;
+        String fieldType;
+        final List<Overload> overloads = new ArrayList<>();
+
+        AnyProperty(String name) {
+            this.name = name;
+        }
+    }
+
+    // The declarations the property stands for, overloads listed the way writeMethods would have
+    // written them, and the supertype member they clash with.
+    private String anyPropertyComment(AnyProperty property) {
+        Set<String> shown = new LinkedHashSet<>();
+        if (property.fieldType != null) {
+            shown.add(property.name + ": " + property.fieldType);
+        }
+        Map<String, Overload> byTypes = new LinkedHashMap<>();
+        for (Overload overload : property.overloads) {
+            if (!overload.sameDescriptorCopy) {
+                byTypes.merge(withoutParameterNames(overload.content), overload,
+                        (kept, candidate) -> keptRank(candidate.content, candidate.own) < keptRank(kept.content, kept.own) ? candidate : kept);
+            }
+        }
+        for (Overload overload : property.overloads) {
+            if (overload.sameDescriptorCopy) {
+                byTypes.putIfAbsent(withoutParameterNames(overload.content), overload);
+            }
+        }
+        for (Overload overload : byTypes.values()) {
+            String declaration = overload.content.trim().replaceFirst("^public ", "");
+            shown.add(declaration.substring(0, declaration.length() - 1));
+        }
+        boolean againstField = !property.overloads.isEmpty() && supertypeFieldNames.contains(property.name);
+        boolean againstMethod = property.fieldType != null && supertypeMethodNames.contains(property.name);
+        String reason = againstField && againstMethod
+                ? "supertypes declare " + property.name + " as a field and " + property.name + "() as a method"
+                : againstField
+                ? "a supertype declares " + property.name + " as a field"
+                : "a supertype declares " + property.name + "() as a method";
+        return commentText(String.join("; ", shown) + " - rendered as any: " + reason + ".");
+    }
+
+    private static String commentText(String text) {
+        return text.replace("*/", "*\\/");
     }
 
     private void cacheMethodBySignature(Method m) {
@@ -1177,6 +1322,25 @@ public class DtsApi {
     private void loadBaseMethods(JavaClass clazz) {
         baseMethodNames = new HashSet<String>();
         baseMethods = new ArrayList<Method>();
+        supertypeFieldNames = new HashSet<>();
+        supertypeMethodNames = new HashSet<>();
+        Set<String> visitedInterfaces = new HashSet<>();
+        // A superclass is written with the methods of all its interfaces, but the class itself
+        // declares those of its own interfaces and of each superclass's direct ones
+        // (generateDtsContent), so only the rest are copied. They go after every superclass's own
+        // methods, so that a copy takes its parameter names from a class rather than an interface.
+        Set<String> memberInterfaces = new HashSet<>();
+        if (!clazz.isInterface()) {
+            for (JavaClass intf : getAllInterfaces(clazz)) {
+                memberInterfaces.add(intf.getClassName());
+            }
+            for (JavaClass superClass : getAllSuperClasses(clazz)) {
+                for (JavaClass intf : getInterfaces(superClass)) {
+                    memberInterfaces.add(intf.getClassName());
+                }
+            }
+        }
+        List<Method> interfaceMethods = new ArrayList<>();
 
         JavaClass currClass = getSuperClass(clazz);
 
@@ -1198,6 +1362,22 @@ public class DtsApi {
                     }
                 }
 
+                for (JavaClass intf : getAllInterfaces(currClass)) {
+                    if (intf == currClass || !visitedInterfaces.add(intf.getClassName())) {
+                        continue;
+                    }
+                    if (!memberInterfaces.contains(intf.getClassName())) {
+                        for (Method m : intf.getMethods()) {
+                            if (!m.isSynthetic() && !m.isStatic() && m.isPublic() && !m.getName().equals("<clinit>")) {
+                                interfaceMethods.add(m);
+                                baseMethodNames.add(m.getName());
+                            }
+                        }
+                    }
+                    addSupertypeInstanceMembers(intf);
+                }
+                addSupertypeInstanceMembers(currClass);
+
                 if (isJavaLangObject) {
                     break;
                 }
@@ -1206,6 +1386,44 @@ public class DtsApi {
                 JavaClass baseClass = ClassRepo.findClass(scn);
                 assert baseClass != null : "baseClass=" + currClass.getClassName() + " scn=" + scn;
                 currClass = baseClass;
+            }
+        }
+        baseMethods.addAll(interfaceMethods);
+    }
+
+    // Counts only the members the supertype's own declaration is written with.
+    private void addSupertypeInstanceMembers(JavaClass supertype) {
+        KotlinTypeInfo kotlin = kotlinInfoCache.computeIfAbsent(supertype.getClassName(), name -> KotlinTypeInfo.of(supertype));
+        Set<String> methodNames = new HashSet<>();
+        for (Method m : supertype.getMethods()) {
+            if (m.isSynthetic() || (!m.isPublic() && !m.isProtected())) {
+                continue;
+            }
+            methodNames.add(m.getName());
+            if (!m.isStatic() && !isConstructor(m) && !shouldIgnoreMember(m.getName())
+                    && !kotlin.isInternalMember(m.getName(), m.getSignature())) {
+                supertypeMethodNames.add(m.getName());
+            }
+        }
+
+        List<Field> fields = new ArrayList<>();
+        for (Field f : supertype.getFields()) {
+            if (!f.isStatic() && !f.isSynthetic() && (f.isPublic() || f.isProtected()) && isWrittenField(f, supertype)) {
+                fields.add(f);
+            }
+        }
+        if (fields.isEmpty()) {
+            return;
+        }
+        // getMembers drops a field that shares its name with a method of the class or its interfaces.
+        for (Method m : getAllInterfacesMethods(getAllInterfaces(supertype))) {
+            if (!m.isSynthetic() && (m.isPublic() || m.isProtected())) {
+                methodNames.add(m.getName());
+            }
+        }
+        for (Field f : fields) {
+            if (!methodNames.contains(f.getName())) {
+                supertypeFieldNames.add(f.getName());
             }
         }
     }
@@ -1344,7 +1562,11 @@ public class DtsApi {
     }
 
     //field related
-    private void processField(Field f, JavaClass clazz, TypeDefinition typeDefinition) {
+    private boolean isWrittenField(Field f, JavaClass clazz) {
+        return !shouldIgnoreMember(f.getName()) && !this.getFieldType(f).toString().equals(clazz.getClassName() + "$" + f.getName());
+    }
+
+    private void processField(Field f, JavaClass clazz, TypeDefinition typeDefinition, Map<String, ApiLevels.Tags> methods) {
         String fieldName = f.getName();
 
         if (shouldIgnoreMember(fieldName)) return;
@@ -1378,6 +1600,12 @@ public class DtsApi {
         Object constant = constantValue(f);
         String literal = constant != null && f.isStatic() && f.isFinal() ? typeScriptLiteral(f.getType(), constant) : null;
         List<String> commentLines = new ArrayList<>();
+        if (!f.isStatic() && clashingFieldNames.contains(fieldName)) {
+            String property = tabs + "public " + (jsFieldPattern.matcher(name).matches() ? name : "\"" + name + "\"") + ": any;";
+            anyProperties.computeIfAbsent(property, k -> new AnyProperty(fieldName)).fieldType = getTypeScriptTypeFromJavaType(this.getFieldType(f), typeDefinition);
+            putMethod(methods, property, this.apiLevels != null ? memberTags(clazz, fieldName, isDeprecated(f)) : ApiLevels.Tags.NONE, false, fieldName, true);
+            return;
+        }
         if (constant != null && literal == null) {
             commentLines.add("Constant value: " + String.valueOf(constant).replace("*/", "*\\/"));
         }
@@ -1477,7 +1705,7 @@ public class DtsApi {
 
     private void addClassField(JavaClass clazz) {
         String tabs = getTabs(this.indent + 1);
-        sbContent.append(String.format("%spublic static class: java.lang.Class<%s>;\n", tabs, clazz.getClassName().replace("$", ".")));
+        sbContent.append(String.format("%spublic static class: %s<%s>;\n", tabs, referenceTo("java.lang.Class"), referenceTo(clazz.getClassName().replace("$", "."))));
     }
 
     private boolean isPrimitiveTSType(String tsType) {
@@ -1550,7 +1778,7 @@ public class DtsApi {
                 throw new RuntimeException("Unexpected type=" + type.getSignature());
             }
         } else if (isArray) {
-            tsType.append("androidNative.Array<");
+            tsType.append(referenceTo("androidNative.Array")).append("<");
             Type elementType = ((ArrayType) type).getElementType();
             useAnyInsteadOfJavaLangObject(elementType, typeDefinition, tsType);
             tsType.append(">");
@@ -1591,10 +1819,10 @@ public class DtsApi {
                 typeName = this.typeOverrides.get(typeName);
             }
 
-            if (!typeBelongsInCurrentTopLevelNamespace(typeName) && !typeName.startsWith("java.util.function.") && !isPrivateGoogleApiClass(typeName)) {
-                tsType.append(getAliasedClassName(typeName));
-            } else {
+            if (typeName.startsWith("java.util.function.") || isPrivateGoogleApiClass(typeName)) {
                 tsType.append(typeName);
+            } else {
+                tsType.append(referenceTo(typeName));
             }
 
             if (type instanceof GenericObjectType) {
