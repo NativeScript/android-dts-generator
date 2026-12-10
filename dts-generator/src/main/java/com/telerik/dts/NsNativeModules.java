@@ -136,7 +136,7 @@ public final class NsNativeModules {
                 parts.add(0, alias.getKey());
             }
         }
-        if (parts.size() < 2 || parts.get(0).equals("androidNative")) {
+        if (parts.size() < 2) {
             return null;
         }
 

@@ -7,7 +7,7 @@ declare namespace Upper {
 		export class Widget {
 			public static class: java.lang.Class<Upper.pkg.Widget>;
 			public constructor();
-			public constructor(options: androidNative.ClassOptions);
+			public constructor(options: import("ns:interop").ClassOptions);
 		}
 	}
 }
@@ -21,7 +21,7 @@ declare namespace fixture {
 		export class Builder extends fixture.Document.Builder {
 			public static class: java.lang.Class<fixture.Account.Builder>;
 			public constructor(id: string);
-			public constructor(options: androidNative.NativeOptions);
+			public constructor(options: import("ns:interop").NativeOptions);
 		}
 	}
 }
@@ -30,7 +30,7 @@ declare namespace fixture {
 	export class AlertPanel extends fixture.Panel {
 		public static class: java.lang.Class<fixture.AlertPanel>;
 		public constructor();
-		public constructor(options: androidNative.ClassOptions);
+		public constructor(options: import("ns:interop").ClassOptions);
 		public createPanel(param0: number): string | null;
 		public createPanel(featureId: number): string;
 	}
@@ -41,7 +41,7 @@ declare namespace fixture {
 		public static class: java.lang.Class<fixture.Badge>;
 		public constructor(label: string);
 		public constructor(label: string, count: number);
-		public constructor(options: androidNative.NativeOptions);
+		public constructor(options: import("ns:interop").NativeOptions);
 	}
 }
 
@@ -116,13 +116,13 @@ declare namespace fixture {
 		export abstract class BaseDescriber extends fixture.Describers.ListDescriber {
 			public static class: java.lang.Class<fixture.Describers.BaseDescriber>;
 			public constructor();
-			public constructor(options: androidNative.ClassOptions);
+			public constructor(options: import("ns:interop").ClassOptions);
 			public describe(param0: number): string;
 		}
 		export class DayDescriber extends fixture.Describers.BaseDescriber {
 			public static class: java.lang.Class<fixture.Describers.DayDescriber>;
 			public constructor();
-			public constructor(options: androidNative.ClassOptions);
+			public constructor(options: import("ns:interop").ClassOptions);
 			public describe(position: number): string | null;
 			public describe(param0: number): string;
 		}
@@ -155,13 +155,13 @@ declare namespace fixture {
 	export class Document {
 		public static class: java.lang.Class<fixture.Document>;
 		public constructor(id: string);
-		public constructor(options: androidNative.NativeOptions);
+		public constructor(options: import("ns:interop").NativeOptions);
 	}
 	export namespace Document {
 		export class Builder {
 			public static class: java.lang.Class<fixture.Document.Builder>;
 			public constructor(id: string);
-			public constructor(options: androidNative.NativeOptions);
+			public constructor(options: import("ns:interop").NativeOptions);
 		}
 	}
 }
@@ -246,7 +246,7 @@ declare namespace fixture {
 	export class JavaOuter {
 		public static class: java.lang.Class<fixture.JavaOuter>;
 		public constructor();
-		public constructor(options: androidNative.ClassOptions);
+		public constructor(options: import("ns:interop").ClassOptions);
 		public static describe(size: number, count: number, ratio: number, label: string): string;
 		public format(size: number, count: number, ratio: number, label: string): string;
 	}
@@ -255,7 +255,7 @@ declare namespace fixture {
 			public static class: java.lang.Class<fixture.JavaOuter.Inner>;
 			public constructor(outer: fixture.JavaOuter, items: java.util.List<string>, size: number);
 			public constructor(outer: fixture.JavaOuter, count: number);
-			public constructor(options: androidNative.NativeOptions);
+			public constructor(options: import("ns:interop").NativeOptions);
 		}
 	}
 }
@@ -269,13 +269,13 @@ declare namespace fixture {
 		export class CountBase {
 			public static class: java.lang.Class<fixture.KindClash.CountBase>;
 			public constructor();
-			public constructor(options: androidNative.ClassOptions);
+			public constructor(options: import("ns:interop").ClassOptions);
 			public count(): number;
 		}
 		export class CountField extends fixture.KindClash.CountBase {
 			public static class: java.lang.Class<fixture.KindClash.CountField>;
 			public constructor();
-			public constructor(options: androidNative.ClassOptions);
+			public constructor(options: import("ns:interop").ClassOptions);
 			/** count: string - rendered as any: a supertype declares count() as a method. */
 			public count: any;
 		}
@@ -283,52 +283,52 @@ declare namespace fixture {
 			public static class: java.lang.Class<fixture.KindClash.LabelBase>;
 			public label: string;
 			public constructor();
-			public constructor(options: androidNative.ClassOptions);
+			public constructor(options: import("ns:interop").ClassOptions);
 		}
 		export class LabelMethods extends fixture.KindClash.LabelBase {
 			public static class: java.lang.Class<fixture.KindClash.LabelMethods>;
 			public constructor();
-			public constructor(options: androidNative.ClassOptions);
+			public constructor(options: import("ns:interop").ClassOptions);
 			/** label(): string; label(index: number): string - rendered as any: a supertype declares label as a field. */
 			public label: any;
 		}
 		export class Level1 {
 			public static class: java.lang.Class<fixture.KindClash.Level1>;
 			public constructor();
-			public constructor(options: androidNative.ClassOptions);
+			public constructor(options: import("ns:interop").ClassOptions);
 			public code(): string;
 		}
 		export class Level2 extends fixture.KindClash.Level1 {
 			public static class: java.lang.Class<fixture.KindClash.Level2>;
 			public constructor();
-			public constructor(options: androidNative.ClassOptions);
+			public constructor(options: import("ns:interop").ClassOptions);
 			/** code: string - rendered as any: a supertype declares code() as a method. */
 			public code: any;
 		}
 		export class Level3 extends fixture.KindClash.Level2 {
 			public static class: java.lang.Class<fixture.KindClash.Level3>;
 			public constructor();
-			public constructor(options: androidNative.ClassOptions);
+			public constructor(options: import("ns:interop").ClassOptions);
 			/** code(): string; code(radix: number): string - rendered as any: a supertype declares code as a field. */
 			public code: any;
 		}
 		export class SizeBase {
 			public static class: java.lang.Class<fixture.KindClash.SizeBase>;
 			public constructor();
-			public constructor(options: androidNative.ClassOptions);
+			public constructor(options: import("ns:interop").ClassOptions);
 			public size(): number;
 		}
 		export class SizeLeaf extends fixture.KindClash.SizeBase {
 			public static class: java.lang.Class<fixture.KindClash.SizeLeaf>;
 			public constructor();
-			public constructor(options: androidNative.ClassOptions);
+			public constructor(options: import("ns:interop").ClassOptions);
 			public size(): number;
 		}
 		export class TitleHolder {
 			public static class: java.lang.Class<fixture.KindClash.TitleHolder>;
 			public title: string;
 			public constructor();
-			public constructor(options: androidNative.ClassOptions);
+			public constructor(options: import("ns:interop").ClassOptions);
 		}
 		export class Titled {
 			public static class: java.lang.Class<fixture.KindClash.Titled>;
@@ -344,20 +344,20 @@ declare namespace fixture {
 		export abstract class TitledBase extends fixture.KindClash.Titled {
 			public static class: java.lang.Class<fixture.KindClash.TitledBase>;
 			public constructor();
-			public constructor(options: androidNative.ClassOptions);
+			public constructor(options: import("ns:interop").ClassOptions);
 			public title(): string;
 		}
 		export abstract class TitledField extends fixture.KindClash.TitledBase {
 			public static class: java.lang.Class<fixture.KindClash.TitledField>;
 			public constructor();
-			public constructor(options: androidNative.ClassOptions);
+			public constructor(options: import("ns:interop").ClassOptions);
 			/** title: string; title(): string - rendered as any: a supertype declares title() as a method. */
 			public title: any;
 		}
 		export abstract class TitledHolder extends fixture.KindClash.TitleHolder implements fixture.KindClash.Titled {
 			public static class: java.lang.Class<fixture.KindClash.TitledHolder>;
 			public constructor();
-			public constructor(options: androidNative.ClassOptions);
+			public constructor(options: import("ns:interop").ClassOptions);
 			/** title(): string - rendered as any: a supertype declares title as a field. */
 			public title: any;
 		}
@@ -406,7 +406,7 @@ declare namespace fixture {
 		public static class: java.lang.Class<fixture.Notice>;
 		public constructor();
 		public constructor(text: string);
-		public constructor(options: androidNative.NativeOptions);
+		public constructor(options: import("ns:interop").NativeOptions);
 	}
 }
 
@@ -449,13 +449,13 @@ declare namespace fixture {
 	export class Overloads {
 		public static class: java.lang.Class<fixture.Overloads>;
 		public constructor();
-		public constructor(options: androidNative.ClassOptions);
+		public constructor(options: import("ns:interop").ClassOptions);
 	}
 	export namespace Overloads {
 		export class Handler extends fixture.Overloads.Listener {
 			public static class: java.lang.Class<fixture.Overloads.Handler>;
 			public constructor();
-			public constructor(options: androidNative.ClassOptions);
+			public constructor(options: import("ns:interop").ClassOptions);
 			public onEvent(tag: string, id: number): void;
 			public onLegacy(tag: string): void;
 			/** @deprecated */
@@ -464,7 +464,7 @@ declare namespace fixture {
 		export abstract class Labeler extends fixture.Overloads.Named {
 			public static class: java.lang.Class<fixture.Overloads.Labeler>;
 			public constructor();
-			public constructor(options: androidNative.ClassOptions);
+			public constructor(options: import("ns:interop").ClassOptions);
 			public label(text: string, index: number): void;
 		}
 		export class Listener {
@@ -497,7 +497,7 @@ declare namespace fixture {
 		export class Sizes {
 			public static class: java.lang.Class<fixture.Overloads.Sizes>;
 			public constructor();
-			public constructor(options: androidNative.ClassOptions);
+			public constructor(options: import("ns:interop").ClassOptions);
 			public resize(width: number): void;
 		}
 	}
@@ -507,7 +507,7 @@ declare namespace fixture {
 	export class PackageAliases {
 		public static class: java.lang.Class<fixture.PackageAliases>;
 		public constructor();
-		public constructor(options: androidNative.ClassOptions);
+		public constructor(options: import("ns:interop").ClassOptions);
 		public static take(left: fixture.aliases.a_.b.Left, right: fixture.aliases.a._b.Right): void;
 		public static widget(): Upper.pkg.Widget;
 	}
@@ -517,7 +517,7 @@ declare namespace fixture {
 	export class Panel extends fixture.PanelCallback {
 		public static class: java.lang.Class<fixture.Panel>;
 		public constructor();
-		public constructor(options: androidNative.ClassOptions);
+		public constructor(options: import("ns:interop").ClassOptions);
 		public createPanel(featureId: number): string;
 	}
 }
@@ -623,7 +623,7 @@ declare namespace fixture {
 	export class Shape {
 		public static class: java.lang.Class<fixture.Shape>;
 		public constructor();
-		public constructor(options: androidNative.ClassOptions);
+		public constructor(options: import("ns:interop").ClassOptions);
 	}
 	export namespace Shape {
 		export class Builder {
@@ -631,6 +631,15 @@ declare namespace fixture {
 			public constructor();
 			public corners(count: number): fixture.Shape.Builder;
 		}
+	}
+}
+
+declare namespace fixture {
+	export class Shelf {
+		public static class: java.lang.Class<fixture.Shelf>;
+		public constructor();
+		public constructor(options: import("ns:interop").ClassOptions);
+		public badges(counts: import("ns:interop/android").JavaArray<number>): import("ns:interop/android").JavaArray<fixture.Badge>;
 	}
 }
 
@@ -715,7 +724,7 @@ declare namespace fixture {
 				export class Right {
 					public static class: java.lang.Class<fixture.aliases.a._b.Right>;
 					public constructor();
-					public constructor(options: androidNative.ClassOptions);
+					public constructor(options: import("ns:interop").ClassOptions);
 				}
 			}
 		}
@@ -729,7 +738,7 @@ declare namespace fixture {
 				export class Left {
 					public static class: java.lang.Class<fixture.aliases.a_.b.Left>;
 					public constructor();
-					public constructor(options: androidNative.ClassOptions);
+					public constructor(options: import("ns:interop").ClassOptions);
 				}
 			}
 		}
@@ -741,13 +750,13 @@ declare namespace fixture {
 		export class Holder {
 			public static class: java.lang.Class<globalThis.fixture.shadow.Holder>;
 			public constructor();
-			public constructor(options: androidNative.ClassOptions);
+			public constructor(options: import("ns:interop").ClassOptions);
 		}
 		export namespace Holder {
 			export class Upper {
 				public static class: java.lang.Class<globalThis.fixture.shadow.Holder.Upper>;
 				public constructor();
-				public constructor(options: androidNative.ClassOptions);
+				public constructor(options: import("ns:interop").ClassOptions);
 				public widget(): globalThis.Upper.pkg.Widget;
 			}
 		}
@@ -759,7 +768,7 @@ declare namespace fixture {
 		export class Sibling {
 			public static class: java.lang.Class<globalThis.fixture.shadow.Sibling>;
 			public constructor();
-			public constructor(options: androidNative.ClassOptions);
+			public constructor(options: import("ns:interop").ClassOptions);
 			public widget(): globalThis.Upper.pkg.Widget;
 			public outer(): globalThis.fixture.JavaOuter;
 		}
@@ -772,7 +781,7 @@ declare namespace fixture {
 			export class Badge {
 				public static class: java.lang.Class<globalThis.fixture.shadow.Upper.Badge>;
 				public constructor();
-				public constructor(options: androidNative.ClassOptions);
+				public constructor(options: import("ns:interop").ClassOptions);
 				public widget(): globalThis.Upper.pkg.Widget;
 			}
 		}
@@ -785,7 +794,7 @@ declare namespace fixture {
 			export class Echo extends globalThis.fixture.Copyable<globalThis.fixture.shadow.fixture.Echo> {
 				public static class: java.lang.Class<globalThis.fixture.shadow.fixture.Echo>;
 				public constructor();
-				public constructor(options: androidNative.ClassOptions);
+				public constructor(options: import("ns:interop").ClassOptions);
 				public copyOf(): globalThis.fixture.shadow.fixture.Echo;
 				public widget(): globalThis.Upper.pkg.Widget;
 				public copyOf(): any;
@@ -801,13 +810,13 @@ declare namespace fixture {
 			export class Ellipse extends Ellipse$base {
 				public static class: java.lang.Class<globalThis.fixture.shadow.fixture.Ellipse>;
 				public constructor();
-				public constructor(options: androidNative.ClassOptions);
+				public constructor(options: import("ns:interop").ClassOptions);
 			}
 			export namespace Ellipse {
 				export class Builder {
 					public static class: java.lang.Class<globalThis.fixture.shadow.fixture.Ellipse.Builder>;
 					public constructor();
-					public constructor(options: androidNative.ClassOptions);
+					public constructor(options: import("ns:interop").ClassOptions);
 				}
 			}
 		}

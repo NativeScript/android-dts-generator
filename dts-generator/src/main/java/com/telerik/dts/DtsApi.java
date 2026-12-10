@@ -348,16 +348,16 @@ public class DtsApi {
                 if (!isInterface && !currClass.isEnum()) {
                     String options = null;
                     if (!currClass.isFinal()) {
-                        options = hasOwnNoArgConstructor ? "androidNative.ClassOptions" : "androidNative.NativeOptions";
+                        options = hasOwnNoArgConstructor ? "ClassOptions" : "NativeOptions";
                     } else if (!methods.containsKey(getTabs(this.indent + 1) + "public constructor();")
                             && extendsNestedClassOfOuterBase(currClass)) {
                         // TypeScript requires the static side to stay assignable to the base
                         // nested class's, options constructor included, unless a no-argument
                         // constructor stands in for it.
-                        options = "androidNative.NativeOptions";
+                        options = "NativeOptions";
                     }
                     if (options != null) {
-                        optionsConstructor = getTabs(this.indent + 1) + "public constructor(options: " + referenceTo(options) + ");";
+                        optionsConstructor = getTabs(this.indent + 1) + "public constructor(options: import(\"ns:interop\")." + options + ");";
                     }
                 }
 
@@ -1911,7 +1911,7 @@ public class DtsApi {
                 throw new RuntimeException("Unexpected type=" + type.getSignature());
             }
         } else if (isArray) {
-            tsType.append(referenceTo("androidNative.Array")).append("<");
+            tsType.append("import(\"ns:interop/android\").JavaArray<");
             Type elementType = ((ArrayType) type).getElementType();
             useAnyInsteadOfJavaLangObject(elementType, typeDefinition, tsType);
             tsType.append(">");

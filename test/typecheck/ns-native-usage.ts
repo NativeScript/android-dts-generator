@@ -1,6 +1,8 @@
 // The module form and its global aliases, used side by side: both spellings name one type.
-import { Badge, Bounded, Cache, Circle, Greeting, Interceptor, Ranker, StrictRanker } from "ns:native/android/fixture";
+import { Badge, Bounded, Cache, Circle, Greeting, Interceptor, Ranker, Shelf, StrictRanker } from "ns:native/android/fixture";
 import type { NativeModules } from "ns:native";
+import type { ClassOptions, NativeOptions } from "ns:interop";
+import type { JavaArray } from "ns:interop/android";
 
 const editor: Cache.Editor = new Cache.Editor(new Cache(), "key", null);
 const committed: boolean = editor.commit();
@@ -59,8 +61,8 @@ const panel = new fixture.Panel({});
 new fixture.Panel("not options");
 // A class with a no-argument constructor takes ClassOptions, one without takes NativeOptions, even
 // when its typings repeat its base's no-argument constructor.
-declare const classOptions: androidNative.ClassOptions;
-declare const nativeOptions: androidNative.NativeOptions;
+declare const classOptions: ClassOptions;
+declare const nativeOptions: NativeOptions;
 const panelOptions = new fixture.Panel(classOptions);
 const badgeOptions = new Badge(nativeOptions);
 const noticeOptions = new fixture.Notice(nativeOptions);
@@ -73,7 +75,13 @@ const nativeBadge: Badge = new NativeBadge("new", 3);
 // @ts-expect-error an interface takes an implementation object, not an options object
 new Ranker<string>(classOptions);
 
+declare const counts: JavaArray<number>;
+const badges: JavaArray<Badge> = new Shelf().badges(counts);
+const firstBadge: fixture.Badge = badges[0];
+// @ts-expect-error a Java string array is not an int array
+new fixture.Shelf().badges(null as unknown as JavaArray<string>);
+
 // @ts-expect-error a nested class is not a member of its package
 import { Editor } from "ns:native/android/fixture";
 
-export { committed, back, error, interceptor, shape, circleBuilder, cacheClass, Editor, ranker, scored, strict, greeting, formatter, badge, counted, panel, panelOptions, badgeOptions, noticeOptions, nativeBadge };
+export { committed, back, error, interceptor, shape, circleBuilder, cacheClass, Editor, ranker, scored, strict, greeting, formatter, badge, counted, panel, panelOptions, badgeOptions, noticeOptions, nativeBadge, firstBadge };

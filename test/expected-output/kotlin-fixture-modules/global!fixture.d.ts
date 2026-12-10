@@ -62,6 +62,8 @@ declare namespace fixture {
 	type Settings = import("ns:native/android/fixture").Settings;
 	const Shape: typeof import("ns:native/android/fixture").Shape;
 	type Shape = import("ns:native/android/fixture").Shape;
+	const Shelf: typeof import("ns:native/android/fixture").Shelf;
+	type Shelf = import("ns:native/android/fixture").Shelf;
 	const Source: typeof import("ns:native/android/fixture").Source;
 	type Source = import("ns:native/android/fixture").Source;
 	const StrictRanker: typeof import("ns:native/android/fixture").StrictRanker;

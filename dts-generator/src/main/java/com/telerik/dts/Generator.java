@@ -139,19 +139,30 @@ public class Generator {
 
     private void writeDeclarations() {
         // Every output writes its own copy, and a program can include several (the platform's and each
-        // library's), so this has to merge with itself and with the `class` earlier generators wrote.
-        // An index signature declared twice does not merge; one inherited from Record does.
-        String arrayDeclaration = "declare namespace androidNative {\tinterface Array<T> extends Record<number, T> { length: number; } }\n";
-        // A string-keyed optional brand keeps each type weak, so an ordinary argument does not match
-        // it, and unlike a unique symbol it can be declared in every copy of this file.
-        String optionsDeclaration = "declare namespace androidNative {\n"
+        // library's), so these merge with each other and with the runtime's full ns:interop typings.
+        // A string-keyed optional brand keeps each options type weak, so an ordinary argument does not
+        // match it, and unlike a unique symbol it can be declared in every copy of this file.
+        String optionsDeclaration = "declare module \"ns:interop\" {\n"
                 + "\t/** The options a native subclass passes on to super() of a class with a no-argument constructor. The runtime's ns:interop typings add its keys. */\n"
-                + "\tinterface ClassOptions { readonly \"androidNative.ClassOptions\"?: never }\n"
-                + "\t/** The options a native subclass passes on to super() of a class without a no-argument constructor: only the ones Java passes when it creates the instance. */\n"
-                + "\tinterface NativeOptions { readonly \"androidNative.NativeOptions\"?: never }\n"
+                + "\tinterface ClassOptions { readonly \"ns:interop.ClassOptions\"?: never }\n"
+                + "\t/** The options a native subclass passes on to super() of a class without a no-argument constructor: only the ones Java passes when it creates the instance. The runtime's ns:interop typings add its keys. */\n"
+                + "\tinterface NativeOptions { readonly \"ns:interop.NativeOptions\"?: never }\n"
+                + "}\n";
+        // An index signature declared twice does not merge; one inherited from Record does. A heritage
+        // clause cannot name an import type, so the deprecated alias is declared from inside the module,
+        // and it merges with the `class` and `interface` forms earlier generators wrote.
+        String arrayDeclaration = "declare module \"ns:interop/android\" {\n"
+                + "\t/** A Java array: `ns:interop/android`'s `newJavaArray` creates one, and Java methods take and return them. */\n"
+                + "\tinterface JavaArray<T> extends Record<number, T> { length: number; }\n"
+                + "\tglobal {\n"
+                + "\t\tnamespace androidNative {\n"
+                + "\t\t\t/** @deprecated Use `JavaArray` from `ns:interop/android`. */\n"
+                + "\t\t\tinterface Array<T> extends JavaArray<T> {}\n"
+                + "\t\t}\n"
+                + "\t}\n"
                 + "}\n";
 
-        for (String declaration : new String[] { arrayDeclaration, optionsDeclaration }) {
+        for (String declaration : new String[] { optionsDeclaration, arrayDeclaration }) {
             String existingContent = this.fileHelper.readFileContent(this.declarationsFileName);
             if (existingContent == null || !existingContent.contains(declaration)) {
                 this.fileHelper.writeToFile(declaration, this.declarationsFileName, true);
