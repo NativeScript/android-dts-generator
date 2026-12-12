@@ -280,6 +280,36 @@ declare module "ns:native/android/fixture" {
 			public static getNONE(): ns_fixture.Interceptor;
 		}
 	}
+	export class InternalCompanion {
+		public static class: ns_java_lang.Class<ns_fixture.InternalCompanion>;
+		public static readonly CONST = 3;
+		public static shared: string;
+		public constructor();
+	}
+	export class InternalObject {
+		public static class: ns_java_lang.Class<ns_fixture.InternalObject>;
+		public static INSTANCE: ns_fixture.InternalObject;
+		public static readonly OPEN = 4;
+	}
+	export class Internals {
+		public static class: ns_java_lang.Class<ns_fixture.Internals>;
+		public openField: number;
+		public openLate: string;
+		public static readonly OPEN_CONST = 1;
+		public static openShared: string;
+		public getId(): number;
+		public constructor();
+		public visible(): number;
+		public getCounter(): number;
+		public getOpenLate(): string;
+		public setOpenLate(openLate: string): void;
+		public getNarrowedLate(): string;
+	}
+	export namespace Internals {
+		export class Companion {
+			public static class: ns_java_lang.Class<ns_fixture.Internals.Companion>;
+		}
+	}
 	export class JavaOuter {
 		public static class: ns_java_lang.Class<ns_fixture.JavaOuter>;
 		public constructor();

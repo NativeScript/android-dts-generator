@@ -316,7 +316,8 @@ public class DtsApi {
                     List<FieldOrMethod> members = getMembers(currClass, getAllInterfaces(currClass));
                     for (FieldOrMethod member : members) {
                         if (member instanceof Field && !member.isStatic() && supertypeMethodNames.contains(member.getName())
-                                && isWrittenField((Field) member, currClass)) {
+                                && isWrittenField((Field) member, currClass)
+                                && !this.currentClassKotlin.isInternalField(currClass, member.getName(), member.getSignature())) {
                             clashingFieldNames.add(member.getName());
                         }
                     }
@@ -1691,7 +1692,8 @@ public class DtsApi {
 
         List<Field> fields = new ArrayList<>();
         for (Field f : supertype.getFields()) {
-            if (!f.isStatic() && !f.isSynthetic() && (f.isPublic() || f.isProtected()) && isWrittenField(f, supertype)) {
+            if (!f.isStatic() && !f.isSynthetic() && (f.isPublic() || f.isProtected()) && isWrittenField(f, supertype)
+                    && !kotlin.isInternalField(supertype, f.getName(), f.getSignature())) {
                 fields.add(f);
             }
         }
@@ -1853,6 +1855,10 @@ public class DtsApi {
         String fieldName = f.getName();
 
         if (shouldIgnoreMember(fieldName)) return;
+
+        if (this.currentClassKotlin.isInternalField(clazz, fieldName, f.getSignature())) {
+            return;
+        }
 
         //
         // handle member names that conflict with an inner class. For example:
