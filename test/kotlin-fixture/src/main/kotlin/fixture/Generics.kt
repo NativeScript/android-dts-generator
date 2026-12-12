@@ -1,6 +1,6 @@
 package fixture
 
-// A method's own type parameters, which --generic-methods declares and the default output erases.
+// A method's own type parameters, which --generics declares and the default output erases.
 class Generics {
     fun <T> identity(value: T): T = value
 

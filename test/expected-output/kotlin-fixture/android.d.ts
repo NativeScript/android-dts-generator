@@ -233,6 +233,7 @@ declare namespace fixture {
 		public static class: java.lang.Class<fixture.GenericJava>;
 		public constructor(value: java.lang.Number);
 		public pick(value: java.lang.Number): java.lang.Number;
+		public static copy(destination: java.util.List<any>, source: java.util.List<any>, skipped: java.util.List<any>): number;
 	}
 }
 

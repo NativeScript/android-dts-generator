@@ -108,9 +108,9 @@ public class DtsApi {
     // ns:native module output: each class is written into its package's body, and its package
     // segments are the module rather than namespaces.
     private final boolean nsNativeModules;
-    // Whether a method's own type parameters are declared, rather than the method written with the
-    // erasure of its signature.
-    private final boolean genericMethods;
+    // Whether a method's own type parameters are declared and a wildcard is written as its bound,
+    // rather than the method written with the erasure of its signature and the wildcard as any.
+    private final boolean writeGenerics;
     // The type parameters of the method being written, which its signature refers to by name.
     private Set<String> methodTypeVariables = Collections.emptySet();
     private final Map<String, StringBuilder2> packageBodies = new LinkedHashMap<>();
@@ -149,7 +149,7 @@ public class DtsApi {
         this.mergeClassVersions = inputParameters.getMergeClassVersions();
         this.nullableUnknownTypes = inputParameters.getNullableUnknownTypes();
         this.nsNativeModules = inputParameters.getNsNativeModules();
-        this.genericMethods = inputParameters.getGenericMethods();
+        this.writeGenerics = inputParameters.getGenerics();
         this.indent = 0;
 
         overrideFieldComparator();
@@ -1225,7 +1225,7 @@ public class DtsApi {
             return null;
         }
         GenericSignatures.MethodSignature parsed = GenericSignatures.parseMethod(signature.getSignature());
-        if (parsed == null || (!parsed.typeParameters.isEmpty() && (!genericMethods || isConstructor(m)))) {
+        if (parsed == null || (!parsed.typeParameters.isEmpty() && (!writeGenerics || isConstructor(m)))) {
             return null;
         }
         return parsed;
@@ -1928,6 +1928,11 @@ public class DtsApi {
                 String genericVariable = genericObjectType.getVariable();
                 if (genericVariable != null && methodTypeVariables.contains(genericVariable)) {
                     tsType.append(genericVariable);
+                    return;
+                }
+                // TypeScript has no wildcards: ? extends X and ? super X are both written as X.
+                if (writeGenerics && genericObjectType.getExtension() != null) {
+                    convertToTypeScriptType(genericObjectType.getExtension(), typeDefinition, tsType);
                     return;
                 }
                 if (genericVariable != null && isWordPattern.matcher(genericVariable).matches()) {

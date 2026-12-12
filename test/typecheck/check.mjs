@@ -1,7 +1,7 @@
 // Type-checks the expected output against the published Android platform typings.
 //
 // The generated declarations must never contain syntax or grammar errors (TS1xxx). The Kotlin
-// fixture must type-check cleanly as well, in its global form with and without --generic-methods
+// fixture must type-check cleanly as well, in its global form with and without --generics
 // and in its ns:native module form, and so must each output's android-declarations.d.ts next to
 // the platform's. The module form is checked through a usage file that mixes module imports with
 // the global aliases. The AndroidX
@@ -31,7 +31,7 @@ fs.copyFileSync(path.join(here, moduleDeclarations), moduleDeclarationsCopy);
 
 const checks = [
     { files: ["../expected-output/kotlin-fixture/android.d.ts"], allErrors: true },
-    { files: ["../expected-output/kotlin-fixture-generic-methods/android.d.ts"], allErrors: true },
+    { files: ["../expected-output/kotlin-fixture-generics/android.d.ts"], allErrors: true },
     { files: ["../expected-output/android.d.ts"], allErrors: false },
     {
         files: [...moduleFiles, "ns-native-usage.ts"],

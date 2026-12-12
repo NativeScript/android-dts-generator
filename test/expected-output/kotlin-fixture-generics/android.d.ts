@@ -234,6 +234,7 @@ declare namespace fixture {
 		public static class: java.lang.Class<fixture.GenericJava>;
 		public constructor(value: java.lang.Number);
 		public pick<T extends java.lang.Number>(value: T): T;
+		public static copy<T>(destination: java.util.List<T>, source: java.util.List<T>, skipped: java.util.List<any>): number;
 	}
 }
 
@@ -250,10 +251,10 @@ declare namespace fixture {
 		public static class: java.lang.Class<fixture.Generics>;
 		public constructor();
 		public identity<T>(value: T): T;
-		public widest<T extends java.lang.Number>(values: java.util.List<any>): T;
-		public larger<T extends java.lang.Comparable<any>>(a: T, b: T): T;
+		public widest<T extends java.lang.Number>(values: java.util.List<T>): T;
+		public larger<T extends java.lang.Comparable<T>>(a: T, b: T): T;
 		public widen<K, V extends K>(value: V): K;
-		public firstOrNull<T>(values: java.util.List<any>): T | null;
+		public firstOrNull<T>(values: java.util.List<T>): T | null;
 	}
 }
 

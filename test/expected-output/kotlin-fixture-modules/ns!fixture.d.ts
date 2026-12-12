@@ -196,6 +196,7 @@ declare module "ns:native/android/fixture" {
 		public constructor(value: ns_java_lang.Number);
 		public constructor(options: import("ns:interop").NativeOptions);
 		public pick(value: ns_java_lang.Number): ns_java_lang.Number;
+		public static copy(destination: ns_java_util.List<any>, source: ns_java_util.List<any>, skipped: ns_java_util.List<any>): number;
 	}
 	export class GenericStatics {
 		public static class: ns_java_lang.Class<ns_fixture.GenericStatics>;
