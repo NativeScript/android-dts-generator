@@ -9,9 +9,6 @@ import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import edu.umd.cs.findbugs.ba.generic.GenericObjectType;
-import edu.umd.cs.findbugs.ba.generic.GenericUtilities;
-
 public class TypeDefinition {
     private static Pattern typeSignature = Pattern.compile("^(<(?<TypeGenerics>.*)>)?(?<Interfaces>L.*)$");
 
@@ -68,7 +65,7 @@ public class TypeDefinition {
                 this.setTypeGenerics(typeGenericsSignature);
             }
             if (interfacesSignature != null) {
-                this.interfaces = GenericUtilities.getTypeParameters(interfacesSignature);
+                this.interfaces = GenericSignatures.getReferenceTypes(interfacesSignature);
                 if(this.interfaces.size() > 0){
                     // we assume that the first type parameter is the base class and the others are interfaces
                     parent = this.interfaces.get(0);
@@ -114,7 +111,7 @@ public class TypeDefinition {
                     i = end;
                 }
             }
-            Type type = GenericUtilities.getType(firstBound != null ? firstBound : "Ljava/lang/Object;");
+            Type type = GenericSignatures.getType(firstBound != null ? firstBound : "Ljava/lang/Object;");
             this.genericDefinitions.add(new GenericDefinition(label, type));
         }
     }

@@ -40,7 +40,6 @@ import java.util.HashSet;
 import java.util.IdentityHashMap;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
-import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
@@ -51,10 +50,6 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
-
-import edu.umd.cs.findbugs.ba.generic.GenericObjectType;
-import edu.umd.cs.findbugs.ba.generic.GenericSignatureParser;
-import edu.umd.cs.findbugs.ba.generic.GenericUtilities;
 
 /**
  * Created by plamen5kov on 6/17/16.
@@ -1233,7 +1228,7 @@ public class DtsApi {
                     return m.getArgumentTypes();
                 }
                 try {
-                    List<Type> referenceTypes = DtsApi.getTypeParameters(argumentsSignature);
+                    List<Type> referenceTypes = GenericSignatures.getTypes(argumentsSignature);
                     Type[] types = new Type[referenceTypes.size()];
                     types = referenceTypes.toArray(types);
                     return types;
@@ -1245,24 +1240,6 @@ public class DtsApi {
         return m.getArgumentTypes();
     }
 
-    private static List<Type> getTypeParameters(String signature) {
-        GenericSignatureParser parser = new GenericSignatureParser("(" + signature + ")V");
-        List<Type> types = new ArrayList<>();
-        Iterator<String> iter = parser.parameterSignatureIterator();
-
-        while (iter.hasNext()) {
-            String parameterString = iter.next();
-            Type t = GenericUtilities.getType(parameterString);
-            if (t == null) {
-                return null;
-            }
-
-            types.add(t);
-        }
-
-        return types;
-    }
-
     // gets the full field type including generic types
     private Type getFieldType(Field f) {
         Signature signature = this.getSignature(f);
@@ -1272,7 +1249,7 @@ public class DtsApi {
                 return f.getType();
             }
             try {
-                return GenericUtilities.getType(typeSignature);
+                return GenericSignatures.getType(typeSignature);
             } catch (ClassCastException classCast) {
                 return f.getType();
             }
@@ -1290,7 +1267,7 @@ public class DtsApi {
                 if (isVoid.matcher(returnSignature).matches()) {
                     return m.getReturnType(); // returning void
                 }
-                return GenericUtilities.getType(returnSignature);
+                return GenericSignatures.getType(returnSignature);
             }
         }
         return m.getReturnType();
