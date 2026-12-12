@@ -191,6 +191,39 @@ declare module "ns:native/android/fixture" {
 			public static prefix($this: ns_fixture.Formatter): string;
 		}
 	}
+	export class GenericHierarchy<T>  extends ns_java_lang.Object {
+		public static class: ns_java_lang.Class<ns_fixture.GenericHierarchy<any>>;
+		public constructor();
+		public constructor(options: import("ns:interop").ClassOptions);
+		public put(value: T): void;
+		public put(value: T, count: number): void;
+	}
+	export namespace GenericHierarchy {
+		export class Builder<T>  extends ns_java_lang.Object {
+			public static class: ns_java_lang.Class<ns_fixture.GenericHierarchy.Builder<any>>;
+			public constructor();
+			public constructor(options: import("ns:interop").ClassOptions);
+			public add(value: T): ns_fixture.GenericHierarchy.Builder<T>;
+			public add(values: import("ns:interop/android").JavaArray<T>): ns_fixture.GenericHierarchy.Builder<T>;
+			public build(): ns_fixture.GenericHierarchy<T>;
+		}
+		export class Lists<E>  extends ns_fixture.GenericHierarchy<ns_java_util.List<any>> {
+			public static class: ns_java_lang.Class<ns_fixture.GenericHierarchy.Lists<any>>;
+			public constructor();
+			public constructor(options: import("ns:interop").ClassOptions);
+			public put(value: any): void;
+			public put(value: any, count: number): void;
+			public put(value: ns_java_util.List<any>, tag: string): void;
+		}
+		export namespace Lists {
+			export class Builder<E>  extends ns_fixture.GenericHierarchy.Builder<any> {
+				public static class: ns_java_lang.Class<ns_fixture.GenericHierarchy.Lists.Builder<any>>;
+				public constructor();
+				public constructor(options: import("ns:interop").ClassOptions);
+				public addAll(values: ns_java_lang.Iterable<any>): ns_fixture.GenericHierarchy.Lists.Builder<any>;
+			}
+		}
+	}
 	export class GenericJava {
 		public static class: ns_java_lang.Class<ns_fixture.GenericJava>;
 		public constructor(value: ns_java_lang.Number);

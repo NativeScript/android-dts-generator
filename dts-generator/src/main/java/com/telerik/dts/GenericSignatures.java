@@ -63,6 +63,64 @@ final class GenericSignatures {
         }
     }
 
+    /** A class's type parameter names, superclass and interfaces, as its Signature attribute spells them. */
+    static final class ClassSignature {
+        final List<String> typeParameters;
+        final Type superclass;
+        final List<Type> interfaces;
+
+        ClassSignature(List<String> typeParameters, Type superclass, List<Type> interfaces) {
+            this.typeParameters = typeParameters;
+            this.superclass = superclass;
+            this.interfaces = interfaces;
+        }
+    }
+
+    /** The class signature {@code signature} spells, or null when it cannot be parsed. */
+    static ClassSignature parseClass(String signature) {
+        List<String> typeParameters = new ArrayList<>();
+        TypeBuilder[] superclass = new TypeBuilder[1];
+        List<TypeBuilder> interfaces = new ArrayList<>();
+        try {
+            new SignatureReader(withoutCaptureMarkers(signature)).accept(new SignatureVisitor(Opcodes.ASM9) {
+                @Override
+                public void visitFormalTypeParameter(String name) {
+                    typeParameters.add(name);
+                }
+
+                @Override
+                public SignatureVisitor visitClassBound() {
+                    return new TypeBuilder();
+                }
+
+                @Override
+                public SignatureVisitor visitInterfaceBound() {
+                    return new TypeBuilder();
+                }
+
+                @Override
+                public SignatureVisitor visitSuperclass() {
+                    superclass[0] = new TypeBuilder();
+                    return superclass[0];
+                }
+
+                @Override
+                public SignatureVisitor visitInterface() {
+                    TypeBuilder builder = new TypeBuilder();
+                    interfaces.add(builder);
+                    return builder;
+                }
+            });
+            List<Type> interfaceTypes = new ArrayList<>(interfaces.size());
+            for (TypeBuilder builder : interfaces) {
+                interfaceTypes.add(builder.build());
+            }
+            return new ClassSignature(typeParameters, superclass[0].build(), interfaceTypes);
+        } catch (RuntimeException malformed) {
+            return null;
+        }
+    }
+
     /** A method's own type parameters, parameters and return type, as its Signature attribute spells them. */
     static final class MethodSignature {
         final List<TypeParameter> typeParameters;

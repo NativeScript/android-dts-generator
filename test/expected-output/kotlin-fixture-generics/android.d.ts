@@ -230,6 +230,39 @@ declare namespace fixture {
 }
 
 declare namespace fixture {
+	export class GenericHierarchy<T>  extends java.lang.Object {
+		public static class: java.lang.Class<fixture.GenericHierarchy<any>>;
+		public constructor();
+		public put(value: T): void;
+		public put(value: T, count: number): void;
+	}
+	export namespace GenericHierarchy {
+		export class Builder<T>  extends java.lang.Object {
+			public static class: java.lang.Class<fixture.GenericHierarchy.Builder<any>>;
+			public constructor();
+			public add(value: T): fixture.GenericHierarchy.Builder<T>;
+			public add(values: androidNative.Array<T>): fixture.GenericHierarchy.Builder<T>;
+			public build(): fixture.GenericHierarchy<T>;
+		}
+		const Lists$base: Omit<typeof fixture.GenericHierarchy<any>, "Builder"> & (abstract new <E>(...args: any[]) => fixture.GenericHierarchy<java.util.List<E>>);
+		export class Lists<E>  extends Lists$base<E> {
+			public static class: java.lang.Class<fixture.GenericHierarchy.Lists<any>>;
+			public constructor();
+			public put(value: java.util.List<E>): void;
+			public put(value: java.util.List<E>, count: number): void;
+			public put(value: java.util.List<E>, tag: string): void;
+		}
+		export namespace Lists {
+			export class Builder<E>  extends fixture.GenericHierarchy.Builder<E> {
+				public static class: java.lang.Class<fixture.GenericHierarchy.Lists.Builder<any>>;
+				public constructor();
+				public addAll(values: java.lang.Iterable<E>): fixture.GenericHierarchy.Lists.Builder<E>;
+			}
+		}
+	}
+}
+
+declare namespace fixture {
 	export class GenericJava {
 		public static class: java.lang.Class<fixture.GenericJava>;
 		public constructor(value: java.lang.Number);
@@ -595,25 +628,25 @@ declare namespace fixture {
 }
 
 declare namespace fixture {
-	export class ScoredRanker<T>  extends fixture.Ranker<any> {
+	export class ScoredRanker<T>  extends fixture.Ranker<T> {
 		public static class: java.lang.Class<fixture.ScoredRanker<any>>;
 		/**
 		 * Constructs a new instance of the fixture.ScoredRanker<any> interface with the provided implementation. An empty constructor exists calling super() when extending the interface class.
 		 */
 		public constructor(implementation: {
-			score(param0: any): number;
-			rank(param0: any): number;
-			rank(value: any, weight: number): number;
-			reversed?(): fixture.Ranker<any>;
+			score(param0: T): number;
+			rank(param0: T): number;
+			rank(value: T, weight: number): number;
+			reversed?(): fixture.Ranker<T>;
 			equals?(param0: any): boolean;
 			hashCode?(): number;
 			toString?(): string;
 		});
 		public constructor();
-		public score(param0: any): number;
-		public rank(param0: any): number;
-		public rank(value: any, weight: number): number;
-		public reversed(): fixture.Ranker<any>;
+		public score(param0: T): number;
+		public rank(param0: T): number;
+		public rank(value: T, weight: number): number;
+		public reversed(): fixture.Ranker<T>;
 		public static constant<T>(rank: number): fixture.Ranker<T>;
 		public equals(param0: any): boolean;
 		public hashCode(): number;
@@ -691,23 +724,23 @@ declare namespace fixture {
 }
 
 declare namespace fixture {
-	export class StrictRanker<T>  extends fixture.Ranker<any> {
+	export class StrictRanker<T>  extends fixture.Ranker<T> {
 		public static class: java.lang.Class<fixture.StrictRanker<any>>;
 		/**
 		 * Constructs a new instance of the fixture.StrictRanker<any> interface with the provided implementation. An empty constructor exists calling super() when extending the interface class.
 		 */
 		public constructor(implementation: {
-			reversed(): fixture.Ranker<any>;
-			rank(param0: any): number;
-			rank(value: any, weight: number): number;
+			reversed(): fixture.Ranker<T>;
+			rank(param0: T): number;
+			rank(value: T, weight: number): number;
 			equals?(param0: any): boolean;
 			hashCode?(): number;
 			toString?(): string;
 		});
 		public constructor();
-		public reversed(): fixture.Ranker<any>;
-		public rank(param0: any): number;
-		public rank(value: any, weight: number): number;
+		public reversed(): fixture.Ranker<T>;
+		public rank(param0: T): number;
+		public rank(value: T, weight: number): number;
 		public static constant<T>(rank: number): fixture.Ranker<T>;
 		public equals(param0: any): boolean;
 		public hashCode(): number;
@@ -821,7 +854,7 @@ declare namespace fixture {
 				public constructor();
 				public copyOf(): globalThis.fixture.shadow.fixture.Echo;
 				public widget(): globalThis.Upper.pkg.Widget;
-				public copyOf(): any;
+				public copyOf(): globalThis.fixture.shadow.fixture.Echo | null;
 			}
 		}
 	}
@@ -849,6 +882,10 @@ declare namespace fixture {
 //fixture.Bounded:1
 //fixture.Box:1
 //fixture.Copyable:1
+//fixture.GenericHierarchy:1
+//fixture.GenericHierarchy.Builder:1
+//fixture.GenericHierarchy.Lists:1
+//fixture.GenericHierarchy.Lists.Builder:1
 //fixture.Outcome:1
 //fixture.Ranker:1
 //fixture.ScoredRanker:1

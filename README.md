@@ -74,15 +74,19 @@ Including a single `ns!` or `global!` file brings in only the packages it depend
 
 ## Generics
 
-By default a generic method is written with the erasure of its signature, and a wildcard type argument as `any`. `--generics` declares a method's type parameters, bounds included, and writes `? extends X` and `? super X` as `X`, since TypeScript has no wildcards:
+By default a generic method is written with the erasure of its signature, a wildcard type argument as `any`, and a class's own type parameters as `any` unless the class extends `java.lang.Object` directly. `--generics` declares a method's type parameters, bounds included, writes `? extends X` and `? super X` as `X`, since TypeScript has no wildcards, and keeps a class's type parameters whatever it extends. A member a class inherits from a generic supertype is written with the type arguments the class passes to that supertype:
 
 ```ts
 // default
 public findViewById(id: number): android.view.View;
 public annotationType(): java.lang.Class<any>;
+export class ArrayList<E> extends java.util.AbstractList<any> {
+    public add(e: any): boolean;
 // --generics
 public findViewById<T extends android.view.View>(id: number): T;
 public annotationType(): java.lang.Class<java.lang.annotation.Annotation>;
+export class ArrayList<E> extends java.util.AbstractList<E> {
+    public add(e: E): boolean;
 ```
 
 It is opt-in for now and meant to become the default. Constructors are always written erased, since TypeScript constructors cannot declare type parameters, and an unbounded wildcard (`?`) stays `any`.

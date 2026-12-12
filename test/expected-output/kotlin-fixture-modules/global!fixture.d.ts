@@ -32,6 +32,8 @@ declare namespace fixture {
 	type Factory = import("ns:native/android/fixture").Factory;
 	const Formatter: typeof import("ns:native/android/fixture").Formatter;
 	type Formatter = import("ns:native/android/fixture").Formatter;
+	const GenericHierarchy: typeof import("ns:native/android/fixture").GenericHierarchy;
+	type GenericHierarchy<T = any> = import("ns:native/android/fixture").GenericHierarchy<T>;
 	const GenericJava: typeof import("ns:native/android/fixture").GenericJava;
 	type GenericJava = import("ns:native/android/fixture").GenericJava;
 	const GenericStatics: typeof import("ns:native/android/fixture").GenericStatics;
@@ -109,6 +111,13 @@ declare namespace fixture {
 	}
 	namespace Formatter {
 		type DefaultImpls = import("ns:native/android/fixture").Formatter.DefaultImpls;
+	}
+	namespace GenericHierarchy {
+		type Builder<T = any> = import("ns:native/android/fixture").GenericHierarchy.Builder<T>;
+		type Lists<E = any> = import("ns:native/android/fixture").GenericHierarchy.Lists<E>;
+		namespace Lists {
+			type Builder<E = any> = import("ns:native/android/fixture").GenericHierarchy.Lists.Builder<E>;
+		}
 	}
 	namespace Interceptor {
 		type Companion = import("ns:native/android/fixture").Interceptor.Companion;

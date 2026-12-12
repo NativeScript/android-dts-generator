@@ -48,8 +48,8 @@ public class Main {
 	// global namespace declarations
 	private static final String NS_NATIVE_MODULES = "--ns-native-modules";
 
-	// whether generic methods declare their type parameters and wildcards are written as their bounds,
-	// instead of both being erased
+	// whether generic methods declare their type parameters, wildcards are written as their bounds and
+	// class type parameters are kept in every class, instead of all three being erased
 	private static final String GENERICS = "--generics";
 
 	private static final String HELP = "--help";
@@ -346,7 +346,7 @@ public class Main {
 		option(out, API_VERSIONS + " <file>", "An Android platform's data/api-versions.xml, from which classes and members are annotated with the API level they appeared in and, where they did not survive, the level that deprecated or removed them. Worth passing whenever definitions are merged from several platforms, since a member no current platform has otherwise reads as though it were still there. An SDK stripped to android.jar alone does not carry this file.");
 		option(out, MIN_SDK + " <n>", "The lowest API level the definitions are meant for, below which an @since is left off as saying nothing. Defaults to " + InputParameters.DEFAULT_MIN_SDK + ". Only read alongside " + API_VERSIONS + ".");
 		option(out, NS_NATIVE_MODULES, "Write the definitions as ns:native modules, one 'ns:native/android/<package>' per Java package, instead of android.d.ts. Each package gets ns!<package>.d.ts, which declares the module, and global!<package>.d.ts, which aliases it under its global namespace; index.d.ts references every module file and globals.d.ts every alias file. Every file references the files it depends on, so a program can include just the packages it uses.");
-		option(out, GENERICS, "Write more of what generic signatures say. Generic methods declare their type parameters, so that <T extends View> T findViewById(int) is written as findViewById<T extends android.view.View>(id: number): T rather than returning android.view.View, and a wildcard is written as its bound, so that Collection<? extends E> is Collection<E> rather than Collection<any>. Off by default for now; it is meant to become the default. Constructors are always written erased, since TypeScript constructors take no type parameters, and an unbounded wildcard stays any.");
+		option(out, GENERICS, "Write more of what generic signatures say. Generic methods declare their type parameters, so that <T extends View> T findViewById(int) is written as findViewById<T extends android.view.View>(id: number): T rather than returning android.view.View, a wildcard is written as its bound, so that Collection<? extends E> is Collection<E> rather than Collection<any>, and a class's type parameters are kept even when it extends a class other than java.lang.Object, with inherited members written in terms of the type arguments the class passes to its supertypes. Off by default for now; it is meant to become the default. Constructors are always written erased, since TypeScript constructors take no type parameters, and an unbounded wildcard stays any.");
 		option(out, HELP, "Print this message.");
 	}
 

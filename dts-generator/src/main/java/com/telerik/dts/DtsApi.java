@@ -31,10 +31,12 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
+import java.util.Deque;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.IdentityHashMap;
@@ -113,6 +115,13 @@ public class DtsApi {
     private final boolean writeGenerics;
     // The type parameters of the method being written, which its signature refers to by name.
     private Set<String> methodTypeVariables = Collections.emptySet();
+    // The class each collected method was declared in, so that a member written into a subtype can
+    // have its declaring class's type variables replaced with what the subtype passes for them.
+    private final Map<Method, JavaClass> declaringClasses = new IdentityHashMap<>();
+    // While a member declared in a supertype is written: that supertype's type variables, mapped to
+    // the type arguments they receive from the class being written. Null while writing own members.
+    private Map<String, Type> memberSubstitution;
+    private final Map<String, Map<String, Map<String, Type>>> supertypeArgumentsCache = new HashMap<>();
     private final Map<String, StringBuilder2> packageBodies = new LinkedHashMap<>();
     private final Map<String, List<NsNativeModules.Declaration>> packageDeclarations = new LinkedHashMap<>();
     private String currentPackage;
@@ -274,10 +283,10 @@ public class DtsApi {
                 ownMethodContents = new HashSet<>();
                 ownMethods = Collections.newSetFromMap(new IdentityHashMap<>());
                 hasOwnNoArgConstructor = false;
-                ownMethods.addAll(Arrays.asList(currClass.getMethods()));
+                ownMethods.addAll(Arrays.asList(methodsOf(currClass)));
                 if (this.mergeClassVersions) {
                     for (JavaClass version : ClassRepo.findAllVersions(currentFileClassname)) {
-                        ownMethods.addAll(Arrays.asList(version.getMethods()));
+                        ownMethods.addAll(Arrays.asList(methodsOf(version)));
                     }
                 }
                 anyProperties = new HashMap<>();
@@ -599,22 +608,30 @@ public class DtsApi {
 
         int implementsAt = extendsLine.indexOf(" implements ");
         String baseType = extendsLine.substring(extendsKeyword.length(), implementsAt < 0 ? extendsLine.length() : implementsAt);
-        // A constant cannot see the class's own type parameters.
+        // A constant cannot see the class's own type parameters, so a base type that names them is
+        // given its own through a generic construct signature, and the class passes its parameters.
+        List<String> typeParameters = new ArrayList<>();
+        boolean namesTypeParameters = false;
         if (typeDefinition != null && typeDefinition.getGenericDefinitions() != null) {
             for (TypeDefinition.GenericDefinition definition : typeDefinition.getGenericDefinitions()) {
+                typeParameters.add(definition.getLabel());
                 if (Pattern.compile("\\b" + Pattern.quote(definition.getLabel()) + "\\b").matcher(baseType).find()) {
-                    return extendsLine;
+                    namesTypeParameters = true;
                 }
             }
         }
+        if (namesTypeParameters && !writeGenerics) {
+            return extendsLine;
+        }
+        String typeParameterList = namesTypeParameters ? "<" + String.join(", ", typeParameters) + ">" : "";
 
         int typeArgumentsAt = baseType.indexOf('<');
         String baseValue = typeArgumentsAt < 0 ? baseType : baseType.substring(0, typeArgumentsAt);
         String omitted = shadowed.stream().map(name -> "\"" + name + "\"").collect(Collectors.joining(" | "));
         String constant = declaredName + "$base";
-        sbContent.appendln(String.format("%sconst %s: Omit<typeof %s, %s> & (abstract new (...args: any[]) => %s);",
-                tabs, constant, baseValue, omitted, baseType));
-        return extendsKeyword + constant + (implementsAt < 0 ? "" : extendsLine.substring(implementsAt));
+        sbContent.appendln(String.format("%sconst %s: Omit<typeof %s, %s> & (abstract new %s(...args: any[]) => %s);",
+                tabs, constant, baseValue, omitted, typeParameterList, baseType));
+        return extendsKeyword + constant + typeParameterList + (implementsAt < 0 ? "" : extendsLine.substring(implementsAt));
     }
 
     private List<String> shadowedNestedClasses(JavaClass clazz) {
@@ -631,7 +648,15 @@ public class DtsApi {
                 if (name.equals("AccessibilityDelegate")) {
                     continue;
                 }
-                if (own.contains(name) && !isSubclassOf(clazz.getClassName() + "$" + name, ancestor.getClassName() + "$" + name)) {
+                if (!own.contains(name)) {
+                    continue;
+                }
+                String ownNested = clazz.getClassName() + "$" + name;
+                String ancestorNested = ancestor.getClassName() + "$" + name;
+                // TypeScript relates generic construct signatures by inferring the subclass's type
+                // arguments from its members, which Java overloads routinely defeat, so a generic
+                // nested subclass cannot be relied on to keep the static sides compatible.
+                if (!isSubclassOf(ownNested, ancestorNested) || (writeGenerics && (isGeneric(ownNested) || isGeneric(ancestorNested)))) {
                     shadowed.add(name);
                 }
             }
@@ -657,6 +682,19 @@ public class DtsApi {
             if (ClassRepo.nestedClassNames(ancestor.getClassName()).contains(name)
                     && isSubclassOf(className, ancestor.getClassName() + "$" + name)) {
                 return true;
+            }
+        }
+        return false;
+    }
+
+    private static boolean isGeneric(String className) {
+        JavaClass clazz = ClassRepo.findClass(className);
+        if (clazz == null) {
+            return false;
+        }
+        for (Attribute attribute : clazz.getAttributes()) {
+            if (attribute instanceof Signature) {
+                return ((Signature) attribute).getSignature().startsWith("<");
             }
         }
         return false;
@@ -841,7 +879,7 @@ public class DtsApi {
             }
             superInterfaces.put(intface.getClassName(), supers);
 
-            for (Method m : intface.getMethods()) {
+            for (Method m : methodsOf(intface)) {
                 // Static methods include <clinit>, and private ones are not inherited.
                 if (m.isStatic() || !m.isPublic()) {
                     continue;
@@ -983,7 +1021,7 @@ public class DtsApi {
         ArrayList<Method> allInterfacesMethods = new ArrayList<>();
 
         for (JavaClass clazz : interfaces) {
-            Method[] intfaceMethods = clazz.getMethods();
+            Method[] intfaceMethods = methodsOf(clazz);
             allInterfacesMethods.addAll(Arrays.asList(intfaceMethods));
         }
 
@@ -1267,6 +1305,7 @@ public class DtsApi {
                 : signature.typeParameters;
 
         this.methodTypeVariables = typeParameters.stream().map(parameter -> parameter.name).collect(Collectors.toSet());
+        this.memberSubstitution = inheritedMemberSubstitution(clazz, m);
         try {
             StringBuilder result = new StringBuilder();
             if (!typeParameters.isEmpty()) {
@@ -1284,6 +1323,7 @@ public class DtsApi {
             return result.toString();
         } finally {
             this.methodTypeVariables = Collections.emptySet();
+            this.memberSubstitution = null;
         }
     }
 
@@ -1294,6 +1334,105 @@ public class DtsApi {
         }
         String tsType = getTypeScriptTypeFromJavaType(bound, typeDefinition);
         return isAnyType(tsType) ? null : tsType;
+    }
+
+    private Method[] methodsOf(JavaClass clazz) {
+        Method[] methods = clazz.getMethods();
+        for (Method method : methods) {
+            declaringClasses.putIfAbsent(method, clazz);
+        }
+        return methods;
+    }
+
+    private Map<String, Type> inheritedMemberSubstitution(JavaClass clazz, Method m) {
+        JavaClass declaring = declaringClasses.get(m);
+        if (!writeGenerics || declaring == null || declaring.getClassName().equals(clazz.getClassName())) {
+            return null;
+        }
+        return supertypeArguments(clazz).getOrDefault(declaring.getClassName(), Collections.emptyMap());
+    }
+
+    // For every supertype of clazz, its type variables mapped to the type arguments clazz passes
+    // for them through the chain of extends and implements clauses, in terms of clazz's own type
+    // variables. A supertype reached through a raw reference maps nothing.
+    private Map<String, Map<String, Type>> supertypeArguments(JavaClass clazz) {
+        return supertypeArgumentsCache.computeIfAbsent(clazz.getClassName(), name -> {
+            Map<String, Map<String, Type>> result = new HashMap<>();
+            Deque<Tuple<JavaClass, Map<String, Type>>> pending = new ArrayDeque<>();
+            Map<String, Type> identity = new HashMap<>();
+            GenericSignatures.ClassSignature own = classSignature(clazz);
+            for (String variable : own.typeParameters) {
+                identity.put(variable, GenericObjectType.typeVariable(variable));
+            }
+            pending.add(new Tuple<>(clazz, identity));
+            while (!pending.isEmpty()) {
+                Tuple<JavaClass, Map<String, Type>> current = pending.poll();
+                GenericSignatures.ClassSignature signature = classSignature(current.x);
+                List<Type> supertypes = new ArrayList<>(signature.interfaces);
+                if (signature.superclass != null) {
+                    supertypes.add(0, signature.superclass);
+                }
+                for (Type supertype : supertypes) {
+                    String supertypeName = ((ObjectType) supertype).getClassName();
+                    JavaClass supertypeClass = ClassRepo.findClass(supertypeName);
+                    if (supertypeClass == null || result.containsKey(supertypeName)) {
+                        continue;
+                    }
+                    List<String> variables = classSignature(supertypeClass).typeParameters;
+                    Map<String, Type> arguments = new HashMap<>();
+                    if (supertype instanceof GenericObjectType && ((GenericObjectType) supertype).getNumParameters() == variables.size()) {
+                        List<ReferenceType> passed = ((GenericObjectType) supertype).getParameters();
+                        for (int i = 0; i < variables.size(); i++) {
+                            arguments.put(variables.get(i), substitute(passed.get(i), current.y));
+                        }
+                    }
+                    result.put(supertypeName, arguments);
+                    pending.add(new Tuple<>(supertypeClass, arguments));
+                }
+            }
+            return result;
+        });
+    }
+
+    private GenericSignatures.ClassSignature classSignature(JavaClass clazz) {
+        Signature signature = getSignature(clazz);
+        GenericSignatures.ClassSignature parsed = signature == null ? null : GenericSignatures.parseClass(signature.getSignature());
+        if (parsed != null) {
+            return parsed;
+        }
+        List<Type> interfaces = new ArrayList<>();
+        for (String name : clazz.getInterfaceNames()) {
+            interfaces.add(new ObjectType(name));
+        }
+        Type superclass = clazz.getClassName().equals(DtsApi.JavaLangObject) ? null : new ObjectType(clazz.getSuperclassName());
+        return new GenericSignatures.ClassSignature(Collections.emptyList(), superclass, interfaces);
+    }
+
+    // A variable missing from the map, as one reached through a raw supertype is, becomes Object.
+    private static Type substitute(Type type, Map<String, Type> arguments) {
+        if (type instanceof ArrayType) {
+            ArrayType array = (ArrayType) type;
+            return new ArrayType(substitute(array.getBasicType(), arguments), array.getDimensions());
+        }
+        if (!(type instanceof GenericObjectType)) {
+            return type;
+        }
+        GenericObjectType generic = (GenericObjectType) type;
+        String variable = generic.getVariable();
+        if (variable == null) {
+            List<ReferenceType> parameters = new ArrayList<>();
+            for (ReferenceType parameter : generic.getParameters()) {
+                parameters.add((ReferenceType) substitute(parameter, arguments));
+            }
+            return GenericObjectType.parameterized(generic.getClassName(), parameters);
+        }
+        if (generic.getExtension() != null) {
+            return GenericObjectType.wildcard(variable.charAt(0), (ReferenceType) substitute(generic.getExtension(), arguments));
+        }
+        if (variable.equals("*")) {
+            return generic;
+        }
+        return arguments.getOrDefault(variable, Type.OBJECT);
     }
 
     // Writes the class's methods and, after its last constructor, optionsConstructor when it is not
@@ -1484,7 +1623,7 @@ public class DtsApi {
             while (true && currClass != null) {
                 boolean isJavaLangObject = currClass.getClassName().equals(DtsApi.JavaLangObject);
 
-                for (Method m : currClass.getMethods()) {
+                for (Method m : methodsOf(currClass)) {
                     if (!m.isSynthetic() && (m.isPublic() || m.isProtected())) {
                         // don't write empty constructor typings for java objects
                         if (isJavaLangObject && isConstructor(m)) {
@@ -1501,7 +1640,7 @@ public class DtsApi {
                         continue;
                     }
                     if (!memberInterfaces.contains(intf.getClassName())) {
-                        for (Method m : intf.getMethods()) {
+                        for (Method m : methodsOf(intf)) {
                             if (!m.isSynthetic() && !m.isStatic() && m.isPublic() && !m.getName().equals("<clinit>")) {
                                 interfaceMethods.add(m);
                                 baseMethodNames.add(m.getName());
@@ -1935,11 +2074,21 @@ public class DtsApi {
                     convertToTypeScriptType(genericObjectType.getExtension(), typeDefinition, tsType);
                     return;
                 }
+                if (memberSubstitution != null && genericVariable != null && !genericVariable.equals("*")) {
+                    Map<String, Type> substitution = memberSubstitution;
+                    memberSubstitution = null;
+                    try {
+                        convertToTypeScriptType(substitution.getOrDefault(genericVariable, Type.OBJECT), typeDefinition, tsType);
+                    } finally {
+                        memberSubstitution = substitution;
+                    }
+                    return;
+                }
                 if (genericVariable != null && isWordPattern.matcher(genericVariable).matches()) {
                     if (typeDefinition != null && typeDefinition.getGenericDefinitions() != null
                             && typeDefinition.getGenericDefinitions().stream()
                             .filter(definition -> definition.getLabel().equals(genericVariable)).count() > 0
-                            && ((ObjectType) typeDefinition.getParent()).getClassName().equals(DtsApi.JavaLangObject)) {
+                            && (writeGenerics || ((ObjectType) typeDefinition.getParent()).getClassName().equals(DtsApi.JavaLangObject))) {
                         tsType.append(genericObjectType.getVariable());
                         addReference(type);
                         return;
@@ -2022,7 +2171,7 @@ public class DtsApi {
 
         List<Method> allInterfacesMethods = getAllInterfacesMethods(interfaces);
         List<Method> methods = new ArrayList<>();
-        methods.addAll(Arrays.asList(javaClass.getMethods()));
+        methods.addAll(Arrays.asList(methodsOf(javaClass)));
         methods.addAll(allInterfacesMethods);
 
         List<Field> fields = new ArrayList<>(Arrays.asList(javaClass.getFields()));
@@ -2068,7 +2217,7 @@ public class DtsApi {
         // No version is skipped: BCEL compares JavaClass by name, so every version of a class
         // equals every other. The seen sets already drop anything the first definition provided.
         for (JavaClass version : versions) {
-            for (Method m : version.getMethods()) {
+            for (Method m : methodsOf(version)) {
                 if (seenMethods.add(m.getName() + m.getSignature())) {
                     methods.add(m);
                 }

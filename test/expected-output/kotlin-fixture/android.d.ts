@@ -229,6 +229,38 @@ declare namespace fixture {
 }
 
 declare namespace fixture {
+	export class GenericHierarchy<T>  extends java.lang.Object {
+		public static class: java.lang.Class<fixture.GenericHierarchy<any>>;
+		public constructor();
+		public put(value: T): void;
+		public put(value: T, count: number): void;
+	}
+	export namespace GenericHierarchy {
+		export class Builder<T>  extends java.lang.Object {
+			public static class: java.lang.Class<fixture.GenericHierarchy.Builder<any>>;
+			public constructor();
+			public add(value: T): fixture.GenericHierarchy.Builder<T>;
+			public add(values: androidNative.Array<T>): fixture.GenericHierarchy.Builder<T>;
+			public build(): fixture.GenericHierarchy<T>;
+		}
+		export class Lists<E>  extends fixture.GenericHierarchy<java.util.List<any>> {
+			public static class: java.lang.Class<fixture.GenericHierarchy.Lists<any>>;
+			public constructor();
+			public put(value: any): void;
+			public put(value: any, count: number): void;
+			public put(value: java.util.List<any>, tag: string): void;
+		}
+		export namespace Lists {
+			export class Builder<E>  extends fixture.GenericHierarchy.Builder<any> {
+				public static class: java.lang.Class<fixture.GenericHierarchy.Lists.Builder<any>>;
+				public constructor();
+				public addAll(values: java.lang.Iterable<any>): fixture.GenericHierarchy.Lists.Builder<any>;
+			}
+		}
+	}
+}
+
+declare namespace fixture {
 	export class GenericJava {
 		public static class: java.lang.Class<fixture.GenericJava>;
 		public constructor(value: java.lang.Number);
@@ -848,6 +880,10 @@ declare namespace fixture {
 //fixture.Bounded:1
 //fixture.Box:1
 //fixture.Copyable:1
+//fixture.GenericHierarchy:1
+//fixture.GenericHierarchy.Builder:1
+//fixture.GenericHierarchy.Lists:1
+//fixture.GenericHierarchy.Lists.Builder:1
 //fixture.Outcome:1
 //fixture.Ranker:1
 //fixture.ScoredRanker:1
