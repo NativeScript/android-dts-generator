@@ -154,7 +154,14 @@ test-kotlin-fixture-modules:
 	--input test/kotlin-fixture/build/libs/kotlin-fixture.jar --output out/kotlin-fixture-modules --ns-native-modules
 	diff -r out/kotlin-fixture-modules test/expected-output/kotlin-fixture-modules
 
-test: test-compare-output test-kotlin-fixture test-kotlin-fixture-modules
+test-kotlin-fixture-generic-methods:
+	dts-generator/gradlew -q -p test/kotlin-fixture jar
+	rm -rf out/kotlin-fixture-generic-methods
+	java -jar dts-generator/build/libs/dts-generator.jar \
+	--input test/kotlin-fixture/build/libs/kotlin-fixture.jar --output out/kotlin-fixture-generic-methods --generic-methods
+	diff -r out/kotlin-fixture-generic-methods test/expected-output/kotlin-fixture-generic-methods
+
+test: test-compare-output test-kotlin-fixture test-kotlin-fixture-modules test-kotlin-fixture-generic-methods
 
 test-typecheck:
 	cd test/typecheck && npm ci --no-audit --no-fund && node check.mjs

@@ -40,6 +40,13 @@ declare module "ns:native/android/fixture" {
 		public constructor(error: E);
 		public getError(): E;
 	}
+	export class Box<T>  extends ns_java_lang.Object {
+		public static class: ns_java_lang.Class<ns_fixture.Box<any>>;
+		public constructor(value: T);
+		public getValue(): T;
+		public narrow(value: any): any;
+		public other(value: any): any;
+	}
 	export class Cache {
 		public static class: ns_java_lang.Class<ns_fixture.Cache>;
 		public constructor();
@@ -70,6 +77,17 @@ declare module "ns:native/android/fixture" {
 			public constructor();
 			public radius(value: number): ns_fixture.Circle.Builder;
 		}
+	}
+	export class Converter {
+		public static class: ns_java_lang.Class<ns_fixture.Converter>;
+		/**
+		 * Constructs a new instance of the fixture.Converter interface with the provided implementation. An empty constructor exists calling super() when extending the interface class.
+		 */
+		public constructor(implementation: {
+			convert(param0: any, param1: ns_java_lang.Class<any>): any;
+		});
+		public constructor();
+		public convert(param0: any, param1: ns_java_lang.Class<any>): any;
 	}
 	export class Copyable<T>  extends ns_java_lang.Object {
 		public static class: ns_java_lang.Class<ns_fixture.Copyable<any>>;
@@ -135,6 +153,13 @@ declare module "ns:native/android/fixture" {
 			public constructor(options: import("ns:interop").NativeOptions);
 		}
 	}
+	export class ErasedOverride extends ns_fixture.GenericJava {
+		public static class: ns_java_lang.Class<ns_fixture.ErasedOverride>;
+		public constructor(value: ns_java_lang.Number);
+		public constructor();
+		public constructor(options: import("ns:interop").ClassOptions);
+		public pick(value: ns_java_lang.Number): ns_java_lang.Number;
+	}
 	export class Factory {
 		public static class: ns_java_lang.Class<ns_fixture.Factory>;
 		public constructor();
@@ -165,6 +190,26 @@ declare module "ns:native/android/fixture" {
 			/** @deprecated */
 			public static prefix($this: ns_fixture.Formatter): string;
 		}
+	}
+	export class GenericJava {
+		public static class: ns_java_lang.Class<ns_fixture.GenericJava>;
+		public constructor(value: ns_java_lang.Number);
+		public constructor(options: import("ns:interop").NativeOptions);
+		public pick(value: ns_java_lang.Number): ns_java_lang.Number;
+	}
+	export class GenericStatics {
+		public static class: ns_java_lang.Class<ns_fixture.GenericStatics>;
+		public static INSTANCE: ns_fixture.GenericStatics;
+		public static pair(first: any, second: any): ns_java_util.List<any>;
+	}
+	export class Generics {
+		public static class: ns_java_lang.Class<ns_fixture.Generics>;
+		public constructor();
+		public identity(value: any): any;
+		public widest(values: ns_java_util.List<any>): ns_java_lang.Number;
+		public larger(a: ns_java_lang.Comparable<any>, b: ns_java_lang.Comparable<any>): ns_java_lang.Comparable<any>;
+		public widen(value: any): any;
+		public firstOrNull(values: ns_java_util.List<any>): any;
 	}
 	export class Greeting extends ns_fixture.Source {
 		public static class: ns_java_lang.Class<ns_fixture.Greeting>;

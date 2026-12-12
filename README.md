@@ -72,6 +72,19 @@ const other: android.view.View = new MyView(context);
 
 Including a single `ns!` or `global!` file brings in only the packages it depends on. A nested class is a member of its outer class, not of the package: `import { View } from "ns:native/android/android.view"` and then `View.OnClickListener`.
 
+## Generic methods
+
+By default a generic method is written with the erasure of its signature. `--generic-methods` declares its type parameters instead, bounds included:
+
+```ts
+// default
+public findViewById(id: number): android.view.View;
+// --generic-methods
+public findViewById<T extends android.view.View>(id: number): T;
+```
+
+It is opt-in for now and meant to become the default. Constructors are always written erased, since TypeScript constructors cannot declare type parameters.
+
 ## Test
 
 The tests run the tool and compare its output with the expected output committed in the repo. There are two inputs: the predefined AndroidX packages in `libs`, and a small Kotlin and Java library in `test/kotlin-fixture`, built from source, where each declaration exercises one case the generator has to handle.
@@ -81,9 +94,9 @@ To run the tests:
 make test
 ```
 
-Then check whether the make command returns an error when comparing the files. `make test-compare-output`, `make test-kotlin-fixture` and `make test-kotlin-fixture-modules` (the fixture with `--ns-native-modules`) run them one at a time.
+Then check whether the make command returns an error when comparing the files. `make test-compare-output`, `make test-kotlin-fixture`, `make test-kotlin-fixture-modules` (the fixture with `--ns-native-modules`) and `make test-kotlin-fixture-generic-methods` (the fixture with `--generic-methods`) run them one at a time.
 
-`make test-typecheck` (Node.js required) type-checks the expected output against the published `@nativescript/types-android` platform typings: the Kotlin fixture must have no errors, in either form, and the AndroidX output no syntax errors. The module form is checked through `test/typecheck/ns-native-usage.ts`, which uses the module imports and the global aliases side by side.
+`make test-typecheck` (Node.js required) type-checks the expected output against the published `@nativescript/types-android` platform typings: the Kotlin fixture must have no errors, in any of its forms, and the AndroidX output no syntax errors. The module form is checked through `test/typecheck/ns-native-usage.ts`, which uses the module imports and the global aliases side by side.
 
 > Note: If the contents of the libs folder or the fixture sources are changed, the expected output should also be changed
 

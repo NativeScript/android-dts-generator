@@ -98,9 +98,7 @@ public class DtsApi {
     private final List<String> openNamespaces = new ArrayList<>();
     private int indent = 0;
     private boolean allGenericImplements;
-    private Pattern methodSignature = Pattern.compile("\\((?<ArgumentsSignature>.*)\\)(?<ReturnSignature>.*)");
     private Pattern isWordPattern = Pattern.compile("^[\\w\\d]+$");
-    private Pattern isVoid = Pattern.compile("V(\\^.*\\;)?");
     private int ignoreObfuscatedNameLength;
     private HashSet<String> warnedMissing = new HashSet<>();
     private Pattern jsFieldPattern = Pattern.compile("^[a-zA-Z$_][a-zA-Z0-9$_]*$");
@@ -110,6 +108,11 @@ public class DtsApi {
     // ns:native module output: each class is written into its package's body, and its package
     // segments are the module rather than namespaces.
     private final boolean nsNativeModules;
+    // Whether a method's own type parameters are declared, rather than the method written with the
+    // erasure of its signature.
+    private final boolean genericMethods;
+    // The type parameters of the method being written, which its signature refers to by name.
+    private Set<String> methodTypeVariables = Collections.emptySet();
     private final Map<String, StringBuilder2> packageBodies = new LinkedHashMap<>();
     private final Map<String, List<NsNativeModules.Declaration>> packageDeclarations = new LinkedHashMap<>();
     private String currentPackage;
@@ -146,6 +149,7 @@ public class DtsApi {
         this.mergeClassVersions = inputParameters.getMergeClassVersions();
         this.nullableUnknownTypes = inputParameters.getNullableUnknownTypes();
         this.nsNativeModules = inputParameters.getNsNativeModules();
+        this.genericMethods = inputParameters.getGenericMethods();
         this.indent = 0;
 
         overrideFieldComparator();
@@ -805,7 +809,7 @@ public class DtsApi {
         for (Tuple<Method, Boolean> method : methods) {
             Method m = method.x;
             sbContent.appendln(getTabs(this.indent + 2) + getMethodName(m) + (method.y ? "?" : "")
-                    + getMethodParamSignature(classInterface, typeDefinition, m) + ": " + returnTypeOf(m, typeDefinition) + ";");
+                    + getMethodSignature(classInterface, typeDefinition, m) + ";");
         }
 
         sbContent.appendln(tabs + "});");
@@ -1189,13 +1193,7 @@ public class DtsApi {
             typeDefinition = null;
         }
 
-        sbTemp.append(getMethodName(method) + getMethodParamSignature(clazz, typeDefinition, method));
-        String bmSig = "";
-        if (!isConstructor(method)) {
-            bmSig += ": " + returnTypeOf(method, typeDefinition);
-        }
-
-        sbTemp.append(bmSig + ";");
+        sbTemp.append(getMethodName(method) + getMethodSignature(clazz, typeDefinition, method) + ";");
 
         return sbTemp.toString();
     }
@@ -1218,26 +1216,24 @@ public class DtsApi {
         return null;
     }
 
-    private Type[] getArgumentTypes(Method m) {
+    // The method's generic signature, or null when it is to be written from its descriptor: it has
+    // none, it cannot be parsed, or it declares type parameters that are not being written.
+    // TypeScript has no type parameters on constructors (TS1092).
+    private GenericSignatures.MethodSignature getGenericSignature(Method m) {
         Signature signature = this.getSignature(m);
-        if (signature != null) {
-            Matcher matcher = methodSignature.matcher(signature.getSignature());
-            if (matcher.matches()) {
-                String argumentsSignature = matcher.group(1);
-                if (argumentsSignature.equals("")) {
-                    return m.getArgumentTypes();
-                }
-                try {
-                    List<Type> referenceTypes = GenericSignatures.getTypes(argumentsSignature);
-                    Type[] types = new Type[referenceTypes.size()];
-                    types = referenceTypes.toArray(types);
-                    return types;
-                } catch (ClassCastException classCast) {
-                    return m.getArgumentTypes();
-                }
-            }
+        if (signature == null) {
+            return null;
         }
-        return m.getArgumentTypes();
+        GenericSignatures.MethodSignature parsed = GenericSignatures.parseMethod(signature.getSignature());
+        if (parsed == null || (!parsed.typeParameters.isEmpty() && (!genericMethods || isConstructor(m)))) {
+            return null;
+        }
+        return parsed;
+    }
+
+    private Type[] getArgumentTypes(Method m) {
+        GenericSignatures.MethodSignature signature = getGenericSignature(m);
+        return signature == null ? m.getArgumentTypes() : signature.parameters.toArray(new Type[0]);
     }
 
     // gets the full field type including generic types
@@ -1259,18 +1255,45 @@ public class DtsApi {
 
     // gets the full method return type including generic types
     private Type getReturnType(Method m) {
-        Signature signature = this.getSignature(m);
-        if (signature != null) {
-            Matcher matcher = methodSignature.matcher(signature.getSignature());
-            if (matcher.matches()) {
-                String returnSignature = matcher.group(2);
-                if (isVoid.matcher(returnSignature).matches()) {
-                    return m.getReturnType(); // returning void
+        GenericSignatures.MethodSignature signature = getGenericSignature(m);
+        return signature == null ? m.getReturnType() : signature.returnType;
+    }
+
+    // The method's type parameter list, parameter list and, unless it is a constructor, return type.
+    private String getMethodSignature(JavaClass clazz, TypeDefinition typeDefinition, Method m) {
+        GenericSignatures.MethodSignature signature = getGenericSignature(m);
+        List<GenericSignatures.TypeParameter> typeParameters = signature == null
+                ? Collections.emptyList()
+                : signature.typeParameters;
+
+        this.methodTypeVariables = typeParameters.stream().map(parameter -> parameter.name).collect(Collectors.toSet());
+        try {
+            StringBuilder result = new StringBuilder();
+            if (!typeParameters.isEmpty()) {
+                List<String> declared = new ArrayList<>();
+                for (GenericSignatures.TypeParameter parameter : typeParameters) {
+                    String bound = typeParameterBound(parameter, typeDefinition);
+                    declared.add(bound == null ? parameter.name : parameter.name + " extends " + bound);
                 }
-                return GenericSignatures.getType(returnSignature);
+                result.append("<").append(String.join(", ", declared)).append(">");
             }
+            result.append(getMethodParamSignature(clazz, typeDefinition, m));
+            if (!isConstructor(m)) {
+                result.append(": ").append(returnTypeOf(m, typeDefinition));
+            }
+            return result.toString();
+        } finally {
+            this.methodTypeVariables = Collections.emptySet();
         }
-        return m.getReturnType();
+    }
+
+    private String typeParameterBound(GenericSignatures.TypeParameter parameter, TypeDefinition typeDefinition) {
+        Type bound = parameter.bound;
+        if (bound == null || (!(bound instanceof GenericObjectType) && bound.equals(Type.OBJECT))) {
+            return null;
+        }
+        String tsType = getTypeScriptTypeFromJavaType(bound, typeDefinition);
+        return isAnyType(tsType) ? null : tsType;
     }
 
     // Writes the class's methods and, after its last constructor, optionsConstructor when it is not
@@ -1903,6 +1926,10 @@ public class DtsApi {
             if (isGenericObjectType) {
                 GenericObjectType genericObjectType = (GenericObjectType) type;
                 String genericVariable = genericObjectType.getVariable();
+                if (genericVariable != null && methodTypeVariables.contains(genericVariable)) {
+                    tsType.append(genericVariable);
+                    return;
+                }
                 if (genericVariable != null && isWordPattern.matcher(genericVariable).matches()) {
                     if (typeDefinition != null && typeDefinition.getGenericDefinitions() != null
                             && typeDefinition.getGenericDefinitions().stream()

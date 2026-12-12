@@ -48,12 +48,15 @@ public class Main {
 	// global namespace declarations
 	private static final String NS_NATIVE_MODULES = "--ns-native-modules";
 
+	// whether a generic method declares its own type parameters instead of being written erased
+	private static final String GENERIC_METHODS = "--generic-methods";
+
 	private static final String HELP = "--help";
 
 	private static final Set<String> KNOWN_FLAGS = new LinkedHashSet<>(Arrays.asList(
 			OUT_DIR, INPUT_JARS, SUPER_JARS, CLASS_MODE, INPUT_GENERICS,
 			ALL_GENERIC_IMPLEMENTS, SKIP_DECLARATIONS, IGNORE_OBFUSCATED, MERGE_CLASS_VERSIONS,
-			NULLABLE_UNKNOWN_TYPES, API_VERSIONS, MIN_SDK, NS_NATIVE_MODULES, HELP));
+			NULLABLE_UNKNOWN_TYPES, API_VERSIONS, MIN_SDK, NS_NATIVE_MODULES, GENERIC_METHODS, HELP));
 
 	// Options that existed before the move to double dash, and so are still answered to with one.
 	// Anything added since is double dash only, which is where the rest of these are headed too.
@@ -133,6 +136,9 @@ public class Main {
 					break;
 				case NS_NATIVE_MODULES:
 					inputParameters.setNsNativeModules(booleanValue(flag, inlineValue));
+					break;
+				case GENERIC_METHODS:
+					inputParameters.setGenericMethods(booleanValue(flag, inlineValue));
 					break;
 				case IGNORE_OBFUSCATED:
 					inputParameters.setIgnoreObfuscatedNameLength(parseNumber(flag, valueOf(flag, inlineValue, args, i)));
@@ -339,6 +345,7 @@ public class Main {
 		option(out, API_VERSIONS + " <file>", "An Android platform's data/api-versions.xml, from which classes and members are annotated with the API level they appeared in and, where they did not survive, the level that deprecated or removed them. Worth passing whenever definitions are merged from several platforms, since a member no current platform has otherwise reads as though it were still there. An SDK stripped to android.jar alone does not carry this file.");
 		option(out, MIN_SDK + " <n>", "The lowest API level the definitions are meant for, below which an @since is left off as saying nothing. Defaults to " + InputParameters.DEFAULT_MIN_SDK + ". Only read alongside " + API_VERSIONS + ".");
 		option(out, NS_NATIVE_MODULES, "Write the definitions as ns:native modules, one 'ns:native/android/<package>' per Java package, instead of android.d.ts. Each package gets ns!<package>.d.ts, which declares the module, and global!<package>.d.ts, which aliases it under its global namespace; index.d.ts references every module file and globals.d.ts every alias file. Every file references the files it depends on, so a program can include just the packages it uses.");
+		option(out, GENERIC_METHODS, "Declare the type parameters of generic methods, so that <T extends View> T findViewById(int) is written as findViewById<T extends android.view.View>(id: number): T rather than returning android.view.View. Off by default for now; it is meant to become the default. Constructors are always written erased, since TypeScript constructors take no type parameters.");
 		option(out, HELP, "Print this message.");
 	}
 

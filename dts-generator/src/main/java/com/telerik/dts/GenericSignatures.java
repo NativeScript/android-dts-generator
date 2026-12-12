@@ -63,6 +63,96 @@ final class GenericSignatures {
         }
     }
 
+    /** A method's own type parameters, parameters and return type, as its Signature attribute spells them. */
+    static final class MethodSignature {
+        final List<TypeParameter> typeParameters;
+        final List<Type> parameters;
+        final Type returnType;
+
+        MethodSignature(List<TypeParameter> typeParameters, List<Type> parameters, Type returnType) {
+            this.typeParameters = typeParameters;
+            this.parameters = parameters;
+            this.returnType = returnType;
+        }
+    }
+
+    static final class TypeParameter {
+        final String name;
+        // The class bound when there is one, otherwise the first interface bound; null without either.
+        final Type bound;
+
+        TypeParameter(String name, Type bound) {
+            this.name = name;
+            this.bound = bound;
+        }
+    }
+
+    /** The method signature {@code signature} spells, or null when it cannot be parsed. */
+    static MethodSignature parseMethod(String signature) {
+        List<String> names = new ArrayList<>();
+        List<TypeBuilder> bounds = new ArrayList<>();
+        List<TypeBuilder> parameters = new ArrayList<>();
+        TypeBuilder[] returnType = new TypeBuilder[1];
+        try {
+            new SignatureReader(withoutCaptureMarkers(signature)).accept(new SignatureVisitor(Opcodes.ASM9) {
+                @Override
+                public void visitFormalTypeParameter(String name) {
+                    names.add(name);
+                    bounds.add(null);
+                }
+
+                @Override
+                public SignatureVisitor visitClassBound() {
+                    return bound();
+                }
+
+                @Override
+                public SignatureVisitor visitInterfaceBound() {
+                    return bound();
+                }
+
+                private SignatureVisitor bound() {
+                    TypeBuilder builder = new TypeBuilder();
+                    int last = bounds.size() - 1;
+                    if (bounds.get(last) == null) {
+                        bounds.set(last, builder);
+                    }
+                    return builder;
+                }
+
+                @Override
+                public SignatureVisitor visitParameterType() {
+                    TypeBuilder builder = new TypeBuilder();
+                    parameters.add(builder);
+                    return builder;
+                }
+
+                @Override
+                public SignatureVisitor visitReturnType() {
+                    returnType[0] = new TypeBuilder();
+                    return returnType[0];
+                }
+
+                @Override
+                public SignatureVisitor visitExceptionType() {
+                    return new TypeBuilder();
+                }
+            });
+            List<TypeParameter> typeParameters = new ArrayList<>(names.size());
+            for (int i = 0; i < names.size(); i++) {
+                TypeBuilder bound = bounds.get(i);
+                typeParameters.add(new TypeParameter(names.get(i), bound == null ? null : bound.build()));
+            }
+            List<Type> parameterTypes = new ArrayList<>(parameters.size());
+            for (TypeBuilder parameter : parameters) {
+                parameterTypes.add(parameter.build());
+            }
+            return new MethodSignature(typeParameters, parameterTypes, returnType[0].build());
+        } catch (RuntimeException malformed) {
+            return null;
+        }
+    }
+
     /** Like getTypes, for runs that can only hold reference types, such as an implements clause. */
     static List<ReferenceType> getReferenceTypes(String signatures) {
         List<Type> types = getTypes(signatures);
