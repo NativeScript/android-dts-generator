@@ -1338,15 +1338,25 @@ public class DtsApi {
 
     private Method[] methodsOf(JavaClass clazz) {
         Method[] methods = clazz.getMethods();
-        for (Method method : methods) {
-            declaringClasses.putIfAbsent(method, clazz);
+        if (writeGenerics) {
+            for (Method method : methods) {
+                declaringClasses.putIfAbsent(method, clazz);
+            }
         }
         return methods;
     }
 
     private Map<String, Type> inheritedMemberSubstitution(JavaClass clazz, Method m) {
+        if (!writeGenerics) {
+            return null;
+        }
+        // A method of unknown origin has its class type variables erased rather than read as the
+        // written class's own.
         JavaClass declaring = declaringClasses.get(m);
-        if (!writeGenerics || declaring == null || declaring.getClassName().equals(clazz.getClassName())) {
+        if (declaring == null) {
+            return Collections.emptyMap();
+        }
+        if (declaring.getClassName().equals(clazz.getClassName())) {
             return null;
         }
         return supertypeArguments(clazz).getOrDefault(declaring.getClassName(), Collections.emptyMap());
