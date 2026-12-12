@@ -100,7 +100,7 @@ To run the tests:
 make test
 ```
 
-Then check whether the make command returns an error when comparing the files. `make test-compare-output`, `make test-kotlin-fixture`, `make test-kotlin-fixture-modules` (the fixture with `--ns-native-modules`) and `make test-kotlin-fixture-generics` (the fixture with `--generics`) run them one at a time.
+Then check whether the make command returns an error when comparing the files. `make test-compare-output`, `make test-kotlin-fixture`, `make test-kotlin-fixture-modules` (the fixture with `--ns-native-modules`), `make test-kotlin-fixture-generics` (the fixture with `--generics`) and `make test-kotlin-fixture-modules-generics` (the fixture with both) run them one at a time.
 
 `make test-typecheck` (Node.js required) type-checks the expected output against the published `@nativescript/types-android` platform typings: the Kotlin fixture must have no errors, in any of its forms, and the AndroidX output no syntax errors. The module form is checked through `test/typecheck/ns-native-usage.ts`, which uses the module imports and the global aliases side by side.
 

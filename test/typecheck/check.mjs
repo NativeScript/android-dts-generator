@@ -1,8 +1,8 @@
 // Type-checks the expected output against the published Android platform typings.
 //
 // The generated declarations must never contain syntax or grammar errors (TS1xxx). The Kotlin
-// fixture must type-check cleanly as well, in its global form with and without --generics
-// and in its ns:native module form, and so must each output's android-declarations.d.ts next to
+// fixture must type-check cleanly as well, in its global and ns:native module forms, each
+// with and without --generics, and so must each output's android-declarations.d.ts next to
 // the platform's. The module form is checked through a usage file that mixes module imports with
 // the global aliases. The AndroidX
 // output is generated without --super, so the generator cannot repeat the overloads of the
@@ -18,12 +18,14 @@ import { fileURLToPath } from "node:url";
 const here = path.dirname(fileURLToPath(import.meta.url));
 const platform = path.join(here, "node_modules/@nativescript/types-android/lib/android");
 
-const modules = "../expected-output/kotlin-fixture-modules";
-const moduleFiles = fs
-    .readdirSync(path.join(here, modules))
+const moduleFilesOf = (dir) => fs
+    .readdirSync(path.join(here, dir))
     .filter((file) => /^(ns|global)!.*\.d\.ts$/.test(file))
     .sort()
-    .map((file) => `${modules}/${file}`);
+    .map((file) => `${dir}/${file}`);
+const modules = "../expected-output/kotlin-fixture-modules";
+const moduleFiles = moduleFilesOf(modules);
+const moduleGenericsFiles = moduleFilesOf("../expected-output/kotlin-fixture-modules-generics");
 const moduleDeclarations = `${modules}/android-declarations.d.ts`;
 // A second module form output, such as a library's next to the platform's, writes the same file.
 const moduleDeclarationsCopy = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "dts-typecheck-")), "android-declarations.d.ts");
@@ -35,6 +37,11 @@ const checks = [
     { files: ["../expected-output/android.d.ts"], allErrors: false },
     {
         files: [...moduleFiles, "ns-native-usage.ts"],
+        extraRoots: ["ns-native-bridge.d.ts"],
+        allErrors: true,
+    },
+    {
+        files: [...moduleGenericsFiles, "ns-native-usage.ts"],
         extraRoots: ["ns-native-bridge.d.ts"],
         allErrors: true,
     },
