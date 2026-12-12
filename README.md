@@ -113,7 +113,6 @@ If you want to generate typings for a package but you are not sure how you can g
     ```groovy
     dependencies {
         implementation 'org.apache.bcel:bcel:6.2'
-        implementation 'commons-io:commons-io:2.6'
         implementation 'org.ow2.asm:asm:9.7'
 
         // add your dependency below
