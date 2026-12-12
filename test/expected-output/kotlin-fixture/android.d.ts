@@ -50,6 +50,16 @@ declare namespace fixture {
 }
 
 declare namespace fixture {
+	export class Box<T>  extends java.lang.Object {
+		public static class: java.lang.Class<fixture.Box<any>>;
+		public constructor(value: T);
+		public getValue(): T;
+		public narrow(value: any): any;
+		public other(value: any): any;
+	}
+}
+
+declare namespace fixture {
 	export class Cache {
 		public static class: java.lang.Class<fixture.Cache>;
 		public constructor();
@@ -86,6 +96,20 @@ declare namespace fixture {
 			public constructor();
 			public radius(value: number): fixture.Circle.Builder;
 		}
+	}
+}
+
+declare namespace fixture {
+	export class Converter {
+		public static class: java.lang.Class<fixture.Converter>;
+		/**
+		 * Constructs a new instance of the fixture.Converter interface with the provided implementation. An empty constructor exists calling super() when extending the interface class.
+		 */
+		public constructor(implementation: {
+			convert(param0: any, param1: java.lang.Class<any>): any;
+		});
+		public constructor();
+		public convert(param0: any, param1: java.lang.Class<any>): any;
 	}
 }
 
@@ -159,6 +183,15 @@ declare namespace fixture {
 }
 
 declare namespace fixture {
+	export class ErasedOverride extends fixture.GenericJava {
+		public static class: java.lang.Class<fixture.ErasedOverride>;
+		public constructor(value: java.lang.Number);
+		public constructor();
+		public pick(value: java.lang.Number): java.lang.Number;
+	}
+}
+
+declare namespace fixture {
 	export class Factory {
 		public static class: java.lang.Class<fixture.Factory>;
 		public constructor();
@@ -192,6 +225,67 @@ declare namespace fixture {
 			/** @deprecated */
 			public static prefix($this: fixture.Formatter): string;
 		}
+	}
+}
+
+declare namespace fixture {
+	export class GenericHierarchy<T>  extends java.lang.Object {
+		public static class: java.lang.Class<fixture.GenericHierarchy<any>>;
+		public constructor();
+		public put(value: T): void;
+		public put(value: T, count: number): void;
+	}
+	export namespace GenericHierarchy {
+		export class Builder<T>  extends java.lang.Object {
+			public static class: java.lang.Class<fixture.GenericHierarchy.Builder<any>>;
+			public constructor();
+			public add(value: T): fixture.GenericHierarchy.Builder<T>;
+			public add(values: androidNative.Array<T>): fixture.GenericHierarchy.Builder<T>;
+			public build(): fixture.GenericHierarchy<T>;
+		}
+		export class Lists<E>  extends fixture.GenericHierarchy<java.util.List<any>> {
+			public static class: java.lang.Class<fixture.GenericHierarchy.Lists<any>>;
+			public constructor();
+			public put(value: any): void;
+			public put(value: any, count: number): void;
+			public put(value: java.util.List<any>, tag: string): void;
+		}
+		export namespace Lists {
+			export class Builder<E>  extends fixture.GenericHierarchy.Builder<any> {
+				public static class: java.lang.Class<fixture.GenericHierarchy.Lists.Builder<any>>;
+				public constructor();
+				public addAll(values: java.lang.Iterable<any>): fixture.GenericHierarchy.Lists.Builder<any>;
+			}
+		}
+	}
+}
+
+declare namespace fixture {
+	export class GenericJava {
+		public static class: java.lang.Class<fixture.GenericJava>;
+		public constructor(value: java.lang.Number);
+		public pick(value: java.lang.Number): java.lang.Number;
+		public static copy(destination: java.util.List<any>, source: java.util.List<any>, skipped: java.util.List<any>): number;
+	}
+}
+
+declare namespace fixture {
+	export class GenericStatics {
+		public static class: java.lang.Class<fixture.GenericStatics>;
+		public static INSTANCE: fixture.GenericStatics;
+		public static pair(first: any, second: any): java.util.List<any>;
+	}
+}
+
+declare namespace fixture {
+	export class Generics {
+		public static class: java.lang.Class<fixture.Generics>;
+		public constructor();
+		public identity(value: any): any;
+		public widest(values: java.util.List<any>): java.lang.Number;
+		public larger(a: java.lang.Comparable<any>, b: java.lang.Comparable<any>): java.lang.Comparable<any>;
+		public widen(value: any): any;
+		public firstOrNull(values: java.util.List<any>): any;
 	}
 }
 
@@ -784,7 +878,12 @@ declare namespace fixture {
 
 //Generics information:
 //fixture.Bounded:1
+//fixture.Box:1
 //fixture.Copyable:1
+//fixture.GenericHierarchy:1
+//fixture.GenericHierarchy.Builder:1
+//fixture.GenericHierarchy.Lists:1
+//fixture.GenericHierarchy.Lists.Builder:1
 //fixture.Outcome:1
 //fixture.Ranker:1
 //fixture.ScoredRanker:1

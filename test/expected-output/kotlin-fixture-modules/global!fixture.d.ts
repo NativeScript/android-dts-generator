@@ -10,22 +10,36 @@ declare namespace fixture {
 	type Badge = import("ns:native/android/fixture").Badge;
 	const Bounded: typeof import("ns:native/android/fixture").Bounded;
 	type Bounded<E = any> = import("ns:native/android/fixture").Bounded<E>;
+	const Box: typeof import("ns:native/android/fixture").Box;
+	type Box<T = any> = import("ns:native/android/fixture").Box<T>;
 	const Cache: typeof import("ns:native/android/fixture").Cache;
 	type Cache = import("ns:native/android/fixture").Cache;
 	const Callbacks: typeof import("ns:native/android/fixture").Callbacks;
 	type Callbacks = import("ns:native/android/fixture").Callbacks;
 	const Circle: typeof import("ns:native/android/fixture").Circle;
 	type Circle = import("ns:native/android/fixture").Circle;
+	const Converter: typeof import("ns:native/android/fixture").Converter;
+	type Converter = import("ns:native/android/fixture").Converter;
 	const Copyable: typeof import("ns:native/android/fixture").Copyable;
 	type Copyable<T = any> = import("ns:native/android/fixture").Copyable<T>;
 	const Describers: typeof import("ns:native/android/fixture").Describers;
 	type Describers = import("ns:native/android/fixture").Describers;
 	const Document: typeof import("ns:native/android/fixture").Document;
 	type Document = import("ns:native/android/fixture").Document;
+	const ErasedOverride: typeof import("ns:native/android/fixture").ErasedOverride;
+	type ErasedOverride = import("ns:native/android/fixture").ErasedOverride;
 	const Factory: typeof import("ns:native/android/fixture").Factory;
 	type Factory = import("ns:native/android/fixture").Factory;
 	const Formatter: typeof import("ns:native/android/fixture").Formatter;
 	type Formatter = import("ns:native/android/fixture").Formatter;
+	const GenericHierarchy: typeof import("ns:native/android/fixture").GenericHierarchy;
+	type GenericHierarchy<T = any> = import("ns:native/android/fixture").GenericHierarchy<T>;
+	const GenericJava: typeof import("ns:native/android/fixture").GenericJava;
+	type GenericJava = import("ns:native/android/fixture").GenericJava;
+	const GenericStatics: typeof import("ns:native/android/fixture").GenericStatics;
+	type GenericStatics = import("ns:native/android/fixture").GenericStatics;
+	const Generics: typeof import("ns:native/android/fixture").Generics;
+	type Generics = import("ns:native/android/fixture").Generics;
 	const Greeting: typeof import("ns:native/android/fixture").Greeting;
 	type Greeting = import("ns:native/android/fixture").Greeting;
 	const Interceptor: typeof import("ns:native/android/fixture").Interceptor;
@@ -97,6 +111,13 @@ declare namespace fixture {
 	}
 	namespace Formatter {
 		type DefaultImpls = import("ns:native/android/fixture").Formatter.DefaultImpls;
+	}
+	namespace GenericHierarchy {
+		type Builder<T = any> = import("ns:native/android/fixture").GenericHierarchy.Builder<T>;
+		type Lists<E = any> = import("ns:native/android/fixture").GenericHierarchy.Lists<E>;
+		namespace Lists {
+			type Builder<E = any> = import("ns:native/android/fixture").GenericHierarchy.Lists.Builder<E>;
+		}
 	}
 	namespace Interceptor {
 		type Companion = import("ns:native/android/fixture").Interceptor.Companion;

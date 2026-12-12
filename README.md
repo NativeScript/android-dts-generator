@@ -72,6 +72,25 @@ const other: android.view.View = new MyView(context);
 
 Including a single `ns!` or `global!` file brings in only the packages it depends on. A nested class is a member of its outer class, not of the package: `import { View } from "ns:native/android/android.view"` and then `View.OnClickListener`.
 
+## Generics
+
+By default a generic method is written with the erasure of its signature, a wildcard type argument as `any`, and a class's own type parameters as `any` unless the class extends `java.lang.Object` directly. `--generics` declares a method's type parameters, bounds included, writes `? extends X` and `? super X` as `X`, since TypeScript has no wildcards, and keeps a class's type parameters whatever it extends. A member a class inherits from a generic supertype is written with the type arguments the class passes to that supertype:
+
+```ts
+// default
+public findViewById(id: number): android.view.View;
+public annotationType(): java.lang.Class<any>;
+export class ArrayList<E> extends java.util.AbstractList<any> {
+    public add(e: any): boolean;
+// --generics
+public findViewById<T extends android.view.View>(id: number): T;
+public annotationType(): java.lang.Class<java.lang.annotation.Annotation>;
+export class ArrayList<E> extends java.util.AbstractList<E> {
+    public add(e: E): boolean;
+```
+
+It is opt-in for now and meant to become the default. Constructors are always written erased, since TypeScript constructors cannot declare type parameters, and an unbounded wildcard (`?`) stays `any`.
+
 ## Test
 
 The tests run the tool and compare its output with the expected output committed in the repo. There are two inputs: the predefined AndroidX packages in `libs`, and a small Kotlin and Java library in `test/kotlin-fixture`, built from source, where each declaration exercises one case the generator has to handle.
@@ -81,9 +100,9 @@ To run the tests:
 make test
 ```
 
-Then check whether the make command returns an error when comparing the files. `make test-compare-output`, `make test-kotlin-fixture` and `make test-kotlin-fixture-modules` (the fixture with `--ns-native-modules`) run them one at a time.
+Then check whether the make command returns an error when comparing the files. `make test-compare-output`, `make test-kotlin-fixture`, `make test-kotlin-fixture-modules` (the fixture with `--ns-native-modules`), `make test-kotlin-fixture-generics` (the fixture with `--generics`) and `make test-kotlin-fixture-modules-generics` (the fixture with both) run them one at a time.
 
-`make test-typecheck` (Node.js required) type-checks the expected output against the published `@nativescript/types-android` platform typings: the Kotlin fixture must have no errors, in either form, and the AndroidX output no syntax errors. The module form is checked through `test/typecheck/ns-native-usage.ts`, which uses the module imports and the global aliases side by side.
+`make test-typecheck` (Node.js required) type-checks the expected output against the published `@nativescript/types-android` platform typings: the Kotlin fixture must have no errors, in any of its forms, and the AndroidX output no syntax errors. The module form is checked through `test/typecheck/ns-native-usage.ts`, which uses the module imports and the global aliases side by side.
 
 > Note: If the contents of the libs folder or the fixture sources are changed, the expected output should also be changed
 
