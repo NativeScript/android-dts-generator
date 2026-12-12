@@ -16,6 +16,7 @@ import kotlin.metadata.Visibility;
 import java.util.Collections;
 import java.util.List;
 import kotlin.metadata.jvm.JvmExtensionsKt;
+import kotlin.metadata.jvm.JvmFieldSignature;
 import kotlin.metadata.jvm.JvmMetadataUtil;
 import kotlin.metadata.jvm.JvmMethodSignature;
 import kotlin.metadata.jvm.KotlinClassMetadata;
@@ -49,6 +50,7 @@ public class KotlinTypeInfo {
     // Constructors live beside the functions rather than among them, and only a class has any.
     private final KmClass kmClass;
     private final boolean internalClass;
+    private KotlinTypeInfo companionInfo;
 
     private KotlinTypeInfo(KmDeclarationContainer container, KmClass kmClass, boolean internalClass) {
         this.container = container;
@@ -98,6 +100,14 @@ public class KotlinTypeInfo {
             return false;
         }
 
+        if (kmClass != null) {
+            for (KmConstructor constructor : kmClass.getConstructors()) {
+                if (matches(JvmExtensionsKt.getSignature(constructor), name, descriptor)) {
+                    return Attributes.getVisibility(constructor) == Visibility.INTERNAL;
+                }
+            }
+        }
+
         for (KmFunction function : container.getFunctions()) {
             if (matches(JvmExtensionsKt.getSignature(function), name, descriptor)) {
                 return Attributes.getVisibility(function) == Visibility.INTERNAL;
@@ -116,6 +126,43 @@ public class KotlinTypeInfo {
         }
 
         return false;
+    }
+
+    /**
+     * Whether a field the JVM sees as public belongs to an internal property: a const, @JvmField or
+     * lateinit one. A companion object's are stored on the class that declares the companion, so
+     * they are looked up in the companion's metadata. A public @JvmField or const of an internal
+     * companion is still written: it is placed on the outer class for Java to use.
+     */
+    public boolean isInternalField(JavaClass clazz, String name, String descriptor) {
+        Boolean own = internalField(name, descriptor);
+        if (own != null) {
+            return own;
+        }
+
+        String companion = kmClass == null ? null : kmClass.getCompanionObject();
+        if (companion == null) {
+            return false;
+        }
+        if (companionInfo == null) {
+            JavaClass companionClass = ClassRepo.findClass(clazz.getClassName() + "$" + companion);
+            companionInfo = companionClass == null ? NOT_KOTLIN : of(companionClass);
+        }
+        return Boolean.TRUE.equals(companionInfo.internalField(name, descriptor));
+    }
+
+    // Null when no property here is backed by that field.
+    private Boolean internalField(String name, String descriptor) {
+        for (KmProperty property : properties()) {
+            JvmFieldSignature field = JvmExtensionsKt.getFieldSignature(property);
+            if (field != null && field.getName().equals(name) && field.getDescriptor().equals(descriptor)) {
+                // A lateinit property's backing field takes its setter's visibility.
+                return Attributes.isLateinit(property)
+                        ? isInternal(property, property.getSetter())
+                        : Attributes.getVisibility(property) == Visibility.INTERNAL;
+            }
+        }
+        return null;
     }
 
     /**

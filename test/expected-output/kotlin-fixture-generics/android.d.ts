@@ -331,6 +331,45 @@ declare namespace fixture {
 }
 
 declare namespace fixture {
+	export class InternalCompanion {
+		public static class: java.lang.Class<fixture.InternalCompanion>;
+		public static readonly CONST = 3;
+		public static shared: string;
+		public constructor();
+	}
+}
+
+declare namespace fixture {
+	export class InternalObject {
+		public static class: java.lang.Class<fixture.InternalObject>;
+		public static INSTANCE: fixture.InternalObject;
+		public static readonly OPEN = 4;
+	}
+}
+
+declare namespace fixture {
+	export class Internals {
+		public static class: java.lang.Class<fixture.Internals>;
+		public openField: number;
+		public openLate: string;
+		public static readonly OPEN_CONST = 1;
+		public static openShared: string;
+		public getId(): number;
+		public constructor();
+		public visible(): number;
+		public getCounter(): number;
+		public getOpenLate(): string;
+		public setOpenLate(openLate: string): void;
+		public getNarrowedLate(): string;
+	}
+	export namespace Internals {
+		export class Companion {
+			public static class: java.lang.Class<fixture.Internals.Companion>;
+		}
+	}
+}
+
+declare namespace fixture {
 	export class JavaOuter {
 		public static class: java.lang.Class<fixture.JavaOuter>;
 		public constructor();

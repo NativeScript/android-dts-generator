@@ -44,6 +44,12 @@ declare namespace fixture {
 	type Greeting = import("ns:native/android/fixture").Greeting;
 	const Interceptor: typeof import("ns:native/android/fixture").Interceptor;
 	type Interceptor = import("ns:native/android/fixture").Interceptor;
+	const InternalCompanion: typeof import("ns:native/android/fixture").InternalCompanion;
+	type InternalCompanion = import("ns:native/android/fixture").InternalCompanion;
+	const InternalObject: typeof import("ns:native/android/fixture").InternalObject;
+	type InternalObject = import("ns:native/android/fixture").InternalObject;
+	const Internals: typeof import("ns:native/android/fixture").Internals;
+	type Internals = import("ns:native/android/fixture").Internals;
 	const JavaOuter: typeof import("ns:native/android/fixture").JavaOuter;
 	type JavaOuter = import("ns:native/android/fixture").JavaOuter;
 	const KindClash: typeof import("ns:native/android/fixture").KindClash;
@@ -121,6 +127,9 @@ declare namespace fixture {
 	}
 	namespace Interceptor {
 		type Companion = import("ns:native/android/fixture").Interceptor.Companion;
+	}
+	namespace Internals {
+		type Companion = import("ns:native/android/fixture").Internals.Companion;
 	}
 	namespace JavaOuter {
 		type Inner = import("ns:native/android/fixture").JavaOuter.Inner;
