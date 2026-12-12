@@ -1,0 +1,167 @@
+package com.telerik.dts;
+
+import org.apache.bcel.generic.ArrayType;
+import org.apache.bcel.generic.ReferenceType;
+import org.apache.bcel.generic.Type;
+import org.objectweb.asm.Opcodes;
+import org.objectweb.asm.signature.SignatureReader;
+import org.objectweb.asm.signature.SignatureVisitor;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Turns the generic signatures javac and kotlinc write into the Signature attribute (JVMS 4.7.9.1)
+ * into BCEL types, with GenericObjectType standing for the parts BCEL has no type for.
+ */
+final class GenericSignatures {
+
+    private GenericSignatures() {
+    }
+
+    /**
+     * The type one field type signature spells, such as {@code Ljava/util/List<TT;>;}, or null when
+     * the signature cannot be parsed.
+     */
+    static Type getType(String signature) {
+        try {
+            TypeBuilder builder = new TypeBuilder();
+            new SignatureReader(withoutCaptureMarkers(signature)).acceptType(builder);
+            return builder.build();
+        } catch (RuntimeException malformed) {
+            return null;
+        }
+    }
+
+    /**
+     * The types a run of signatures spells back to back, as in a method's parameter list or a
+     * class's superclass and interfaces, or null when the run cannot be parsed.
+     */
+    static List<Type> getTypes(String signatures) {
+        List<TypeBuilder> builders = new ArrayList<>();
+        try {
+            new SignatureReader("(" + withoutCaptureMarkers(signatures) + ")V").accept(new SignatureVisitor(Opcodes.ASM9) {
+                @Override
+                public SignatureVisitor visitParameterType() {
+                    TypeBuilder builder = new TypeBuilder();
+                    builders.add(builder);
+                    return builder;
+                }
+
+                @Override
+                public SignatureVisitor visitReturnType() {
+                    return new TypeBuilder();
+                }
+            });
+            List<Type> types = new ArrayList<>(builders.size());
+            for (TypeBuilder builder : builders) {
+                types.add(builder.build());
+            }
+            return types;
+        } catch (RuntimeException malformed) {
+            return null;
+        }
+    }
+
+    /** Like getTypes, for runs that can only hold reference types, such as an implements clause. */
+    static List<ReferenceType> getReferenceTypes(String signatures) {
+        List<Type> types = getTypes(signatures);
+        if (types == null) {
+            return null;
+        }
+        List<ReferenceType> references = new ArrayList<>(types.size());
+        for (Type type : types) {
+            references.add((ReferenceType) type);
+        }
+        return references;
+    }
+
+    // Eclipse's compiler writes capture types into some signatures with a '!' prefix, outside the
+    // grammar: https://bugs.eclipse.org/bugs/show_bug.cgi?id=494198
+    private static String withoutCaptureMarkers(String signature) {
+        return signature.indexOf('!') < 0 ? signature : signature.replace("!", "");
+    }
+
+    private static final class TypeBuilder extends SignatureVisitor {
+        private Type type;
+        private int dimensions;
+        private String className;
+        // Kept apart from the wildcards because an argument's builder only has its type once the
+        // reader is done with it.
+        private List<TypeBuilder> arguments;
+        private List<Character> wildcards;
+
+        TypeBuilder() {
+            super(Opcodes.ASM9);
+        }
+
+        @Override
+        public void visitBaseType(char descriptor) {
+            type = Type.getType(String.valueOf(descriptor));
+        }
+
+        @Override
+        public void visitTypeVariable(String name) {
+            type = GenericObjectType.typeVariable(name);
+        }
+
+        @Override
+        public SignatureVisitor visitArrayType() {
+            dimensions++;
+            return this;
+        }
+
+        @Override
+        public void visitClassType(String name) {
+            className = name;
+            arguments = new ArrayList<>();
+            wildcards = new ArrayList<>();
+        }
+
+        // Only the innermost class's type arguments are kept: Outer<T>.Inner<U> reads as Outer$Inner<U>.
+        @Override
+        public void visitInnerClassType(String name) {
+            className = className + "$" + name;
+            arguments = new ArrayList<>();
+            wildcards = new ArrayList<>();
+        }
+
+        @Override
+        public void visitTypeArgument() {
+            arguments.add(null);
+            wildcards.add('*');
+        }
+
+        @Override
+        public SignatureVisitor visitTypeArgument(char wildcard) {
+            TypeBuilder argument = new TypeBuilder();
+            arguments.add(argument);
+            wildcards.add(wildcard);
+            return argument;
+        }
+
+        Type build() {
+            Type element = type != null ? type : buildClassType();
+            return dimensions == 0 ? element : new ArrayType(element, dimensions);
+        }
+
+        private Type buildClassType() {
+            if (arguments.isEmpty()) {
+                return Type.getType("L" + className + ";");
+            }
+            List<ReferenceType> parameters = new ArrayList<>(arguments.size());
+            for (int i = 0; i < arguments.size(); i++) {
+                TypeBuilder argument = arguments.get(i);
+                char wildcard = wildcards.get(i);
+                if (argument == null) {
+                    parameters.add(GenericObjectType.wildcard(wildcard, null));
+                } else if (wildcard == SignatureVisitor.INSTANCEOF) {
+                    parameters.add((ReferenceType) argument.build());
+                } else {
+                    parameters.add(GenericObjectType.wildcard(wildcard, (ReferenceType) argument.build()));
+                }
+            }
+            return GenericObjectType.parameterized(className, parameters);
+        }
+    }
+}
